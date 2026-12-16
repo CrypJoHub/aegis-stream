@@ -21,15 +21,15 @@ funded on-chain reserve adapter; on mainnet the same surface routes to Blend poo
 behind Circle USDC.</p>
 <p class="netline" id="netStatus">Testnet · connecting…</p>
 <p class="netline" id="walletStatus">Live on Stellar testnet</p>
-<div class="btnrow-home"><button class="btn btn-gold" id="faucetBtn" type="button">Get 10,000 testnet USDC</button>
+<p class="netline">New here? 1) Connect Freighter and switch it to Testnet. 2) Fund the account with <a href="https://lab.stellar.org/account/fund?network=test" target="_blank" rel="noopener">Friendbot</a> (free test XLM for fees — no trustline needed for this Soroban token). 3) Mint testnet USDC below.</p><div class="btnrow-home"><button class="btn btn-gold" id="faucetBtn" type="button">Get 10,000 testnet USDC</button>
 <button class="btn btn-ghost" id="faucetInvBtn" type="button">Get invoice token</button></div></div></section>
 <section class="card"><div class="card-head"><span class="headrow"><span class="ic " aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="12" cy="12" r="3.5"/><path d="M12 5v2M12 17v2M5 12h2M17 12h2"/></svg></span><h2>Vault, live from chain</h2></span>
 <p class="card-sub">Read by Soroban RPC simulation every 8 seconds. No cached or demo figures.</p></div>
 <div class="grid4">
-<div class="inner inner-sm"><span class="stepnum">APY</span><div class="big-ticker"><strong id="vaultApy">—</strong></div><p class="note">Declared by the vault contract.</p></div>
-<div class="inner inner-sm"><span class="stepnum">SHARE PRICE</span><div class="big-ticker"><strong id="vaultShare">—</strong></div><p class="note">Rises as yield is harvested.</p></div>
-<div class="inner inner-sm"><span class="stepnum">TOTAL ASSETS</span><div class="big-ticker"><strong id="vaultTotal">—</strong></div><p class="note">USDC held by the vault.</p></div>
-<div class="inner inner-sm"><span class="stepnum">ADAPTER RESERVE</span><div class="big-ticker"><strong id="vaultReserve">—</strong></div><p class="note">Funded reserve paying testnet yield.</p></div>
+<div class="inner inner-sm"><span class="stepnum">TARGET APY</span><div class="big-ticker"><strong id="vaultApy">Loading…</strong></div><p class="note">Target declared by the vault contract — not a guaranteed return; actual yield depends on harvests.</p></div>
+<div class="inner inner-sm"><span class="stepnum">SHARE PRICE</span><div class="big-ticker"><strong id="vaultShare">Loading…</strong></div><p class="note">Rises as yield is harvested.</p></div>
+<div class="inner inner-sm"><span class="stepnum">TOTAL ASSETS</span><div class="big-ticker"><strong id="vaultTotal">Loading…</strong></div><p class="note">USDC held by the vault.</p></div>
+<div class="inner inner-sm"><span class="stepnum">ADAPTER RESERVE</span><div class="big-ticker"><strong id="vaultReserve">Loading…</strong></div><p class="note">Funded reserve paying testnet yield.</p></div>
 </div>
 <div style="margin-top:36px"><h3 style="font-family:Fraunces,Georgia,serif;font-size:24px;margin-bottom:8px">Deployed contracts · Stellar testnet</h3><div class="contract-row"><b>Yield vault</b><code>CDGGJH55XLXRHDMQTPSCDOQJ7YNWBWD56J2FOA5XA2AB32WNYI2GDZCN</code><a href="https://stellar.expert/explorer/testnet/contract/CDGGJH55XLXRHDMQTPSCDOQJ7YNWBWD56J2FOA5XA2AB32WNYI2GDZCN" target="_blank" rel="noopener">Explorer →</a></div><div class="contract-row"><b>Programmable escrow</b><code>CBLJS33SZROPCYLIKECX2CSTEOBKBJJRJZL6HKP76CTYNH5GU7RUCIMR</code><a href="https://stellar.expert/explorer/testnet/contract/CBLJS33SZROPCYLIKECX2CSTEOBKBJJRJZL6HKP76CTYNH5GU7RUCIMR" target="_blank" rel="noopener">Explorer →</a></div><div class="contract-row"><b>Yield adapter (funded reserve)</b><code>CC2JT5I7DCZGUGR6TJASZL2V2MLVZLBZE4NRVVYYIBNZLGVE2NQWX2HR</code><a href="https://stellar.expert/explorer/testnet/contract/CC2JT5I7DCZGUGR6TJASZL2V2MLVZLBZE4NRVVYYIBNZLGVE2NQWX2HR" target="_blank" rel="noopener">Explorer →</a></div><div class="contract-row"><b>Testnet USDC (faucet token)</b><code>CD3WHKWRVFNALOMWL6EAXVD6WLX7MEX64H4RT54KQQGG5EKAYQNYZDCU</code><a href="https://stellar.expert/explorer/testnet/contract/CD3WHKWRVFNALOMWL6EAXVD6WLX7MEX64H4RT54KQQGG5EKAYQNYZDCU" target="_blank" rel="noopener">Explorer →</a></div><div class="contract-row"><b>Invoice token (INV)</b><code>CAUYYVGKB6TAN57UAKJNG2V2QAYV2LQFWB6WZZJZIZSI4SD73O46BWA5</code><a href="https://stellar.expert/explorer/testnet/contract/CAUYYVGKB6TAN57UAKJNG2V2QAYV2LQFWB6WZZJZIZSI4SD73O46BWA5" target="_blank" rel="noopener">Explorer →</a></div>
 <p class="note" style="margin-top:18px">Honest limits: testnet USDC is an Aegis faucet token with no value, not Circle USDC;
@@ -54,7 +54,7 @@ testnet yield comes from the funded reserve adapter, not Blend. Contracts are un
   
 
 <footer>Aegis Stream · Stellar Hacks: Full Orbit · Free / testnet · Testnet USDC is a faucet token with no value
-<nav class="footnav"><a href="index.html">Home</a><a href="stream.html">Stream</a><a href="escrow.html">Escrow</a><a href="vault.html">Vault</a><a href="https://github.com/CrypJoHub/aegis-stream" target="_blank" rel="noopener">GitHub</a></nav></footer>
+<nav class="footnav"><a href="https://github.com/CrypJoHub/aegis-stream" target="_blank" rel="noopener">GitHub</a></nav></footer>
 </div>
 <script src="app.js"></script><script src="motion-v2.js"></script><script src="motion-v3.js"></script>
 </body></html>

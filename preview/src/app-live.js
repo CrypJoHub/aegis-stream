@@ -5,7 +5,7 @@
    Signing: Freighter. Reads: Soroban RPC simulation.
    Page-aware: each page binds only the controls it contains. */
 import * as S from '@stellar/stellar-sdk';
-import { isConnected, requestAccess, signTransaction } from '@stellar/freighter-api';
+import { isConnected, requestAccess, signTransaction, getNetworkDetails } from '@stellar/freighter-api';
 
 const C = {
   usdc: 'CD3WHKWRVFNALOMWL6EAXVD6WLX7MEX64H4RT54KQQGG5EKAYQNYZDCU',
@@ -24,8 +24,8 @@ const setHTML = (id, v) => { const e = $(id); if (e) e.innerHTML = v; };
 const val = (id, fallback = '') => { const e = $(id); return e ? e.value : fallback; };
 const on = (id, ev, fn) => { const e = $(id); if (e) e[ev] = fn; };
 const store = {
-  get(k, d) { try { return sessionStorage.getItem(k) ?? d; } catch { return d; } },
-  set(k, v) { try { sessionStorage.setItem(k, String(v)); } catch {} },
+  get(k, d) { try { return localStorage.getItem(k) ?? sessionStorage.getItem(k) ?? d; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(k, String(v)); sessionStorage.setItem(k, String(v)); } catch {} },
 };
 const fmt = (units, d = 4) => '$' + (Number(units) / 1e7).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
 const U = n => BigInt(Math.round(Number(n) * 1e7));
@@ -54,9 +54,19 @@ async function view(id, method, args = []) {
   if (S.rpc.Api.isSimulationError(sim)) throw new Error(sim.error);
   return S.scValToNative(sim.result.retval);
 }
+async function checkNetwork() {
+  try {
+    const net = await getNetworkDetails();
+    if (net && net.networkPassphrase && net.networkPassphrase !== PASS)
+      throw new Error('Freighter is on "' + (net.network || 'another network') + '" — switch Freighter to Testnet, then retry.');
+  } catch (e) { if (/switch Freighter/.test(e.message)) throw e; }
+}
 async function invoke(id, method, args, label) {
   if (!wallet) throw new Error('Connect Freighter first (testnet).');
-  const acct = await server.getAccount(wallet);
+  await checkNetwork();
+  let acct;
+  try { acct = await server.getAccount(wallet); }
+  catch { throw new Error('Account not funded on testnet yet — get free test XLM from Friendbot (lab.stellar.org/account/fund?network=test (paste ' + wallet + ')), then retry.'); }
   let tx = new S.TransactionBuilder(acct, { fee: '1000000', networkPassphrase: PASS })
     .addOperation(S.Operation.invokeContractFunction({ contract: id, function: method, args }))
     .setTimeout(600).build();
@@ -79,9 +89,11 @@ async function invoke(id, method, args, label) {
   ledger(label, 'confirmed on-chain', typeof ret === 'bigint' ? fmt(ret, 2) : '—', sent.hash);
   return { hash: sent.hash, ret };
 }
+const CONTRACT_ERRORS = {1:'Already initialized',2:'Not found — check the Stream/DvP ID',3:'Invalid amount',4:'Invalid time window',5:'Nothing to claim yet — wait for more to vest',6:'Daily agent cap already reached today',7:'Agent session key expired',8:'Unauthorized — connected wallet is not the required party',9:'Already settled',10:'Proof mismatch — proof text does not match the committed hash',11:'Deadline passed',12:'Deadline not reached yet',13:'Stream cancelled'};
+const friendly = m => { const x = /Error\(Contract, #(\d+)\)/.exec(m); return x && CONTRACT_ERRORS[x[1]] ? CONTRACT_ERRORS[x[1]] : m; };
 const guard = fn => async e => {
   if (e) e.preventDefault();
-  try { await fn(e); } catch (err) { ledger('ERROR', String(err.message || err).slice(0, 180), '—'); }
+  try { await fn(e); } catch (err) { ledger('ERROR', friendly(String(err.message || err)).slice(0, 180), '—'); }
   refresh();
 };
 
@@ -90,7 +102,20 @@ if ($('streamId')) $('streamId').value = store.get('aegisStreamId', $('streamId'
 if ($('dvpId')) $('dvpId').value = store.get('aegisDvpId', $('dvpId').value || 1);
 if ($('settleProof') && store.get('aegisProof', '')) $('settleProof').value = store.get('aegisProof', '');
 
-/* wallet */
+/* wallet: restore across pages/reloads */
+function showWallet() {
+  if (!wallet) return;
+  const b = $('walletBtn');
+  if (b) b.innerHTML = wallet.slice(0, 6) + '…' + wallet.slice(-4) + ' · testnet';
+}
+wallet = store.get('aegisWallet', '') || null;
+if (wallet && !/^G[A-Z2-7]{55}$/.test(wallet)) wallet = null;
+showWallet();
+function autofillFields() {
+  if (!wallet) return;
+  ['sRecipient', 'dRecipient', 'sAgentKey'].forEach(id => { if ($(id) && !$(id).value) $(id).value = wallet; });
+}
+autofillFields();
 on('walletBtn', 'onclick', guard(async () => {
   const conn = await isConnected();
   if (!conn.isConnected) { setText('walletStatus', 'Freighter not detected — install Freighter, switch to Testnet, then connect.'); return; }
@@ -98,14 +123,19 @@ on('walletBtn', 'onclick', guard(async () => {
   if (access.error) throw new Error(access.error.message || 'Access denied');
   wallet = access.address;
   store.set('aegisWallet', wallet);
-  setText('walletBtn', wallet.slice(0, 6) + '…' + wallet.slice(-4));
-  ['sRecipient', 'dRecipient', 'sAgentKey'].forEach(id => { if ($(id)) $(id).value = wallet; });
+  await checkNetwork();
+  showWallet();
+  autofillFields();
   ledger('WALLET', `Freighter connected ${wallet.slice(0, 10)}… (testnet)`, '—');
 }));
 
 /* faucets: real mint transactions on the testnet token contracts */
 on('faucetBtn', 'onclick', guard(async () => { await invoke(C.usdc, 'mint', [addr(wallet), i128(U(10000))], 'FAUCET_USDC'); }));
 on('faucetInvBtn', 'onclick', guard(async () => { await invoke(C.invoiceToken, 'mint', [addr(wallet), i128(U(10))], 'FAUCET_INV'); }));
+
+const isAddr = a => /^G[A-Z2-7]{55}$/.test((a || '').trim());
+function needAddr(id, label) { const v = val(id).trim(); if (!isAddr(v)) throw new Error(label + ' must be a Stellar testnet address (G…, 56 chars). Connect Freighter to autofill your own.'); return v; }
+function needAmount(id, label) { const v = +val(id); if (!(v > 0)) throw new Error(label + ' must be greater than 0.'); return v; }
 
 /* create stream */
 function streamCalc() {
@@ -118,9 +148,10 @@ function streamCalc() {
 
 on('streamForm', 'onsubmit', guard(async () => {
   const now = Math.floor(Date.now() / 1000), hrs = +val('sHours');
-  const agent = val('sType') === 'agent' ? val('sAgentKey').trim() : null;
+  const agent = val('sType') === 'agent' ? needAddr('sAgentKey', 'Agent session key') : null;
+  needAmount('sAmount', 'Stream amount'); if (!(hrs > 0)) throw new Error('Duration must be greater than 0 hours.');
   const r = await invoke(C.escrow, 'create_stream', [
-    addr(wallet), addr(val('sRecipient').trim()), i128(U(val('sAmount'))),
+    addr(wallet), addr(needAddr('sRecipient', 'Recipient')), i128(U(val('sAmount'))),
     u64(now), u64(now + Math.round(hrs * 3600)),
     i128(agent ? U(val('sCap')) : 0n), optAddr(agent),
     u64(now + (+val('sExpiry')) * 86400)], 'CREATE_STREAM');
@@ -140,15 +171,23 @@ async function refreshProof() {
   return h;
 }
 on('dProof', 'oninput', refreshProof); refreshProof();
+function showDeliverable() {
+  const name = val('dDeliverable').trim();
+  if (name) store.set('aegisDeliverable', name);
+  setText('dvpDeliverable', '1 INV token → payer' + (name ? ' · ' + name : ''));
+}
+if ($('dDeliverable') && store.get('aegisDeliverable', '')) $('dDeliverable').value = store.get('aegisDeliverable', '');
+on('dDeliverable', 'oninput', showDeliverable); showDeliverable();
 
 on('dvpForm', 'onsubmit', guard(async () => {
   const now = Math.floor(Date.now() / 1000);
   const hash = await sha256(val('dProof'));
+  needAmount('dAmount', 'Escrow amount');
   const r = await invoke(C.escrow, 'create_dvp', [
-    addr(wallet), addr(val('dRecipient').trim()), i128(U(val('dAmount'))),
+    addr(wallet), addr(needAddr('dRecipient', 'Recipient')), i128(U(val('dAmount'))),
     optAddr(C.invoiceToken), i128(U(1)), bytes(hash),
     u64(now + (+val('dDays')) * 86400)], 'CREATE_DVP');
-  store.set('aegisDvpId', Number(r.ret)); store.set('aegisProof', val('dProof'));
+  store.set('aegisDvpId', Number(r.ret)); store.set('aegisProof', val('dProof')); showDeliverable();
   if ($('dvpId')) $('dvpId').value = Number(r.ret);
   if ($('settleProof')) $('settleProof').value = val('dProof');
   ledger('DVP', 'DvP #' + Number(r.ret) + ' armed — settle below', '—', r.hash);
@@ -187,22 +226,26 @@ async function refresh() {
       view(C.escrow, 'vested', [u64(sid)]), view(C.escrow, 'get_dvp', [u64(did)])]);
     const rate = Number(st.total) / Math.max(1, Number(st.end) - Number(st.start)) / 1e7;
     setHTML('heroRate', '$' + rate.toFixed(4) + '<span>/sec</span>');
-    setText('heroCap', st.daily_cap > 0n ? fmt(st.daily_cap, 2) : '—');
+    setText('heroCap', st.daily_cap > 0n ? fmt(st.daily_cap, 2) + ' / day' : 'No cap set');
     setText('claimable', fmt(claimable));
     if ($('flowFill')) $('flowFill').style.width = (100 * Number(vested) / Math.max(1, Number(st.total))) + '%';
     setText('kvVested', fmt(vested) + ' / ' + fmt(st.total, 2));
-    setText('kvYield', 'share price ' + shareTxt);
+    const sharesVal = BigInt(st.vault_shares) * BigInt(sharePrice) / 10000000n;
+    const streamYield = sharesVal > (BigInt(st.total) - BigInt(st.claimed)) ? sharesVal - (BigInt(st.total) - BigInt(st.claimed)) : 0n;
+    setText('kvYield', fmt(streamYield) + ' · share price ' + shareTxt);
     setText('kvLocked', fmt(BigInt(st.total) - BigInt(st.claimed), 2));
     setText('kvClaimed', fmt(st.claimed, 2));
     setText('kvRate', '$' + rate.toFixed(4) + '/sec · stream #' + sid);
     setText('capText', fmt(st.claimed_today, 2) + ' / ' + (st.daily_cap > 0n ? fmt(st.daily_cap, 2) : 'uncapped'));
     if ($('capFill')) $('capFill').style.width = st.daily_cap > 0n ? Math.min(100 * Number(st.claimed_today) / Number(st.daily_cap), 100) + '%' : '0%';
-    setText('agentKeyLabel', st.agent_key ? String(st.agent_key).slice(0, 10) + '…' : 'none');
+    setText('agentKeyLabel', st.agent_key ? String(st.agent_key).slice(0, 10) + '…' : 'none set');
     setText('streamStamp', enumTag(st.status).toUpperCase());
     setText('dvpAmount', fmt(dvp.amount, 2) + ' USDC · DvP #' + did);
-    setText('dvpDeliverable', '1 INV token → payer');
+    showDeliverable();
     setText('dvpHash', [...new Uint8Array(dvp.proof_hash)].map(b => b.toString(16).padStart(2, '0')).join('').slice(0, 24) + '…');
-    setText('dvpYield', 'vault shares ' + fmt(dvp.vault_shares, 2));
+    const dvpSharesVal = BigInt(dvp.vault_shares) * BigInt(sharePrice) / 10000000n;
+    const dvpYieldAmt = dvpSharesVal > BigInt(dvp.amount) ? dvpSharesVal - BigInt(dvp.amount) : 0n;
+    setText('dvpYield', fmt(dvpYieldAmt) + ' · ' + fmt(dvp.vault_shares, 2) + ' vault shares');
     setText('dvpStamp', enumTag(dvp.status).toUpperCase());
     const balAddr = wallet || st.recipient;
     const bal = fmt(await view(C.usdc, 'balance', [addr(balAddr)]), 2);

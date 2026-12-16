@@ -27,13 +27,13 @@ or released atomically, Delivery-versus-Payment, against a tokenized invoice.</p
 </div>
 <div class="hero-panel" aria-label="Vault at a glance">
 <div class="hero-panel-head"><span class="headrow"><span class="ic " aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="12" cy="12" r="3.5"/><path d="M12 5v2M12 17v2M5 12h2M17 12h2"/></svg></span><span>Yield vault · live</span></span>
-<span class="bare-accent">APY <b id="apyTop">—</b></span></div>
-<div class="vault-figure"><label>Streaming now · showcase stream</label><strong id="heroRate">—</strong></div>
+<span class="bare-accent">Target APY <b id="apyTop">Loading…</b></span></div>
+<div class="vault-figure"><label>Streaming now · live stream</label><strong id="heroRate">Loading…</strong></div>
 <dl class="vault-rows">
-<div><dt>Vault balance</dt><dd id="heroYield">—</dd></div>
-<div><dt>Share price</dt><dd id="shareTop">—</dd></div>
-<div><dt>Agent daily cap</dt><dd id="heroCap">—</dd></div>
-<div><dt>Settlement</dt><dd>Atomic DvP</dd></div></dl><div class="fan" aria-hidden="true"><div class="fan-card"><span class="ic " aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7c4-3 8 3 12 0"/><path d="M4 12c4-3 8 3 12 0"/><path d="M17 9l3 3-3 3"/></svg></span>Stream<small>per-second · capped</small></div><div class="fan-card"><span class="ic sq" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6Z"/><path d="m9 12 2 2 4-4"/></svg></span>Escrow<small>yield while locked</small></div><div class="fan-card"><span class="ic outline" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7Z"/><path d="M14 3v4h4M10 13h5M10 17h5"/></svg></span>DvP<small>atomic settlement</small></div></div>
+<div><dt>Vault balance</dt><dd id="heroYield">Loading…</dd></div>
+<div><dt>Share price</dt><dd id="shareTop">Loading…</dd></div>
+<div><dt>Agent daily cap</dt><dd id="heroCap">Loading…</dd></div>
+<div><dt>Settlement</dt><dd>Atomic DvP</dd></div></dl><div class="fan"><div class="fan-card"><span class="ic " aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7c4-3 8 3 12 0"/><path d="M4 12c4-3 8 3 12 0"/><path d="M17 9l3 3-3 3"/></svg></span>Stream<small>per-second · capped</small></div><div class="fan-card"><span class="ic sq" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6Z"/><path d="m9 12 2 2 4-4"/></svg></span>Escrow<small>yield while locked</small></div><div class="fan-card"><span class="ic outline" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7Z"/><path d="M14 3v4h4M10 13h5M10 17h5"/></svg></span>DvP<small>atomic settlement</small></div></div>
 </div></section>
 
 <section class="card"><div class="card-head"><p class="arch-kicker" style="color:#0a0a0a">How it works</p>
@@ -55,7 +55,7 @@ A compromised agent key can never take more than one day's cap.</p></div>
 <section><div class="grid3">
 <a class="navcard" href="stream.html"><span class="ic " aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7c4-3 8 3 12 0"/><path d="M4 12c4-3 8 3 12 0"/><path d="M17 9l3 3-3 3"/></svg></span><h3>Stream</h3><p>Per-second payment streams with hard daily caps and expiring session keys for AI agents.</p><span class="go">Create &amp; claim →</span></a>
 <a class="navcard" href="escrow.html"><span class="ic sq" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6Z"/><path d="m9 12 2 2 4-4"/></svg></span><h3>Escrow · DvP</h3><p>Atomic Delivery-versus-Payment for tokenized invoices and cryptographic delivery proofs.</p><span class="go">Arm &amp; settle →</span></a>
-<a class="navcard" href="vault.html"><span class="ic " aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="12" cy="12" r="3.5"/><path d="M12 5v2M12 17v2M5 12h2M17 12h2"/></svg></span><h3>Vault</h3><p>The yield vault behind every escrow: live APY, share price, reserves and contract addresses.</p><span class="go">Inspect the vault →</span></a>
+<a class="navcard" href="vault.html"><span class="ic " aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="12" cy="12" r="3.5"/><path d="M12 5v2M12 17v2M5 12h2M17 12h2"/></svg></span><h3>Vault</h3><p>The yield vault behind every escrow: target APY, share price, reserves and contract addresses.</p><span class="go">Inspect the vault →</span></a>
 </div></section>
 
 <section class="card"><div class="card-head"><p class="arch-kicker" style="color:#0a0a0a">Who it pays</p>
@@ -79,29 +79,29 @@ A compromised agent key can never take more than one day's cap.</p></div>
     <div class="grid3">
       <div class="eco-panel">
         <span class="headrow"><span class="ic light" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg></span><p class="arch-kicker">Mainnet pulse</p></span>
-        <strong class="eco-figure" id="ecoLedger">—</strong>
+        <strong class="eco-figure" id="ecoLedger">Loading…</strong>
         <p class="eco-figure-label">latest ledger · closes ~every 5 seconds</p>
         <dl class="vault-rows eco-rows">
-          <div><dt>Transactions in ledger</dt><dd id="ecoTx">—</dd></div>
-          <div><dt>Operations</dt><dd id="ecoOps">—</dd></div>
-          <div><dt>Base fee</dt><dd id="ecoFee">—</dd></div>
-          <div><dt>Protocol</dt><dd id="ecoProto">—</dd></div>
+          <div><dt>Transactions in ledger</dt><dd id="ecoTx">Loading…</dd></div>
+          <div><dt>Operations</dt><dd id="ecoOps">Loading…</dd></div>
+          <div><dt>Base fee</dt><dd id="ecoFee">Loading…</dd></div>
+          <div><dt>Protocol</dt><dd id="ecoProto">Loading…</dd></div>
         </dl>
       </div>
       <div class="eco-panel">
         <span class="headrow"><span class="ic sq" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M15 9.5c-.7-1-4.8-1.2-4.8 1 0 2.8 5.6 1.4 5.6 4 0 2.3-4.3 2-5.3.5"/></svg></span><p class="arch-kicker">Money on Stellar</p></span>
-        <strong class="eco-figure" id="ecoXlm">—</strong>
-        <p class="eco-figure-label">XLM price · <span id="ecoXlmChange">—</span> in 24h</p>
+        <strong class="eco-figure" id="ecoXlm">Loading…</strong>
+        <p class="eco-figure-label">XLM price · <span id="ecoXlmChange">Loading…</span> in 24h</p>
         <dl class="vault-rows eco-rows">
-          <div><dt>Circle USDC holders</dt><dd id="ecoUsdcHolders">—</dd></div>
-          <div><dt>USDC in circulation</dt><dd id="ecoUsdcSupply">—</dd></div>
-          <div><dt>USDC liquidity pools</dt><dd id="ecoUsdcPools">—</dd></div>
-          <div><dt>USDC in Soroban contracts</dt><dd id="ecoUsdcContracts">—</dd></div>
+          <div><dt>Circle USDC holders</dt><dd id="ecoUsdcHolders">Loading…</dd></div>
+          <div><dt>USDC in circulation</dt><dd id="ecoUsdcSupply">Loading…</dd></div>
+          <div><dt>USDC liquidity pools</dt><dd id="ecoUsdcPools">Loading…</dd></div>
+          <div><dt>USDC in Soroban contracts</dt><dd id="ecoUsdcContracts">Loading…</dd></div>
         </dl>
       </div>
       <div class="eco-panel">
         <span class="headrow"><span class="ic " aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3c3 2 5 6 5 10l-5 4-5-4c0-4 2-8 5-10Z"/><circle cx="12" cy="10" r="2"/><path d="M7 14l-3 5 5-2M17 14l3 5-5-2"/></svg></span><p class="arch-kicker">Where Aegis runs</p></span>
-        <strong class="eco-figure eco-figure-sm" id="ecoTestnet">—</strong>
+        <strong class="eco-figure eco-figure-sm" id="ecoTestnet">Loading…</strong>
         <p class="eco-figure-label">Soroban testnet ledger · free to build, no funds at risk</p>
         <dl class="vault-rows eco-rows">
           <div><dt>Smart contracts</dt><dd>Soroban (Rust)</dd></div>
@@ -119,7 +119,7 @@ A compromised agent key can never take more than one day's cap.</p></div>
   
 
 <footer>Aegis Stream · Stellar Hacks: Full Orbit · Free / testnet · Testnet USDC is a faucet token with no value
-<nav class="footnav"><a href="index.html">Home</a><a href="stream.html">Stream</a><a href="escrow.html">Escrow</a><a href="vault.html">Vault</a><a href="https://github.com/CrypJoHub/aegis-stream" target="_blank" rel="noopener">GitHub</a></nav></footer>
+<nav class="footnav"><a href="https://github.com/CrypJoHub/aegis-stream" target="_blank" rel="noopener">GitHub</a></nav></footer>
 </div>
 <script src="app.js"></script><script src="motion-v2.js"></script><script src="motion-v3.js"></script>
 </body></html>

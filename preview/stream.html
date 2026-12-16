@@ -21,7 +21,7 @@ claim more than its daily cap.</p>
 <p class="netline" id="netStatus">Testnet · connecting…</p>
 <p class="netline" id="walletStatus">Live on Stellar testnet</p></div></section>
 <section class="card"><div class="card-head"><span class="headrow"><span class="ic " aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7c4-3 8 3 12 0"/><path d="M4 12c4-3 8 3 12 0"/><path d="M17 9l3 3-3 3"/></svg></span><h2>Create &amp; claim</h2></span>
-<p class="card-sub">Real Soroban transactions on Stellar testnet. Connect Freighter, fund from the faucet on the Vault page, then lock.</p></div>
+<p class="card-sub">Real Soroban transactions on Stellar testnet. Connect Freighter on Testnet. New testnet account? Fund it first with Friendbot (free test XLM for fees), then get testnet USDC from the faucet on the Vault page, then lock. <a href="https://lab.stellar.org/account/fund?network=test" target="_blank" rel="noopener">Friendbot →</a></p></div>
 <div class="grid2"><form id="streamForm" class="inner">
           <div class="inner-head">
             <span class="headrow"><span class="ic " aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7c4-3 8 3 12 0"/><path d="M4 12c4-3 8 3 12 0"/><path d="M17 9l3 3-3 3"/></svg></span><h3>Linear stream</h3></span>
@@ -37,7 +37,7 @@ claim more than its daily cap.</p>
               <option value="human">Human contractor</option>
             </select>
           </label>
-          <label class="field">Recipient address
+          <label class="field">Recipient address <span class="field-hint">who gets paid — the claim must be signed by this wallet (or its agent key below)</span>
             <input id="sRecipient" value="GCMD6XAGGWONNGD7WV5VCLNIVMUX4KT3EW3UJJDWOB5UKH32GEAQA7M5" autocomplete="off">
           </label>
           <div class="row2">
@@ -56,7 +56,7 @@ claim more than its daily cap.</p>
               <input id="sExpiry" type="number" value="7" min="1">
             </label>
           </div>
-          <label class="field">Agent session key address
+          <label class="field">Agent session key address <span class="field-hint">hot key that may claim, capped per day — not the recipient</span>
             <input id="sAgentKey" value="GCSRDK3RO4UY6DISXU7Y2BF64QMZ2RXWTX46DF7PN3D6MHGAMCOY6DSO" autocomplete="off">
           </label>
           <p class="calc" id="streamCalc"></p>
@@ -69,23 +69,23 @@ claim more than its daily cap.</p>
           </div>
 
           <div class="big-ticker">
-            <label>Claimable now · principal + yield</label>
-            <strong id="claimable">$0.0000</strong>
+            <label>Claimable now · vested principal (yield paid on top at claim)</label>
+            <strong id="claimable">Loading…</strong>
           </div>
           <div class="flowbar" role="presentation"><div id="flowFill"></div></div>
 
           <table class="kv">
-            <tr><td>Vested principal</td><td id="kvVested">—</td></tr>
-            <tr><td>Yield accrued on unclaimed</td><td id="kvYield">—</td></tr>
-            <tr><td>Still locked in vault</td><td id="kvLocked">—</td></tr>
-            <tr><td>Claimed to wallet</td><td id="kvClaimed">—</td></tr>
-            <tr><td>Rate</td><td id="kvRate">—</td></tr>
+            <tr><td>Vested principal</td><td id="kvVested">Loading…</td></tr>
+            <tr><td>Yield accrued on unclaimed</td><td id="kvYield">Loading…</td></tr>
+            <tr><td>Still locked in vault</td><td id="kvLocked">Loading…</td></tr>
+            <tr><td>Claimed to wallet</td><td id="kvClaimed">Loading…</td></tr>
+            <tr><td>Rate</td><td id="kvRate">Loading…</td></tr>
           </table>
 
           <div class="capmeter">
-            <div class="cap-head"><span>Agent session key · today</span><span id="capText">$0 / $100</span></div>
+            <div class="cap-head"><span>Agent session key · today</span><span id="capText">Loading…</span></div>
             <div class="flowbar cap"><div id="capFill"></div></div>
-            <p class="note small">Session key <span class="mono" id="agentKeyLabel">—</span> ·
+            <p class="note small">Session key <span class="mono" id="agentKeyLabel">Loading…</span> ·
             cap enforced on-chain in <span class="mono">claim_by_agent</span></p>
           </div>
 
@@ -117,7 +117,7 @@ claim more than its daily cap.</p>
   
 
 <footer>Aegis Stream · Stellar Hacks: Full Orbit · Free / testnet · Testnet USDC is a faucet token with no value
-<nav class="footnav"><a href="index.html">Home</a><a href="stream.html">Stream</a><a href="escrow.html">Escrow</a><a href="vault.html">Vault</a><a href="https://github.com/CrypJoHub/aegis-stream" target="_blank" rel="noopener">GitHub</a></nav></footer>
+<nav class="footnav"><a href="https://github.com/CrypJoHub/aegis-stream" target="_blank" rel="noopener">GitHub</a></nav></footer>
 </div>
 <script src="app.js"></script><script src="motion-v2.js"></script><script src="motion-v3.js"></script>
 </body></html>

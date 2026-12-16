@@ -236,3 +236,7 @@ button:focus,a:focus,input:focus,select:focus,textarea:focus,[tabindex]:focus{ou
 @media(max-width:760px){.topbar{backdrop-filter:none;-webkit-backdrop-filter:none;background:#fff}}
 .wordmark{white-space:nowrap}
 @media(max-width:760px){.wordmark{font-size:19px}.topbar{gap:10px}.topbar .btn-dark{padding:11px 14px;font-size:13.5px}}
+
+/* breathing room between main contents and footer (2026-12-16) */
+footer{margin-top:clamp(88px,11vw,144px);padding-top:8px}
+@media(max-width:760px){footer{margin-top:96px}}

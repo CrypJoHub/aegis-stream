@@ -9,7 +9,9 @@ paid from yield-generating USDC vaults, with atomic Delivery-versus-Payment
 
 Built for **Stellar Hacks: Full Orbit** ($10,000, deadline 29 Dec 2026 21:00 WAT).
 
-**Live site:** https://sluice-payfi.vercel.app (Stellar testnet, Freighter)
+**Live: https://aegis-stream.vercel.app** — Home / Stream / Escrow / Vault,
+running against the Stellar testnet contracts below. No demo mode, no mock
+balances: connect Freighter on Testnet and transact for real.
 
 ## The problem
 
@@ -39,38 +41,27 @@ All locked USDC is deposited into the vault as shares.
    payer and/or a proof matching the committed SHA-256 is submitted. If the
    delivery leg fails, the payment leg reverts with it. Refund after deadline.
 
-### Site · multi-page, Freighter
-The live site is multi-page — **Home / Stream / Escrow / Vault**:
-
-- **Home** — introduces the protocol, live vault panel (APY, share price,
-  rate, agent cap from chain), how it works, who it pays, and live Stellar
-  network data (mainnet pulse, XLM, USDC in circulation, testnet ledger —
-  from Horizon/CoinGecko) below.
-- **Stream** — create a linear stream; live claim panel with claimable
-  principal + yield, agent cap meter, **Claim** / **Claim as agent (capped)**.
-- **Escrow** — create an atomic DvP escrow; settle panel with proof
-  commitment and delivery-leg toggle, **Atomic Settle**.
-- **Vault** — live APY / share price / total assets / adapter reserve,
-  testnet faucet buttons, and all five deployed contract addresses with
-  explorer links.
-
-Black/white type (Fraunces + Public Sans, IBM Plex Mono for data),
-Coin Current logo, Iconly-style icons and spring micro-interactions.
-No demo mode: figures come from Soroban RPC / Horizon, and every
-create/claim/settle is a real Freighter-signed testnet transaction.
-`frontend/` holds an earlier Next.js + Freighter variant of the dashboard.
+### Frontend · multi-page + Freighter
+Four pages, each wired to the deployed contracts:
+- **Home** — the product in one screen, live vault/stream figures, and live
+  Stellar network data from Horizon (mainnet pulse, Circle USDC circulation,
+  testnet ledger), refreshed in the browser.
+- **Stream** — create a per-second stream, watch claimable principal + yield
+  tick, **Claim** or **Claim as agent (capped)** against the daily cap meter.
+- **Escrow** — create an atomic DvP escrow and **Atomic Settle** it against a
+  tokenized invoice / SHA-256 proof.
+- **Vault** — live Target APY, share price, total assets and adapter reserve
+  read from Soroban RPC, the testnet USDC/INV faucets, and every contract ID
+  linked to the explorer.
 
 ## Run it
 
-Live site (static multi-page bundle, Freighter signing, Soroban RPC reads/writes):
+Live site: **https://aegis-stream.vercel.app**
+
+Locally (static bundle, Freighter signing, Soroban RPC reads/writes):
 ```bash
 cd preview && python3 -m http.server 8124   # http://127.0.0.1:8124
 # source: preview/src/app-live.js  (esbuild bundle -> preview/app.js)
-```
-
-Next.js app:
-```bash
-cd frontend && npm install && npm run dev
 ```
 
 Contracts (needs Rust + Stellar CLI):
@@ -82,7 +73,7 @@ node ../scripts/deploy-testnet.mjs   # deploys + initializes + real txs, writes 
 
 ## Live on Stellar testnet (16 Dec 2026)
 
-No demo mode. The site reads/writes these deployed Soroban contracts;
+No demo mode. The dashboard reads/writes these deployed Soroban contracts;
 connect Freighter (testnet), tap **Get 10,000 testnet USDC** (real faucet
 mint tx), then create/claim/settle for real.
 
@@ -103,7 +94,9 @@ Real transactions (stellar.expert/explorer/testnet/tx/…):
 - Showcase stream #1: `13d6f9bfe5c083deab908dd9aa5f1b8d348ba56bc7aeb0a3681a1d02c8cdd04f` · DvP #1: `a94e1e5dc615f37e74baad687d4bbb40d335be12b55914509a331b624455a8af`
 
 Full record: `deployment.json`. Unit tests: 3/3 pass (`cargo test`,
-soroban-sdk 30, protocol 30).
+soroban-sdk 30, protocol 30). Vault accounting verified against custody
+16 Dec 2026: `total_assets` $9,640.05 exactly equals the USDC balance held
+by the vault contract; share price 1.0100000, Target APY 5.20%.
 
 Honest limits:
 - Testnet USDC is an Aegis faucet token (SEP-41, public mint), **not Circle
@@ -126,9 +119,10 @@ contracts/yield_vault/          Contract 1 — USDC vault shares
 contracts/programmable_escrow/  Contract 2 — streams, agent caps, atomic DvP
 contracts/mock_yield_adapter/   testnet yield reserve (Blend on mainnet)
 contracts/test_usdc/            testnet USDC faucet token (SEP-41)
-frontend/                       Next.js + Freighter dashboard variant
 preview/                        live multi-page site: index/stream/escrow/vault
                                 (+ style/motion CSS, logo.svg, fonts/, src/app-live.js)
+frontend/                       earlier Next.js + Freighter dashboard variant
 scripts/deploy-testnet.mjs      live testnet deploy + real transactions
+scripts/e2e-test.mjs            end-to-end testnet test (fresh Friendbot wallets)
 docs/                           site screenshots (home/stream/escrow/vault)
 ```

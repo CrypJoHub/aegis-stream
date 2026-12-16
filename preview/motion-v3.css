@@ -36,10 +36,7 @@
 @keyframes march{to{background-position:34px 0}}
 .live-dot{animation:pulse 1.8s ease-in-out infinite}
 @keyframes pulse{50%{transform:scale(1.55);opacity:.55}}
-.fan-card{transition:transform .55s cubic-bezier(.34,1.6,.4,1)}
-.fan:hover .fan-card:first-child{transform:rotate(-7deg) translate(-10px,-6px)}
-.fan:hover .fan-card:last-child{transform:rotate(7deg) translate(10px,-6px)}
-.fan:hover .fan-card:nth-child(2){transform:translateY(-12px) scale(1.04)}
+.fan-card{transition:transform .66s cubic-bezier(.22,1,.36,1)}
 .toggle .thumb{transition:transform .5s cubic-bezier(.34,1.8,.4,1),border-radius .4s}
 input,select{transition:border-color .25s,box-shadow .25s,transform .25s}
 input:focus,select:focus{outline:none;border-color:#0a0a0a;box-shadow:0 0 0 4px rgba(0,0,0,.1);transform:translateY(-1px)}

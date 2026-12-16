@@ -32,9 +32,13 @@
 .toggle .track .t-ic{position:absolute;top:50%;width:16px;height:16px;transform:translateY(-50%);fill:none;stroke-width:2.6;stroke-linecap:round;transition:opacity .3s}
 .toggle .t-off{right:9px;stroke:#777}.toggle .t-on{left:9px;stroke:#fff;opacity:0}
 .toggle input:checked+.track .t-on{opacity:1}.toggle input:checked+.track .t-off{opacity:0}
-/* stacked fan cards: click to cycle, top card lifts */
-.fan{cursor:pointer}
-.fan-card{transition:transform .65s cubic-bezier(.22,1.35,.36,1),box-shadow .4s,opacity .4s}
+/* stacked fan cards: swipe/drag or tap to cycle, top card lifts */
+.fan{cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;outline:none}
+.fan:focus-visible{outline:2px solid #fff;outline-offset:6px;border-radius:24px}
+.fan.dragging{cursor:grabbing}
+.fan-card{transition:transform .66s cubic-bezier(.22,1,.36,1),box-shadow .45s cubic-bezier(.22,1,.36,1),opacity .45s cubic-bezier(.22,1,.36,1);will-change:transform}
+.fan.dragging .fan-card,.fan.animating .fan-card{transition:none}
+.fan .fan-card.drag-top{transition:none;box-shadow:0 34px 54px -18px rgba(0,0,0,.78)}
 .fan[data-top="0"] .fan-card:nth-child(1),.fan[data-top="1"] .fan-card:nth-child(2),.fan[data-top="2"] .fan-card:nth-child(3){z-index:5;box-shadow:0 26px 44px -16px rgba(0,0,0,.7)}
 .fan-hint{text-align:center;font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.55;margin-top:6px;font-family:"IBM Plex Mono",monospace}
 /* tab pill stretch while travelling */

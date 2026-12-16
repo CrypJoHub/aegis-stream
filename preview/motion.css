@@ -32,9 +32,6 @@
 .fan-card:nth-child(1){transform:translateX(-118%) rotate(-9deg)}
 .fan-card:nth-child(2){transform:translateX(-50%) translateY(-8px);z-index:2}
 .fan-card:nth-child(3){transform:translateX(18%) rotate(9deg)}
-.hero-panel:hover .fan-card:nth-child(1){transform:translateX(-124%) rotate(-14deg) translateY(-6px)}
-.hero-panel:hover .fan-card:nth-child(2){transform:translateX(-50%) translateY(-18px) scale(1.04)}
-.hero-panel:hover .fan-card:nth-child(3){transform:translateX(24%) rotate(14deg) translateY(-6px)}
 .fan-card .ic{width:32px;height:32px;margin-bottom:8px}.fan-card .ic svg{width:18px;height:18px}
 @media(max-width:640px){.fan-card{width:118px}.tab-pill{border-radius:24px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}

@@ -22,6 +22,5 @@ if (!reduced && matchMedia('(pointer:fine)').matches) {
     c.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100) + '%');
     c.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100) + '%'); }));
 }
-const fan = document.querySelector('.fan');
-if (fan) fan.addEventListener('click', () => fan.appendChild(fan.firstElementChild));
+// Fan swipe/tap cycling is handled in motion-v2.js.
 })();

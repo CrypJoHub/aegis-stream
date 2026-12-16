@@ -21,7 +21,7 @@ settling payment and deliverable ownership atomically. If either leg fails, both
 <p class="netline" id="netStatus">Testnet · connecting…</p>
 <p class="netline" id="walletStatus">Live on Stellar testnet</p></div></section>
 <section class="card"><div class="card-head"><span class="headrow"><span class="ic sq" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6Z"/><path d="m9 12 2 2 4-4"/></svg></span><h2>Arm &amp; settle</h2></span>
-<p class="card-sub">Real Soroban transactions on Stellar testnet. The proof is hashed in your browser, never stored raw.</p></div>
+<p class="card-sub">Real Soroban transactions on Stellar testnet. The proof is hashed in your browser, never stored raw. Connect Freighter on Testnet; a new account needs Friendbot test XLM for fees first. <a href="https://lab.stellar.org/account/fund?network=test" target="_blank" rel="noopener">Friendbot →</a></p></div>
 <div class="grid2"><form id="dvpForm" class="inner">
           <div class="inner-head">
             <span class="headrow"><span class="ic sq" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6Z"/><path d="m9 12 2 2 4-4"/></svg></span><h3>Atomic DvP escrow</h3></span>
@@ -31,7 +31,7 @@ settling payment and deliverable ownership atomically. If either leg fails, both
           <b>same transaction</b>: a tokenized invoice transfer, or a proof whose
           SHA-256 matches the commitment below. Both legs, or neither.</p>
 
-          <label class="field">Recipient address
+          <label class="field">Recipient / seller address <span class="field-hint">who gets paid — this wallet must hold the invoice token and sign the settle</span>
             <input id="dRecipient" value="GCMD6XAGGWONNGD7WV5VCLNIVMUX4KT3EW3UJJDWOB5UKH32GEAQA7M5" autocomplete="off">
           </label>
           <div class="row2">
@@ -42,7 +42,7 @@ settling payment and deliverable ownership atomically. If either leg fails, both
               <input id="dDays" type="number" value="14" min="1">
             </label>
           </div>
-          <label class="field">Tokenized deliverable / invoice
+          <label class="field">Deliverable name <span class="field-hint">label shown below; on-chain leg is 1 INV token → payer</span>
             <input id="dDeliverable" value="INV-1042 · landing-page.zip" autocomplete="off">
           </label>
           <label class="field">Deliverable proof <span class="field-hint">hashed, never stored raw</span>
@@ -58,10 +58,10 @@ settling payment and deliverable ownership atomically. If either leg fails, both
           </div>
 
           <table class="kv kv-top">
-            <tr><td>Escrowed</td><td id="dvpAmount">$2,500.00 USDC</td></tr>
+            <tr><td>Escrowed</td><td id="dvpAmount">Loading…</td></tr>
             <tr><td>Deliverable</td><td id="dvpDeliverable">INV-1042 · landing-page.zip</td></tr>
-            <tr><td>Proof commitment</td><td class="mono small" id="dvpHash">—</td></tr>
-            <tr><td>Yield while locked</td><td id="dvpYield">$0.0000</td></tr>
+            <tr><td>Proof commitment</td><td class="mono small" id="dvpHash">Loading…</td></tr>
+            <tr><td>Yield while locked</td><td id="dvpYield">Loading…</td></tr>
           </table>
 
           <label class="toggle"><input type="checkbox" id="deliverToken" checked><span class="track"><svg class="t-ic t-on" viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7Z"/></svg><svg class="t-ic t-off" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="thumb"><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg></span></span>
@@ -74,8 +74,8 @@ settling payment and deliverable ownership atomically. If either leg fails, both
           <p class="note small" id="settleMsg">Wrong proof or missing delivery leg ⇒ the whole transaction reverts on-chain.</p>
 
           <div class="walletbox">
-            <span>Recipient wallet</span>
-            <strong id="walletBal">$0.00</strong>
+            <span>Connected wallet · testnet USDC</span>
+            <strong id="walletBal">Loading…</strong>
           </div>
         </section>
       
@@ -100,7 +100,7 @@ settling payment and deliverable ownership atomically. If either leg fails, both
   
 
 <footer>Aegis Stream · Stellar Hacks: Full Orbit · Free / testnet · Testnet USDC is a faucet token with no value
-<nav class="footnav"><a href="index.html">Home</a><a href="stream.html">Stream</a><a href="escrow.html">Escrow</a><a href="vault.html">Vault</a><a href="https://github.com/CrypJoHub/aegis-stream" target="_blank" rel="noopener">GitHub</a></nav></footer>
+<nav class="footnav"><a href="https://github.com/CrypJoHub/aegis-stream" target="_blank" rel="noopener">GitHub</a></nav></footer>
 </div>
 <script src="app.js"></script><script src="motion-v2.js"></script><script src="motion-v3.js"></script>
 </body></html>
