@@ -1,0 +1,20 @@
+# Secrets — never commit keys or env files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*secret*
+*keypair*
+
+# Dependencies / build output
+node_modules/
+.next/
+dist/
+contracts/target/
+target/
+
+# Local tooling / OS
+.DS_Store
+*.log
+.vercel/

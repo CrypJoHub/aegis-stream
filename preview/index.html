@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ededed">
+<title>Aegis Stream — Yield-Bearing Programmable Escrow on Soroban</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Aegis Stream home">
+      <span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="wordmark">Aegis Stream</span>
+    </a>
+    <p class="topmeta">Stellar Hacks · Full Orbit<br>Soroban · USDC · Testnet</p>
+    <button id="walletBtn" class="btn btn-dark" type="button">Connect Freighter</button>
+  </header>
+
+  <!-- ============ HERO ============ -->
+  <section class="card card-deep hero">
+    <div class="hero-copy">
+      <p class="kicker">Programmable yield-escrow for work &amp; agents</p>
+      <h1>Escrow that earns<br>while it waits.</h1>
+      <p class="lede">Lock USDC once. It sits in a yield vault while it streams
+      per-second to a contractor or an AI agent — or releases atomically,
+      Delivery-versus-Payment, the instant a tokenized invoice or proof lands.</p>
+      <p class="netline" id="netStatus">Testnet · connecting to Horizon…</p>
+      <p class="netline" id="walletStatus">Contracts live on Stellar testnet · connect Freighter to transact</p>
+      <div class="btnrow"><button class="btn btn-gold" id="faucetBtn" type="button">Get 10,000 testnet USDC</button>
+      <button class="btn btn-ghost" id="faucetInvBtn" type="button">Get invoice token</button></div>
+    </div>
+
+    <div class="hero-panel" aria-label="Vault at a glance">
+      <div class="hero-panel-head">
+        <span>Yield vault</span>
+        <span class="bare-accent">APY <b id="apyTop">5.20%</b></span>
+      </div>
+      <div class="vault-figure">
+        <label>Streaming now</label>
+        <strong id="heroRate">$1.0000<span>/sec</span></strong>
+      </div>
+      <dl class="vault-rows">
+        <div><dt>Yield earned in vault</dt><dd id="heroYield">$0.0000</dd></div>
+        <div><dt>Share price</dt><dd id="shareTop">1.0000000</dd></div>
+        <div><dt>Agent daily cap</dt><dd id="heroCap">$100.00</dd></div>
+        <div><dt>Settlement</dt><dd>Atomic DvP</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ============ TABS ============ -->
+  <nav class="tabs" role="tablist" aria-label="Aegis Stream dashboard">
+    <button class="tab active" data-tab="create" role="tab" aria-selected="true" type="button">
+      <span class="tab-num">01</span> Create escrow / stream
+    </button>
+    <button class="tab" data-tab="live" role="tab" aria-selected="false" type="button">
+      <span class="tab-num">02</span> Live recipient / agent view
+    </button>
+  </nav>
+
+  <!-- ============ TAB 1 : CREATE ============ -->
+  <main id="tab-create" class="tabpage active">
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <h2>Fund an escrow</h2>
+          <p class="card-sub">One vault, two release modes. Pick how the money moves.</p>
+        </div>
+      </div>
+
+      <div class="grid2">
+        <form id="streamForm" class="inner">
+          <div class="inner-head">
+            <h3>Linear stream</h3>
+            <span class="stamp teal">Mode 1 · Streaming</span>
+          </div>
+          <p class="note">Per-second vesting. The unwithdrawn balance keeps earning
+          vault yield. Give an AI agent a session key with a hard daily cap — a
+          compromised hot key can never drain more than one day's budget.</p>
+
+          <label class="field">Recipient type
+            <select id="sType">
+              <option value="agent">AI agent (session key + daily cap)</option>
+              <option value="human">Human contractor</option>
+            </select>
+          </label>
+          <label class="field">Recipient address
+            <input id="sRecipient" value="GCMD6XAGGWONNGD7WV5VCLNIVMUX4KT3EW3UJJDWOB5UKH32GEAQA7M5" autocomplete="off">
+          </label>
+          <div class="row2">
+            <label class="field">Amount (USDC)
+              <input id="sAmount" type="number" value="3600" min="1">
+            </label>
+            <label class="field">Duration (hours)
+              <input id="sHours" type="number" value="1" min="0.01" step="0.01">
+            </label>
+          </div>
+          <div class="row2">
+            <label class="field">Agent daily cap (USDC)
+              <input id="sCap" type="number" value="100" min="0">
+            </label>
+            <label class="field">Session key expiry (days)
+              <input id="sExpiry" type="number" value="7" min="1">
+            </label>
+          </div>
+          <label class="field">Agent session key address
+            <input id="sAgentKey" value="GCSRDK3RO4UY6DISXU7Y2BF64QMZ2RXWTX46DF7PN3D6MHGAMCOY6DSO" autocomplete="off">
+          </label>
+          <p class="calc" id="streamCalc"></p>
+          <button class="btn btn-gold btn-block" type="submit">Lock USDC in vault → start stream</button>
+        </form>
+
+        <form id="dvpForm" class="inner">
+          <div class="inner-head">
+            <h3>Atomic DvP escrow</h3>
+            <span class="stamp amber">Mode 2 · Milestone</span>
+          </div>
+          <p class="note">Funds release only when the deliverable leg lands in the
+          <b>same transaction</b>: a tokenized invoice transfer, or a proof whose
+          SHA-256 matches the commitment below. Both legs, or neither.</p>
+
+          <label class="field">Recipient address
+            <input id="dRecipient" value="GCMD6XAGGWONNGD7WV5VCLNIVMUX4KT3EW3UJJDWOB5UKH32GEAQA7M5" autocomplete="off">
+          </label>
+          <div class="row2">
+            <label class="field">Amount (USDC)
+              <input id="dAmount" type="number" value="2500" min="1">
+            </label>
+            <label class="field">Deadline (days)
+              <input id="dDays" type="number" value="14" min="1">
+            </label>
+          </div>
+          <label class="field">Tokenized deliverable / invoice
+            <input id="dDeliverable" value="INV-1042 · landing-page.zip" autocomplete="off">
+          </label>
+          <label class="field">Deliverable proof <span class="field-hint">hashed, never stored raw</span>
+            <input id="dProof" value="invoice-1042-signed-deliverable" autocomplete="off">
+          </label>
+          <p class="calc mono" id="proofHash">SHA-256 commitment: …</p>
+          <button class="btn btn-gold btn-block" type="submit">Lock USDC → arm atomic settlement</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ TAB 2 : LIVE ============ -->
+  <main id="tab-live" class="tabpage">
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <h2>Live view</h2>
+          <p class="card-sub">What the recipient — human or agent — sees and can claim, read live from Soroban.</p>
+        <div class="row2"><label class="field">Stream ID<input id="streamId" type="number" value="1" min="0"></label>
+        <label class="field">DvP ID<input id="dvpId" type="number" value="1" min="0"></label></div>
+        </div>
+      </div>
+
+      <div class="grid2">
+        <section class="inner">
+          <div class="inner-head">
+            <h3>Live stream</h3>
+            <span class="stamp teal" id="streamStamp">Streaming</span>
+          </div>
+
+          <div class="big-ticker">
+            <label>Claimable now · principal + yield</label>
+            <strong id="claimable">$0.0000</strong>
+          </div>
+          <div class="flowbar" role="presentation"><div id="flowFill"></div></div>
+
+          <table class="kv">
+            <tr><td>Vested principal</td><td id="kvVested">—</td></tr>
+            <tr><td>Yield accrued on unclaimed</td><td id="kvYield">—</td></tr>
+            <tr><td>Still locked in vault</td><td id="kvLocked">—</td></tr>
+            <tr><td>Claimed to wallet</td><td id="kvClaimed">—</td></tr>
+            <tr><td>Rate</td><td id="kvRate">—</td></tr>
+          </table>
+
+          <div class="capmeter">
+            <div class="cap-head"><span>Agent session key · today</span><span id="capText">$0 / $100</span></div>
+            <div class="flowbar cap"><div id="capFill"></div></div>
+            <p class="note small">Session key <span class="mono" id="agentKeyLabel">—</span> ·
+            cap enforced on-chain in <span class="mono">claim_by_agent</span></p>
+          </div>
+
+          <div class="btnrow">
+            <button class="btn btn-gold" id="claimBtn" type="button">Claim</button>
+            <button class="btn btn-ghost" id="claimAgentBtn" type="button">Claim as agent (capped)</button>
+          </div>
+        </section>
+
+        <section class="inner">
+          <div class="inner-head">
+            <h3>Atomic settlement</h3>
+            <span class="stamp amber" id="dvpStamp">Locked</span>
+          </div>
+
+          <table class="kv kv-top">
+            <tr><td>Escrowed</td><td id="dvpAmount">$2,500.00 USDC</td></tr>
+            <tr><td>Deliverable</td><td id="dvpDeliverable">INV-1042 · landing-page.zip</td></tr>
+            <tr><td>Proof commitment</td><td class="mono small" id="dvpHash">—</td></tr>
+            <tr><td>Yield while locked</td><td id="dvpYield">$0.0000</td></tr>
+          </table>
+
+          <label class="check">
+            <input type="checkbox" id="deliverToken" checked>
+            <span>Transfer tokenized invoice → payer <span class="field-hint">(delivery leg)</span></span>
+          </label>
+          <label class="field">Submit proof
+            <input id="settleProof" value="invoice-1042-signed-deliverable" autocomplete="off">
+          </label>
+          <button class="btn btn-gold btn-block" id="settleBtn" type="button">Atomic settle — both legs, one tx</button>
+          <p class="note small" id="settleMsg">Wrong proof or missing delivery leg ⇒ the whole transaction reverts on-chain.</p>
+
+          <div class="walletbox">
+            <span>Recipient wallet</span>
+            <strong id="walletBal">$0.00</strong>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ LEDGER ============ -->
+  <section class="card">
+    <div class="card-head">
+      <div>
+        <h2>Settlement ledger</h2>
+        <p class="card-sub">Real Stellar testnet transactions. Every row links to the explorer.</p>
+      </div>
+    </div>
+    <div class="tablewrap">
+      <table id="ledgerTable">
+        <thead><tr><th>Time</th><th>Event</th><th>Detail</th><th>Amount</th><th>Tx</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============ STELLAR LIVE ============ -->
+  <section class="card card-deep stellar-live" aria-label="Stellar network, live">
+    <div class="card-head stellar-head">
+      <div>
+        <p class="kicker"><span class="live-dot" aria-hidden="true"></span>Stellar · live from Horizon</p>
+        <h2>The network Aegis settles on.</h2>
+        <p class="card-sub">Real chain data, refreshed in your browser — mainnet pulse, the
+        USDC this vault holds, and the testnet your escrows run on.</p>
+      </div>
+      <p class="stellar-updated" id="ecoUpdated">Connecting…</p>
+    </div>
+    <div class="grid3">
+      <div class="eco-panel">
+        <p class="arch-kicker">Mainnet pulse</p>
+        <strong class="eco-figure" id="ecoLedger">—</strong>
+        <p class="eco-figure-label">latest ledger · closes ~every 5 seconds</p>
+        <dl class="vault-rows eco-rows">
+          <div><dt>Transactions in ledger</dt><dd id="ecoTx">—</dd></div>
+          <div><dt>Operations</dt><dd id="ecoOps">—</dd></div>
+          <div><dt>Base fee</dt><dd id="ecoFee">—</dd></div>
+          <div><dt>Protocol</dt><dd id="ecoProto">—</dd></div>
+        </dl>
+      </div>
+      <div class="eco-panel">
+        <p class="arch-kicker">Money on Stellar</p>
+        <strong class="eco-figure" id="ecoXlm">—</strong>
+        <p class="eco-figure-label">XLM price · <span id="ecoXlmChange">—</span> in 24h</p>
+        <dl class="vault-rows eco-rows">
+          <div><dt>Circle USDC holders</dt><dd id="ecoUsdcHolders">—</dd></div>
+          <div><dt>USDC in circulation</dt><dd id="ecoUsdcSupply">—</dd></div>
+          <div><dt>USDC liquidity pools</dt><dd id="ecoUsdcPools">—</dd></div>
+          <div><dt>USDC in Soroban contracts</dt><dd id="ecoUsdcContracts">—</dd></div>
+        </dl>
+      </div>
+      <div class="eco-panel">
+        <p class="arch-kicker">Where Aegis runs</p>
+        <strong class="eco-figure eco-figure-sm" id="ecoTestnet">—</strong>
+        <p class="eco-figure-label">Soroban testnet ledger · free to build, no funds at risk</p>
+        <dl class="vault-rows eco-rows">
+          <div><dt>Smart contracts</dt><dd>Soroban (Rust)</dd></div>
+          <div><dt>Yield source</dt><dd>Blend pools</dd></div>
+          <div><dt>Wallet</dt><dd>Freighter</dd></div>
+          <div><dt>Finality</dt><dd>~5 seconds</dd></div>
+        </dl>
+      </div>
+    </div>
+    <p class="eco-foot">Sources: horizon.stellar.org · horizon-testnet.stellar.org · CoinGecko.
+    Figures are live network data, not Aegis balances. Blend is the mainnet yield adapter;
+    testnet yield is paid from a funded on-chain reserve adapter.</p>
+  </section>
+
+  <footer>Aegis Stream · Stellar Hacks: Full Orbit · Free / testnet · Testnet USDC is a faucet token with no value</footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

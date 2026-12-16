@@ -1,0 +1,53 @@
+{
+  "network": "testnet",
+  "contracts": {
+    "usdc": "CD3WHKWRVFNALOMWL6EAXVD6WLX7MEX64H4RT54KQQGG5EKAYQNYZDCU",
+    "invoiceToken": "CAUYYVGKB6TAN57UAKJNG2V2QAYV2LQFWB6WZZJZIZSI4SD73O46BWA5",
+    "yieldAdapter": "CC2JT5I7DCZGUGR6TJASZL2V2MLVZLBZE4NRVVYYIBNZLGVE2NQWX2HR",
+    "yieldVault": "CDGGJH55XLXRHDMQTPSCDOQJ7YNWBWD56J2FOA5XA2AB32WNYI2GDZCN",
+    "programmableEscrow": "CBLJS33SZROPCYLIKECX2CSTEOBKBJJRJZL6HKP76CTYNH5GU7RUCIMR"
+  },
+  "txs": {
+    "upload_usdc": "79b14c48e3ae929cffcf6757023918a964e87c29974f57a9f9f134814fb97aa3",
+    "deploy_usdc": "d66f4bfded84f2e88ebf34857f50a252e8c30738aae21bda498081ba292533c7",
+    "upload_invoiceToken": "c7d6dbbb76233dcc2f265869688cd95c21d27c0cd6a9a1f1a86fabd20e2f4c0b",
+    "deploy_invoiceToken": "7ee1acf504800e20d93df4e240e75efa91c8b8ffcf906e0c85ca296b7752d066",
+    "upload_yieldAdapter": "f2ca0882a5b62a5237347bad6190b8eb60d2503eb0fad4dec36b3642be07053b",
+    "deploy_yieldAdapter": "fa5c387bdfe002db4b871c9eb8131e4f97776b7d1b1260d579d3b0690eabe97c",
+    "upload_yieldVault": "adb0df50ddd41d3820ab469a23400dadc861601b03df384f18c5b14383d9e138",
+    "deploy_yieldVault": "4b590b279df6d77abb37a5066e47be5fd74ac5b3857aba5b695d071113ec2891",
+    "upload_programmableEscrow": "a75ed66b5088f7299d415ecdc555ce41c994864f72c1b463cb6efae9ebe73c27",
+    "deploy_programmableEscrow": "c3c022cd34ca61cd81fd78f58612f91fabba6fb573e42c328402153e4cf3f71f",
+    "init_usdc": "0732727e3cece0eb4a64f2762c788bb7f4b863cf6245405a94db2f6c17fabebd",
+    "init_invoice": "47163aecfbfbe5601b4e6609c8364b49f750ef45d2bc87b86843c0550e205e3e",
+    "init_adapter": "fc355b8250c710c6166cc692ba90429aeac1cb8659ac886d09756c059ac08cb3",
+    "init_vault": "930324d9fd8fb17c656ed46199908d7016cc45d2a2286cb82894581dd5854ca1",
+    "adapter_set_vault": "47cd5a87c8c55122adf6958fc3d9623063bea0d46b1340fe5bcf542ec4f646f5",
+    "init_escrow": "f775746fe517c5fc5d2eef427cf0b274bb955ae0232b2dacc2e5d31173299762",
+    "mint_usdc_deployer": "a4c5ddb9a7980be67f385f7262231303a74e40ec419b386a482cafb08eab33a7",
+    "mint_invoice_recipient": "4aea442ea55a676728e28362d7eb68c759fcc88a744e74dcdf616fb3f3a0ff27",
+    "fund_adapter_reserve": "fbf0627fc8f772e6e90f1722749ccdc537316ccb83d930d0f2bf2a95b67512fd",
+    "create_stream_0": "a46de76d0c40f88585f3c8b44c689afccf97bc1eb8e42c0e9bc9d11ee978f01a",
+    "create_dvp_0": "985335981d1b99ded39e38e8bb8931d2cbfe51fb269a4c75898664ebe880bacb",
+    "harvest_yield_61": "b400dc6ab72c303ffb24a38fa0e24dbb9b4856a32452930662626d9322338b7a",
+    "claim_by_agent": "eae8644c7db6ad4bb024d7e1ed92c482ce2d2be26d6aa24c1fdc8ccc50c11d38",
+    "settle_dvp": "9292813006283bebdecfa15872b5febbf471329f22ad167a76f7fd5f6ee02600",
+    "create_showcase_stream": "13d6f9bfe5c083deab908dd9aa5f1b8d348ba56bc7aeb0a3681a1d02c8cdd04f",
+    "create_showcase_dvp": "a94e1e5dc615f37e74baad687d4bbb40d335be12b55914509a331b624455a8af"
+  },
+  "accounts": {
+    "deployer": "GCG6LUB7B6FZ4NPBTXXSTHSDLPTTZQ3Z6CXMU4HF4M7SYM46ZM7H6HAF",
+    "recipient": "GCMD6XAGGWONNGD7WV5VCLNIVMUX4KT3EW3UJJDWOB5UKH32GEAQA7M5",
+    "agent": "GCSRDK3RO4UY6DISXU7Y2BF64QMZ2RXWTX46DF7PN3D6MHGAMCOY6DSO"
+  },
+  "initialized": true,
+  "funded": true,
+  "streamId": 0,
+  "dvpId": 0,
+  "harvested": true,
+  "agentClaimed": true,
+  "dvpSettled": true,
+  "explorer": "https://stellar.expert/explorer/testnet",
+  "showcaseStreamId": 1,
+  "showcaseDvpId": 1
+}
