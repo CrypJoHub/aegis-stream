@@ -1,0 +1,47 @@
+/* Aegis v3 ceiling — Iconly glyphs + Scrolltide physics, black/white only */
+*{ -webkit-tap-highlight-color:transparent }
+.hero{position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-40% -10% auto auto;width:640px;height:640px;border-radius:50%;
+ background:radial-gradient(circle,rgba(255,255,255,.16),transparent 62%);pointer-events:none;animation:breathe 7s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.12);opacity:.75}}
+.orbit{position:absolute;right:-70px;top:-90px;width:420px;height:420px;pointer-events:none;opacity:.9}
+.orbit .ring{position:absolute;inset:0;border:1.5px dashed rgba(255,255,255,.35);border-radius:50%;animation:spin 36s linear infinite}
+.orbit .ring.r2{inset:58px;border-style:solid;border-color:rgba(255,255,255,.18);animation-duration:24s;animation-direction:reverse}
+.orbit .ring.r3{inset:116px;border-color:rgba(255,255,255,.28);animation-duration:16s}
+.orbit .sat{position:absolute;top:-22px;left:50%;width:44px;height:44px;margin-left:-22px;background:#fff;color:#0a0a0a;border-radius:50%;
+ display:grid;place-items:center;box-shadow:0 14px 30px rgba(0,0,0,.35);animation:counter 36s linear infinite}
+.orbit .r2 .sat{width:36px;height:36px;top:-18px;margin-left:-18px;background:#0a0a0a;color:#fff;border:1.5px solid #fff;animation-duration:24s;animation-direction:reverse}
+.orbit .sat svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+@keyframes spin{to{transform:rotate(360deg)}} @keyframes counter{to{transform:rotate(-360deg)}}
+.streamline{position:absolute;left:0;right:0;bottom:26px;height:70px;pointer-events:none;opacity:.55}
+.streamline path{fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-dasharray:3 14;animation:flow 1.6s linear infinite}
+.streamline path:nth-child(2){opacity:.5;animation-duration:2.4s}.streamline path:nth-child(3){opacity:.28;animation-duration:3.2s}
+@keyframes flow{to{stroke-dashoffset:-34}}
+.hero-panel{transform-style:preserve-3d;will-change:transform;transition:transform .35s cubic-bezier(.2,.9,.25,1.2)}
+.ic{transition:transform .45s cubic-bezier(.34,1.8,.4,1),background .25s,color .25s}
+*:hover>.ic,.ic:hover{transform:translateY(-3px) rotate(-7deg) scale(1.1)}
+.ic svg path,.ic svg circle,.ic svg rect{stroke-dasharray:80;stroke-dashoffset:80;animation:draw 1.1s .15s cubic-bezier(.6,0,.2,1) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.btn{position:relative;overflow:hidden;transition:transform .3s cubic-bezier(.34,1.8,.4,1),box-shadow .3s}
+.btn:hover{transform:translateY(-2px) scale(1.015);box-shadow:0 16px 34px rgba(0,0,0,.22)}
+.btn:active{transform:scale(.965)}
+.btn::after{content:"";position:absolute;top:0;bottom:0;width:45%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-18deg);transition:left .65s ease}
+.btn:hover::after{left:120%}
+.card,.inner,.eco-panel{transition:transform .45s cubic-bezier(.2,.9,.25,1.15),box-shadow .45s}
+.inner:hover,.eco-panel:hover{transform:translateY(-5px);box-shadow:0 26px 50px rgba(0,0,0,.14)}
+.reveal{opacity:0;transform:translateY(26px) scale(.99)}
+.reveal.in{opacity:1;transform:none;transition:opacity .7s ease,transform .7s cubic-bezier(.2,.9,.25,1.1)}
+.tab-pill{transition:transform .55s cubic-bezier(.34,1.45,.4,1),width .55s cubic-bezier(.34,1.45,.4,1)}
+.flowbar>div{background:repeating-linear-gradient(45deg,#0a0a0a 0 12px,#3a3a3a 12px 24px);animation:march 1s linear infinite}
+@keyframes march{to{background-position:34px 0}}
+.live-dot{animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.55);opacity:.55}}
+.fan-card{transition:transform .55s cubic-bezier(.34,1.6,.4,1)}
+.fan:hover .fan-card:first-child{transform:rotate(-7deg) translate(-10px,-6px)}
+.fan:hover .fan-card:last-child{transform:rotate(7deg) translate(10px,-6px)}
+.fan:hover .fan-card:nth-child(2){transform:translateY(-12px) scale(1.04)}
+.toggle .thumb{transition:transform .5s cubic-bezier(.34,1.8,.4,1),border-radius .4s}
+input,select{transition:border-color .25s,box-shadow .25s,transform .25s}
+input:focus,select:focus{outline:none;border-color:#0a0a0a;box-shadow:0 0 0 4px rgba(0,0,0,.1);transform:translateY(-1px)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+@media(max-width:700px){.orbit{width:300px;height:300px;right:-110px;top:-110px;opacity:.65}}

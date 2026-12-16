@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ededed">
+<title>Escrow · Atomic DvP — Aegis Stream</title>
+<link rel="icon" href="logo.svg">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="motion.css"><link rel="stylesheet" href="motion-v2.css"><link rel="stylesheet" href="motion-v3.css">
+</head><body><div class="wrap">
+<header class="topbar">
+<a class="brand" href="index.html" aria-label="Aegis Stream home"><span class="mark mark-logo" aria-hidden="true"><svg viewBox="0 0 72 72" role="img" aria-label="Aegis Stream — Coin Current logo"><rect width="72" height="72" rx="36" fill="#0a0a0a"/><g fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="18"/><path d="M32 21v22M39 26c-2-2-4-3-7-3-4 0-7 2-7 5s3 4 7 5 7 2 7 5-3 5-7 5c-3 0-5-1-7-3"/><path d="M14 58c8-6 15 5 22 0s14 5 22 0"/></g></svg></span><span class="wordmark">Aegis Stream</span></a>
+<nav class="mainnav" aria-label="Main"><a class="navlink" href="index.html">Home</a><a class="navlink" href="stream.html">Stream</a><a class="navlink active" href="escrow.html">Escrow</a><a class="navlink" href="vault.html">Vault</a></nav>
+<button id="walletBtn" class="btn btn-dark" type="button"><span class="ic " aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/><path d="M16 12h4v4h-4a2 2 0 0 1 0-4Z"/></svg></span>Connect Freighter</button>
+</header>
+
+<section class="card card-deep page-hero"><div class="orbit" aria-hidden="true"><div class="ring"><span class="sat"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6Z"/><path d="m9 12 2 2 4-4"/></svg></span></div><div class="ring r2"><span class="sat"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7v10"/></svg></span></div><div class="ring r3"></div></div>
+<svg class="streamline" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 18 C200 4 400 34 600 18 S1000 4 1200 18"/><path d="M0 38 C200 24 400 54 600 38 S1000 24 1200 38"/><path d="M0 58 C200 44 400 70 600 58 S1000 44 1200 58"/></svg><div class="hero-copy" style="position:relative;z-index:2">
+<p class="kicker">Mode 2 · Atomic milestone / invoice DvP</p><h1>Both legs.<br>One transaction.</h1>
+<p class="lede">Funds stay in the yield-bearing escrow until a tokenized invoice
+transfers to the payer and the delivery proof matches its SHA-256 commitment —
+settling payment and deliverable ownership atomically. If either leg fails, both revert.</p>
+<p class="netline" id="netStatus">Testnet · connecting…</p>
+<p class="netline" id="walletStatus">Live on Stellar testnet</p></div></section>
+<section class="card"><div class="card-head"><span class="headrow"><span class="ic sq" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6Z"/><path d="m9 12 2 2 4-4"/></svg></span><h2>Arm &amp; settle</h2></span>
+<p class="card-sub">Real Soroban transactions on Stellar testnet. The proof is hashed in your browser, never stored raw.</p></div>
+<div class="grid2"><form id="dvpForm" class="inner">
+          <div class="inner-head">
+            <span class="headrow"><span class="ic sq" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6Z"/><path d="m9 12 2 2 4-4"/></svg></span><h3>Atomic DvP escrow</h3></span>
+            <span class="stamp amber">Mode 2 · Milestone</span>
+          </div>
+          <p class="note">Funds release only when the deliverable leg lands in the
+          <b>same transaction</b>: a tokenized invoice transfer, or a proof whose
+          SHA-256 matches the commitment below. Both legs, or neither.</p>
+
+          <label class="field">Recipient address
+            <input id="dRecipient" value="GCMD6XAGGWONNGD7WV5VCLNIVMUX4KT3EW3UJJDWOB5UKH32GEAQA7M5" autocomplete="off">
+          </label>
+          <div class="row2">
+            <label class="field">Amount (USDC)
+              <input id="dAmount" type="number" value="2500" min="1">
+            </label>
+            <label class="field">Deadline (days)
+              <input id="dDays" type="number" value="14" min="1">
+            </label>
+          </div>
+          <label class="field">Tokenized deliverable / invoice
+            <input id="dDeliverable" value="INV-1042 · landing-page.zip" autocomplete="off">
+          </label>
+          <label class="field">Deliverable proof <span class="field-hint">hashed, never stored raw</span>
+            <input id="dProof" value="invoice-1042-signed-deliverable" autocomplete="off">
+          </label>
+          <p class="calc mono" id="proofHash">SHA-256 commitment: …</p>
+          <button class="btn btn-gold btn-block" type="submit">Lock USDC → arm atomic settlement</button>
+        </form>
+<div><section class="inner">
+          <div class="inner-head">
+            <span class="headrow"><span class="ic outline" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7Z"/><path d="M14 3v4h4M10 13h5M10 17h5"/></svg></span><h3>Atomic settlement</h3></span>
+            <span class="stamp amber" id="dvpStamp">Locked</span>
+          </div>
+
+          <table class="kv kv-top">
+            <tr><td>Escrowed</td><td id="dvpAmount">$2,500.00 USDC</td></tr>
+            <tr><td>Deliverable</td><td id="dvpDeliverable">INV-1042 · landing-page.zip</td></tr>
+            <tr><td>Proof commitment</td><td class="mono small" id="dvpHash">—</td></tr>
+            <tr><td>Yield while locked</td><td id="dvpYield">$0.0000</td></tr>
+          </table>
+
+          <label class="toggle"><input type="checkbox" id="deliverToken" checked><span class="track"><svg class="t-ic t-on" viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7Z"/></svg><svg class="t-ic t-off" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="thumb"><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg></span></span>
+            <span>Transfer tokenized invoice → payer <span class="field-hint">(delivery leg)</span></span>
+          </label>
+          <label class="field">Submit proof
+            <input id="settleProof" value="invoice-1042-signed-deliverable" autocomplete="off">
+          </label>
+          <button class="btn btn-gold btn-block" id="settleBtn" type="button">Atomic settle — both legs, one tx</button>
+          <p class="note small" id="settleMsg">Wrong proof or missing delivery leg ⇒ the whole transaction reverts on-chain.</p>
+
+          <div class="walletbox">
+            <span>Recipient wallet</span>
+            <strong id="walletBal">$0.00</strong>
+          </div>
+        </section>
+      
+<label class="field">DvP ID<input id="dvpId" type="number" value="1" min="0"></label></div>
+</div></section>
+<!-- ============ LEDGER ============ -->
+  <section class="card">
+    <div class="card-head">
+      <div>
+        <span class="headrow"><span class="ic outline" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7Z"/><path d="M14 3v4h4M10 13h5M10 17h5"/></svg></span><h2>Settlement ledger</h2></span>
+        <p class="card-sub">Real Stellar testnet transactions. Every row links to the explorer.</p>
+      </div>
+    </div>
+    <div class="tablewrap">
+      <table id="ledgerTable">
+        <thead><tr><th>Time</th><th>Event</th><th>Detail</th><th>Amount</th><th>Tx</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  
+
+<footer>Aegis Stream · Stellar Hacks: Full Orbit · Free / testnet · Testnet USDC is a faucet token with no value
+<nav class="footnav"><a href="index.html">Home</a><a href="stream.html">Stream</a><a href="escrow.html">Escrow</a><a href="vault.html">Vault</a><a href="https://github.com/CrypJoHub/aegis-stream" target="_blank" rel="noopener">GitHub</a></nav></footer>
+</div>
+<script src="app.js"></script><script src="motion-v2.js"></script><script src="motion-v3.js"></script>
+</body></html>

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ededed">
+<title>Vault — Aegis Stream</title>
+<link rel="icon" href="logo.svg">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="motion.css"><link rel="stylesheet" href="motion-v2.css"><link rel="stylesheet" href="motion-v3.css">
+</head><body><div class="wrap">
+<header class="topbar">
+<a class="brand" href="index.html" aria-label="Aegis Stream home"><span class="mark mark-logo" aria-hidden="true"><svg viewBox="0 0 72 72" role="img" aria-label="Aegis Stream — Coin Current logo"><rect width="72" height="72" rx="36" fill="#0a0a0a"/><g fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="18"/><path d="M32 21v22M39 26c-2-2-4-3-7-3-4 0-7 2-7 5s3 4 7 5 7 2 7 5-3 5-7 5c-3 0-5-1-7-3"/><path d="M14 58c8-6 15 5 22 0s14 5 22 0"/></g></svg></span><span class="wordmark">Aegis Stream</span></a>
+<nav class="mainnav" aria-label="Main"><a class="navlink" href="index.html">Home</a><a class="navlink" href="stream.html">Stream</a><a class="navlink" href="escrow.html">Escrow</a><a class="navlink active" href="vault.html">Vault</a></nav>
+<button id="walletBtn" class="btn btn-dark" type="button"><span class="ic " aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/><path d="M16 12h4v4h-4a2 2 0 0 1 0-4Z"/></svg></span>Connect Freighter</button>
+</header>
+
+<section class="card card-deep page-hero"><div class="orbit" aria-hidden="true"><div class="ring"><span class="sat"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6Z"/><path d="m9 12 2 2 4-4"/></svg></span></div><div class="ring r2"><span class="sat"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7v10"/></svg></span></div><div class="ring r3"></div></div>
+<svg class="streamline" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 18 C200 4 400 34 600 18 S1000 4 1200 18"/><path d="M0 38 C200 24 400 54 600 38 S1000 24 1200 38"/><path d="M0 58 C200 44 400 70 600 58 S1000 44 1200 58"/></svg><div class="hero-copy" style="position:relative;z-index:2">
+<p class="kicker">Yield vault · Soroban</p><h1>The vault every<br>escrow earns in.</h1>
+<p class="lede">Deposits mint shares; harvested yield raises the share price, so
+streaming and locked balances earn pro-rata. On testnet, yield is paid from a
+funded on-chain reserve adapter; on mainnet the same surface routes to Blend pools
+behind Circle USDC.</p>
+<p class="netline" id="netStatus">Testnet · connecting…</p>
+<p class="netline" id="walletStatus">Live on Stellar testnet</p>
+<div class="btnrow-home"><button class="btn btn-gold" id="faucetBtn" type="button">Get 10,000 testnet USDC</button>
+<button class="btn btn-ghost" id="faucetInvBtn" type="button">Get invoice token</button></div></div></section>
+<section class="card"><div class="card-head"><span class="headrow"><span class="ic " aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="12" cy="12" r="3.5"/><path d="M12 5v2M12 17v2M5 12h2M17 12h2"/></svg></span><h2>Vault, live from chain</h2></span>
+<p class="card-sub">Read by Soroban RPC simulation every 8 seconds. No cached or demo figures.</p></div>
+<div class="grid4">
+<div class="inner inner-sm"><span class="stepnum">APY</span><div class="big-ticker"><strong id="vaultApy">—</strong></div><p class="note">Declared by the vault contract.</p></div>
+<div class="inner inner-sm"><span class="stepnum">SHARE PRICE</span><div class="big-ticker"><strong id="vaultShare">—</strong></div><p class="note">Rises as yield is harvested.</p></div>
+<div class="inner inner-sm"><span class="stepnum">TOTAL ASSETS</span><div class="big-ticker"><strong id="vaultTotal">—</strong></div><p class="note">USDC held by the vault.</p></div>
+<div class="inner inner-sm"><span class="stepnum">ADAPTER RESERVE</span><div class="big-ticker"><strong id="vaultReserve">—</strong></div><p class="note">Funded reserve paying testnet yield.</p></div>
+</div>
+<div style="margin-top:36px"><h3 style="font-family:Fraunces,Georgia,serif;font-size:24px;margin-bottom:8px">Deployed contracts · Stellar testnet</h3><div class="contract-row"><b>Yield vault</b><code>CDGGJH55XLXRHDMQTPSCDOQJ7YNWBWD56J2FOA5XA2AB32WNYI2GDZCN</code><a href="https://stellar.expert/explorer/testnet/contract/CDGGJH55XLXRHDMQTPSCDOQJ7YNWBWD56J2FOA5XA2AB32WNYI2GDZCN" target="_blank" rel="noopener">Explorer →</a></div><div class="contract-row"><b>Programmable escrow</b><code>CBLJS33SZROPCYLIKECX2CSTEOBKBJJRJZL6HKP76CTYNH5GU7RUCIMR</code><a href="https://stellar.expert/explorer/testnet/contract/CBLJS33SZROPCYLIKECX2CSTEOBKBJJRJZL6HKP76CTYNH5GU7RUCIMR" target="_blank" rel="noopener">Explorer →</a></div><div class="contract-row"><b>Yield adapter (funded reserve)</b><code>CC2JT5I7DCZGUGR6TJASZL2V2MLVZLBZE4NRVVYYIBNZLGVE2NQWX2HR</code><a href="https://stellar.expert/explorer/testnet/contract/CC2JT5I7DCZGUGR6TJASZL2V2MLVZLBZE4NRVVYYIBNZLGVE2NQWX2HR" target="_blank" rel="noopener">Explorer →</a></div><div class="contract-row"><b>Testnet USDC (faucet token)</b><code>CD3WHKWRVFNALOMWL6EAXVD6WLX7MEX64H4RT54KQQGG5EKAYQNYZDCU</code><a href="https://stellar.expert/explorer/testnet/contract/CD3WHKWRVFNALOMWL6EAXVD6WLX7MEX64H4RT54KQQGG5EKAYQNYZDCU" target="_blank" rel="noopener">Explorer →</a></div><div class="contract-row"><b>Invoice token (INV)</b><code>CAUYYVGKB6TAN57UAKJNG2V2QAYV2LQFWB6WZZJZIZSI4SD73O46BWA5</code><a href="https://stellar.expert/explorer/testnet/contract/CAUYYVGKB6TAN57UAKJNG2V2QAYV2LQFWB6WZZJZIZSI4SD73O46BWA5" target="_blank" rel="noopener">Explorer →</a></div>
+<p class="note" style="margin-top:18px">Honest limits: testnet USDC is an Aegis faucet token with no value, not Circle USDC;
+testnet yield comes from the funded reserve adapter, not Blend. Contracts are unaudited hackathon code.</p></div>
+</section>
+<!-- ============ LEDGER ============ -->
+  <section class="card">
+    <div class="card-head">
+      <div>
+        <span class="headrow"><span class="ic outline" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7Z"/><path d="M14 3v4h4M10 13h5M10 17h5"/></svg></span><h2>Settlement ledger</h2></span>
+        <p class="card-sub">Real Stellar testnet transactions. Every row links to the explorer.</p>
+      </div>
+    </div>
+    <div class="tablewrap">
+      <table id="ledgerTable">
+        <thead><tr><th>Time</th><th>Event</th><th>Detail</th><th>Amount</th><th>Tx</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  
+
+<footer>Aegis Stream · Stellar Hacks: Full Orbit · Free / testnet · Testnet USDC is a faucet token with no value
+<nav class="footnav"><a href="index.html">Home</a><a href="stream.html">Stream</a><a href="escrow.html">Escrow</a><a href="vault.html">Vault</a><a href="https://github.com/CrypJoHub/aegis-stream" target="_blank" rel="noopener">GitHub</a></nav></footer>
+</div>
+<script src="app.js"></script><script src="motion-v2.js"></script><script src="motion-v3.js"></script>
+</body></html>

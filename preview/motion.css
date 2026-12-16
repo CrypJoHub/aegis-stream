@@ -1,0 +1,40 @@
+/* Iconly thick rounded icons + Scrolltide physics micro-interactions — B/W sample */
+:root{--spring:cubic-bezier(.34,1.56,.64,1);--spring2:cubic-bezier(.22,1.4,.36,1)}
+.ic{width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:50%;background:#0a0a0a;color:#fff;transition:transform .45s var(--spring),background .25s}
+.ic.sq{border-radius:14px}.ic.light{background:#fff;color:#0a0a0a}.ic.outline{background:transparent;color:#0a0a0a;box-shadow:inset 0 0 0 2px #0a0a0a}
+.card-deep .ic.outline{color:#fff;box-shadow:inset 0 0 0 2px #fff}
+.ic svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+.ic .fill{fill:currentColor;stroke:none}
+*:hover>.ic,.inner:hover .ic,.eco-panel:hover .ic{transform:translateY(-3px) rotate(-6deg) scale(1.08)}
+.headrow{display:flex;align-items:center;gap:16px}.headrow .ic{width:52px;height:52px}.headrow .ic svg{width:27px;height:27px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;transition:transform .4s var(--spring),background .2s,box-shadow .3s}
+.btn .ic{width:26px;height:26px;background:transparent;color:inherit;box-shadow:none}.btn .ic svg{width:19px;height:19px}
+.btn:hover{transform:translateY(-2px) scale(1.015)}.btn:active{transform:scale(.96)}
+.inner,.eco-panel,.hero-panel{transition:transform .5s var(--spring2),box-shadow .4s}
+.inner:hover,.eco-panel:hover{transform:translateY(-6px);box-shadow:0 30px 50px -24px rgba(0,0,0,.35)}
+/* sliding pill tabs */
+.tabs{position:relative;isolation:isolate}
+.tab-pill{position:absolute;top:8px;bottom:8px;left:8px;width:calc(50% - 8px);background:#0a0a0a;border-radius:999px;z-index:0;transition:transform .55s var(--spring)}
+.tabs[data-active="live"] .tab-pill{transform:translateX(100%)}
+.tab{position:relative;z-index:1;background:transparent!important;box-shadow:none!important;transition:color .3s}
+.tab.active{color:#fff}.tab .ic{width:34px;height:34px;background:#ededed;color:#0a0a0a}
+.tab.active .ic{background:#fff;color:#0a0a0a;transform:rotate(-6deg) scale(1.06)}
+/* toggle */
+.toggle{display:flex;align-items:center;gap:14px;margin-top:22px;cursor:pointer;font-weight:600;font-size:15px}
+.toggle input{position:absolute;opacity:0}
+.toggle .track{width:58px;height:32px;border-radius:999px;background:#d9d9d9;position:relative;flex:none;transition:background .3s}
+.toggle .thumb{position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.25);transition:transform .5s var(--spring);display:grid;place-items:center}
+.toggle input:checked+.track{background:#0a0a0a}.toggle input:checked+.track .thumb{transform:translateX(26px)}
+/* fanned cards in hero */
+.fan{position:relative;height:118px;margin-top:26px}
+.fan-card{position:absolute;left:50%;top:8px;width:132px;padding:14px 16px;border-radius:18px;background:#fff;color:#0a0a0a;box-shadow:0 18px 34px -16px rgba(0,0,0,.6);transition:transform .6s var(--spring);font-size:13px;font-weight:650}
+.fan-card small{display:block;color:#666;font-weight:500;margin-top:3px}
+.fan-card:nth-child(1){transform:translateX(-118%) rotate(-9deg)}
+.fan-card:nth-child(2){transform:translateX(-50%) translateY(-8px);z-index:2}
+.fan-card:nth-child(3){transform:translateX(18%) rotate(9deg)}
+.hero-panel:hover .fan-card:nth-child(1){transform:translateX(-124%) rotate(-14deg) translateY(-6px)}
+.hero-panel:hover .fan-card:nth-child(2){transform:translateX(-50%) translateY(-18px) scale(1.04)}
+.hero-panel:hover .fan-card:nth-child(3){transform:translateX(24%) rotate(14deg) translateY(-6px)}
+.fan-card .ic{width:32px;height:32px;margin-bottom:8px}.fan-card .ic svg{width:18px;height:18px}
+@media(max-width:640px){.fan-card{width:118px}.tab-pill{border-radius:24px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}

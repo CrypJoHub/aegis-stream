@@ -9,7 +9,7 @@ paid from yield-generating USDC vaults, with atomic Delivery-versus-Payment
 
 Built for **Stellar Hacks: Full Orbit** ($10,000, deadline 29 Dec 2026 21:00 WAT).
 
-**Live dashboard:** https://sluice-payfi.vercel.app (Stellar testnet, Freighter)
+**Live site:** https://sluice-payfi.vercel.app (Stellar testnet, Freighter)
 
 ## The problem
 
@@ -39,15 +39,30 @@ All locked USDC is deposited into the vault as shares.
    payer and/or a proof matching the committed SHA-256 is submitted. If the
    delivery leg fails, the payment leg reverts with it. Refund after deadline.
 
-### Frontend · Next.js + Freighter
-Two tabs: **Create Escrow/Stream** and **Live Recipient/Agent View** — yield +
-stream ticker (claimable principal + yield, ticking per second), agent cap
-meter, **Claim**, **Claim as agent (capped)**, **Atomic Settle**.
-Live Stellar testnet ledger status is pulled from Horizon.
+### Site · multi-page, Freighter
+The live site is multi-page — **Home / Stream / Escrow / Vault**:
+
+- **Home** — introduces the protocol, live vault panel (APY, share price,
+  rate, agent cap from chain), how it works, who it pays, and live Stellar
+  network data (mainnet pulse, XLM, USDC in circulation, testnet ledger —
+  from Horizon/CoinGecko) below.
+- **Stream** — create a linear stream; live claim panel with claimable
+  principal + yield, agent cap meter, **Claim** / **Claim as agent (capped)**.
+- **Escrow** — create an atomic DvP escrow; settle panel with proof
+  commitment and delivery-leg toggle, **Atomic Settle**.
+- **Vault** — live APY / share price / total assets / adapter reserve,
+  testnet faucet buttons, and all five deployed contract addresses with
+  explorer links.
+
+Black/white type (Fraunces + Public Sans, IBM Plex Mono for data),
+Coin Current logo, Iconly-style icons and spring micro-interactions.
+No demo mode: figures come from Soroban RPC / Horizon, and every
+create/claim/settle is a real Freighter-signed testnet transaction.
+`frontend/` holds an earlier Next.js + Freighter variant of the dashboard.
 
 ## Run it
 
-Live dashboard (static bundle, Freighter signing, Soroban RPC reads/writes):
+Live site (static multi-page bundle, Freighter signing, Soroban RPC reads/writes):
 ```bash
 cd preview && python3 -m http.server 8124   # http://127.0.0.1:8124
 # source: preview/src/app-live.js  (esbuild bundle -> preview/app.js)
@@ -67,7 +82,7 @@ node ../scripts/deploy-testnet.mjs   # deploys + initializes + real txs, writes 
 
 ## Live on Stellar testnet (16 Dec 2026)
 
-No demo mode. The dashboard reads/writes these deployed Soroban contracts;
+No demo mode. The site reads/writes these deployed Soroban contracts;
 connect Freighter (testnet), tap **Get 10,000 testnet USDC** (real faucet
 mint tx), then create/claim/settle for real.
 
@@ -111,8 +126,9 @@ contracts/yield_vault/          Contract 1 — USDC vault shares
 contracts/programmable_escrow/  Contract 2 — streams, agent caps, atomic DvP
 contracts/mock_yield_adapter/   testnet yield reserve (Blend on mainnet)
 contracts/test_usdc/            testnet USDC faucet token (SEP-41)
-frontend/                       Next.js + Freighter dashboard
-preview/                        live dashboard (bundled Freighter + Soroban RPC)
+frontend/                       Next.js + Freighter dashboard variant
+preview/                        live multi-page site: index/stream/escrow/vault
+                                (+ style/motion CSS, logo.svg, fonts/, src/app-live.js)
 scripts/deploy-testnet.mjs      live testnet deploy + real transactions
-docs/                           dashboard screenshots
+docs/                           site screenshots (home/stream/escrow/vault)
 ```

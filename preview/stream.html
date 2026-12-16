@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ededed">
+<title>Stream — Aegis Stream</title>
+<link rel="icon" href="logo.svg">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="motion.css"><link rel="stylesheet" href="motion-v2.css"><link rel="stylesheet" href="motion-v3.css">
+</head><body><div class="wrap">
+<header class="topbar">
+<a class="brand" href="index.html" aria-label="Aegis Stream home"><span class="mark mark-logo" aria-hidden="true"><svg viewBox="0 0 72 72" role="img" aria-label="Aegis Stream — Coin Current logo"><rect width="72" height="72" rx="36" fill="#0a0a0a"/><g fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="18"/><path d="M32 21v22M39 26c-2-2-4-3-7-3-4 0-7 2-7 5s3 4 7 5 7 2 7 5-3 5-7 5c-3 0-5-1-7-3"/><path d="M14 58c8-6 15 5 22 0s14 5 22 0"/></g></svg></span><span class="wordmark">Aegis Stream</span></a>
+<nav class="mainnav" aria-label="Main"><a class="navlink" href="index.html">Home</a><a class="navlink active" href="stream.html">Stream</a><a class="navlink" href="escrow.html">Escrow</a><a class="navlink" href="vault.html">Vault</a></nav>
+<button id="walletBtn" class="btn btn-dark" type="button"><span class="ic " aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/><path d="M16 12h4v4h-4a2 2 0 0 1 0-4Z"/></svg></span>Connect Freighter</button>
+</header>
+
+<section class="card card-deep page-hero"><div class="orbit" aria-hidden="true"><div class="ring"><span class="sat"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6Z"/><path d="m9 12 2 2 4-4"/></svg></span></div><div class="ring r2"><span class="sat"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7v10"/></svg></span></div><div class="ring r3"></div></div>
+<svg class="streamline" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 18 C200 4 400 34 600 18 S1000 4 1200 18"/><path d="M0 38 C200 24 400 54 600 38 S1000 24 1200 38"/><path d="M0 58 C200 44 400 70 600 58 S1000 44 1200 58"/></svg><div class="hero-copy" style="position:relative;z-index:2">
+<p class="kicker">Mode 1 · PayFi streaming</p><h1>Pay per second.<br>Cap the agent.</h1>
+<p class="lede">Lock USDC in the yield vault and stream it per-second to a contractor
+or an AI agent. The unwithdrawn balance keeps earning; a session key can never
+claim more than its daily cap.</p>
+<p class="netline" id="netStatus">Testnet · connecting…</p>
+<p class="netline" id="walletStatus">Live on Stellar testnet</p></div></section>
+<section class="card"><div class="card-head"><span class="headrow"><span class="ic " aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7c4-3 8 3 12 0"/><path d="M4 12c4-3 8 3 12 0"/><path d="M17 9l3 3-3 3"/></svg></span><h2>Create &amp; claim</h2></span>
+<p class="card-sub">Real Soroban transactions on Stellar testnet. Connect Freighter, fund from the faucet on the Vault page, then lock.</p></div>
+<div class="grid2"><form id="streamForm" class="inner">
+          <div class="inner-head">
+            <span class="headrow"><span class="ic " aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7c4-3 8 3 12 0"/><path d="M4 12c4-3 8 3 12 0"/><path d="M17 9l3 3-3 3"/></svg></span><h3>Linear stream</h3></span>
+            <span class="stamp teal">Mode 1 · Streaming</span>
+          </div>
+          <p class="note">Per-second vesting. The unwithdrawn balance keeps earning
+          vault yield. Give an AI agent a session key with a hard daily cap — a
+          compromised hot key can never drain more than one day's budget.</p>
+
+          <label class="field">Recipient type
+            <select id="sType">
+              <option value="agent">AI agent (session key + daily cap)</option>
+              <option value="human">Human contractor</option>
+            </select>
+          </label>
+          <label class="field">Recipient address
+            <input id="sRecipient" value="GCMD6XAGGWONNGD7WV5VCLNIVMUX4KT3EW3UJJDWOB5UKH32GEAQA7M5" autocomplete="off">
+          </label>
+          <div class="row2">
+            <label class="field">Amount (USDC)
+              <input id="sAmount" type="number" value="3600" min="1">
+            </label>
+            <label class="field">Duration (hours)
+              <input id="sHours" type="number" value="1" min="0.01" step="0.01">
+            </label>
+          </div>
+          <div class="row2">
+            <label class="field">Agent daily cap (USDC)
+              <input id="sCap" type="number" value="100" min="0">
+            </label>
+            <label class="field">Session key expiry (days)
+              <input id="sExpiry" type="number" value="7" min="1">
+            </label>
+          </div>
+          <label class="field">Agent session key address
+            <input id="sAgentKey" value="GCSRDK3RO4UY6DISXU7Y2BF64QMZ2RXWTX46DF7PN3D6MHGAMCOY6DSO" autocomplete="off">
+          </label>
+          <p class="calc" id="streamCalc"></p>
+          <button class="btn btn-gold btn-block" type="submit">Lock USDC in vault → start stream</button>
+        </form>
+<div><section class="inner">
+          <div class="inner-head">
+            <span class="headrow"><span class="ic " aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7c4-3 8 3 12 0"/><path d="M4 12c4-3 8 3 12 0"/><path d="M17 9l3 3-3 3"/></svg></span><h3>Live stream</h3></span>
+            <span class="stamp teal" id="streamStamp">Streaming</span>
+          </div>
+
+          <div class="big-ticker">
+            <label>Claimable now · principal + yield</label>
+            <strong id="claimable">$0.0000</strong>
+          </div>
+          <div class="flowbar" role="presentation"><div id="flowFill"></div></div>
+
+          <table class="kv">
+            <tr><td>Vested principal</td><td id="kvVested">—</td></tr>
+            <tr><td>Yield accrued on unclaimed</td><td id="kvYield">—</td></tr>
+            <tr><td>Still locked in vault</td><td id="kvLocked">—</td></tr>
+            <tr><td>Claimed to wallet</td><td id="kvClaimed">—</td></tr>
+            <tr><td>Rate</td><td id="kvRate">—</td></tr>
+          </table>
+
+          <div class="capmeter">
+            <div class="cap-head"><span>Agent session key · today</span><span id="capText">$0 / $100</span></div>
+            <div class="flowbar cap"><div id="capFill"></div></div>
+            <p class="note small">Session key <span class="mono" id="agentKeyLabel">—</span> ·
+            cap enforced on-chain in <span class="mono">claim_by_agent</span></p>
+          </div>
+
+          <div class="btnrow">
+            <button class="btn btn-gold" id="claimBtn" type="button">Claim</button>
+            <button class="btn btn-ghost" id="claimAgentBtn" type="button">Claim as agent (capped)</button>
+          </div>
+        </section>
+
+        
+<label class="field">Stream ID<input id="streamId" type="number" value="1" min="0"></label></div>
+</div></section>
+<!-- ============ LEDGER ============ -->
+  <section class="card">
+    <div class="card-head">
+      <div>
+        <span class="headrow"><span class="ic outline" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7Z"/><path d="M14 3v4h4M10 13h5M10 17h5"/></svg></span><h2>Settlement ledger</h2></span>
+        <p class="card-sub">Real Stellar testnet transactions. Every row links to the explorer.</p>
+      </div>
+    </div>
+    <div class="tablewrap">
+      <table id="ledgerTable">
+        <thead><tr><th>Time</th><th>Event</th><th>Detail</th><th>Amount</th><th>Tx</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  
+
+<footer>Aegis Stream · Stellar Hacks: Full Orbit · Free / testnet · Testnet USDC is a faucet token with no value
+<nav class="footnav"><a href="index.html">Home</a><a href="stream.html">Stream</a><a href="escrow.html">Escrow</a><a href="vault.html">Vault</a><a href="https://github.com/CrypJoHub/aegis-stream" target="_blank" rel="noopener">GitHub</a></nav></footer>
+</div>
+<script src="app.js"></script><script src="motion-v2.js"></script><script src="motion-v3.js"></script>
+</body></html>
