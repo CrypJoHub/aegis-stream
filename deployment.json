@@ -47,7 +47,7 @@
   "harvested": true,
   "agentClaimed": true,
   "dvpSettled": true,
-  "explorer": "https://stellar.expert/explorer/testnet",
+  "explorer": "https://lab.stellar.org/r/testnet",
   "showcaseStreamId": 1,
   "showcaseDvpId": 1
 }

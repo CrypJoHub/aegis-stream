@@ -27,6 +27,11 @@ USDC deposits mint vault shares (4626-style accounting). Yield harvested into
 the vault raises the share price, so every idle balance earns pro-rata.
 - Testnet: `mock_yield_adapter` (admin-funded reserve, deterministic).
 - Mainnet: swap in a Blend pool adapter behind the same `harvest` surface.
+- **Yield keeper**: `scripts/yield-keeper.mjs` runs daily, harvesting one
+  day of target-APY yield (`total_assets × APY / 365`) from the adapter
+  into the vault, so the share price rises automatically. Idempotent per
+  day; first keeper harvest 18 Dec 2026 (2-day catch-up, share price
+  1.0100000 → 1.0102877).
 
 ### Contract 2 · `programmable_escrow` (Rust/Soroban)
 All locked USDC is deposited into the vault as shares.
@@ -85,7 +90,10 @@ mint tx), then create/claim/settle for real.
 | Yield vault | `CDGGJH55XLXRHDMQTPSCDOQJ7YNWBWD56J2FOA5XA2AB32WNYI2GDZCN` |
 | Programmable escrow | `CBLJS33SZROPCYLIKECX2CSTEOBKBJJRJZL6HKP76CTYNH5GU7RUCIMR` |
 
-Real transactions (stellar.expert/explorer/testnet/tx/…):
+Real transactions — view on the Stellar Lab transaction dashboard
+(testnet, https://lab.stellar.org/transaction/dashboard) or the raw
+Horizon record at https://horizon-testnet.stellar.org/transactions/<hash>.
+Contract pages: https://lab.stellar.org/r/testnet/contract/<contract-id>
 - Create stream #0: `a46de76d0c40f88585f3c8b44c689afccf97bc1eb8e42c0e9bc9d11ee978f01a`
 - Create DvP #0: `985335981d1b99ded39e38e8bb8931d2cbfe51fb269a4c75898664ebe880bacb`
 - Harvest yield (share price 1.0000000 → 1.0100000): `b400dc6ab72c303ffb24a38fa0e24dbb9b4856a32452930662626d9322338b7a`
