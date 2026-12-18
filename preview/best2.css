@@ -1,0 +1,852 @@
+/* Aegis Best 2 — dark indigo / lavender professional blend (Stellar video reference).
+   Theme layer only: no animation, router, loader or live-data code changed. */
+:root{--bg:#070713;--card:rgba(18,16,38,.82);--inner:rgba(28,24,58,.72);--ink:#fff;--muted:#aaaabc;--faint:#8f8fa8;--line:rgba(201,194,255,.18);--deep:#0a0a1c;--deep-2:#12102a;--deep-3:rgba(28,24,58,.88);--deep-line:rgba(255,255,255,.10);--deep-muted:#aaaabc;--mint:#c9c2ff;--gold:#c9c2ff;--gold-ink:#121022;--amber:#c9c2ff;--teal:#c9c2ff;--red:#ff9d8a;--sans:Inter,"Public Sans",-apple-system,"Segoe UI",sans-serif;--shadow-card:0 30px 80px rgba(0,0,0,.45);--shadow-deep:0 30px 80px rgba(0,0,0,.5);--shadow-inner:0 24px 50px -24px rgba(0,0,0,.65)}
+html{background:#070713}
+body{color:#fff;background:radial-gradient(900px 600px at 90% -10%,rgba(168,140,255,.42),transparent 62%),radial-gradient(820px 600px at -8% 110%,rgba(78,92,255,.34),transparent 60%),radial-gradient(560px 380px at 50% 42%,rgba(190,170,255,.10),transparent 65%),linear-gradient(155deg,#101024,#06060f 52%,#0d0a1e);background-attachment:fixed;min-height:100vh}
+body:before{content:"";position:fixed;inset:0;opacity:.16;pointer-events:none;z-index:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.4'/%3E%3C/svg%3E")}
+.wrap{position:relative;z-index:1;max-width:1280px}
+::selection{background:#c9c2ff;color:#121022}
+/* nav */
+.topbar{background:rgba(10,10,24,.72);border:1px solid rgba(201,194,255,.28);box-shadow:0 24px 60px -28px rgba(0,0,0,.8)}
+.brand,.wordmark{color:#fff;font-family:var(--sans);font-weight:750;letter-spacing:-.03em}
+.mark-logo svg rect{fill:#c9c2ff}.mark-logo svg g{stroke:#121022}
+.navlink{color:#aaaabc}.navlink:hover{color:#fff;background:rgba(201,194,255,.14)}
+.navlink.active{background:#c9c2ff;color:#121022}
+.topbar .btn-dark,.btn-dark,.btn-gold{background:#c9c2ff;color:#121022;box-shadow:0 16px 34px -16px rgba(168,140,255,.75)}
+.topbar .btn-dark:hover,.btn-dark:hover,.btn-gold:hover{background:#ddd8ff;color:#121022}
+.btn-ghost{color:#fff;box-shadow:inset 0 0 0 1.5px rgba(201,194,255,.55)}
+.btn-ghost:hover{box-shadow:inset 0 0 0 1.5px #c9c2ff}
+.card-deep .btn-gold{background:#c9c2ff;color:#121022}
+.card-deep .btn-gold:hover{background:#ddd8ff}
+.card-deep .btn-ghost{color:#fff;box-shadow:inset 0 0 0 1.5px rgba(201,194,255,.55)}
+/* cards */
+.card{background:linear-gradient(160deg,rgba(28,24,58,.78),rgba(10,10,24,.82));border:1px solid rgba(201,194,255,.30);color:#fff;border-radius:32px;backdrop-filter:blur(10px)}
+.card-deep{background:transparent;border:0;box-shadow:none;backdrop-filter:none}
+.inner,.eco-panel,.hero-panel{background:linear-gradient(160deg,rgba(28,24,58,.88),rgba(10,10,24,.86));border:1px solid rgba(201,194,255,.42);color:#fff}
+.navcard{background:linear-gradient(160deg,rgba(28,24,58,.82),rgba(10,10,24,.84));border:1px solid rgba(201,194,255,.32);color:#fff}
+.navcard p,.note,.card-sub,.calc,.kv td:first-child{color:#aaaabc}
+.note b,.calc b{color:#c9c2ff}
+.card-head h2,.inner-head h3,.inner-sm h3,.navcard h3{font-family:var(--sans);font-weight:760;letter-spacing:-.035em;color:#fff}
+.kicker,.arch-kicker,.stepnum{color:#c9c2ff;font-family:var(--sans);font-weight:800;letter-spacing:.16em}
+.hero .kicker{display:inline-flex;background:#c9c2ff;color:#121022;padding:10px 16px;border-radius:999px;letter-spacing:.08em}
+.page-hero .kicker{color:#c9c2ff}
+/* Best 2 split hero */
+.hero{grid-template-columns:1.02fr .98fr;gap:64px;padding:56px 8px 28px}
+.hero h1,.page-hero h1{font-family:var(--sans);font-size:clamp(52px,6.4vw,90px);font-weight:760;letter-spacing:-.05em;line-height:.94;color:#fff}
+.hero h1 span,.page-hero h1 span{color:#c9c2ff}
+.lede{color:#aaaabc;font-size:20px;max-width:600px}
+.netline,.stellar-updated,.eco-foot{color:#8f8fa8}
+.hero-panel{border-radius:28px;transform:translateY(10px);box-shadow:18px 22px 0 -6px rgba(201,194,255,.16),42px 48px 0 -18px rgba(120,100,255,.12),0 30px 80px rgba(0,0,0,.45)}
+.hero-panel-head,.vault-figure label,.vault-rows dt,.eco-figure-label{color:#aaaabc}
+.bare-accent b{color:#c9c2ff}
+.vault-rows>div,.eco-rows>div{border-top-color:rgba(255,255,255,.10)}
+.orbit,.streamline{opacity:.55}
+.fan-card{background:#c9c2ff;color:#121022;border:1px solid rgba(255,255,255,.35)}
+.fan-card small{color:#393452}
+.fan-card:nth-child(2){background:#fff}
+.fan-card:nth-child(3){background:#1c183a;color:#fff}
+.fan-card:nth-child(3) small{color:#aaaabc}
+.fan-hint{color:#c9c2ff;opacity:.85}
+.ic{color:#c9c2ff}
+/* forms / tables / misc */
+.field{color:#fff}.field-hint{color:#8f8fa8}
+.field input,.field select{background:rgba(8,8,20,.78);border-color:rgba(201,194,255,.32);color:#fff}
+.field input:hover,.field select:hover{border-color:rgba(201,194,255,.6)}
+.field input:focus,.field select:focus{border-color:#c9c2ff;box-shadow:0 0 0 4px rgba(201,194,255,.18)}
+.field select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23c9c2ff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E")}
+.check input{accent-color:#c9c2ff}
+.tabs{background:rgba(18,16,38,.85);border:1px solid rgba(201,194,255,.30)}
+.tab{color:#aaaabc}.tab:hover{color:#fff}
+.tab.active{background:#c9c2ff;color:#121022}.tab.active .tab-num{color:#4b3df5}
+.spd,.ledger-page-btn{background:rgba(28,24,58,.8);color:#aaaabc;box-shadow:inset 0 0 0 1.5px rgba(201,194,255,.32)}
+.spd:hover,.ledger-page-btn:hover:not(:disabled){color:#fff;box-shadow:inset 0 0 0 1.5px #c9c2ff}
+.spd.active,.ledger-page-btn.active{background:#c9c2ff;color:#121022;box-shadow:none}
+.flowbar{background:rgba(201,194,255,.18)}
+.flowbar>div,.flowbar.cap>div{background:linear-gradient(90deg,#8f7bff,#c9c2ff)}
+.kv td,.contract-row{border-top-color:rgba(255,255,255,.10)}
+.contract-row code{color:#aaaabc}.contract-row a{color:#c9c2ff}
+#ledgerTable th{color:#8f8fa8}
+#ledgerTable td{border-top-color:rgba(255,255,255,.10);color:#e8e8f2}
+#ledgerTable td:last-child{color:#c9c2ff}
+#ledgerTable tbody tr:hover{background:rgba(201,194,255,.07)}
+.ledger-pager{border-top-color:rgba(255,255,255,.10)}
+.ledger-page-status{color:#aaaabc}
+.live-dot{background:#c9c2ff}
+.eco-panel .arch-kicker{color:#c9c2ff}
+.stamp.teal,.stamp.amber,.stamp.red{color:#c9c2ff}
+footer{color:#8f8fa8}
+.footnav a{color:#aaaabc}.footnav a:hover{color:#c9c2ff}
+.btn:focus-visible,a:focus-visible,.tab:focus-visible,.spd:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #c9c2ff;outline-offset:3px}
+@media(max-width:960px){.hero{grid-template-columns:1fr;gap:44px;padding:40px 4px 16px}}
+@media(max-width:760px){
+ .mainnav{background:rgba(10,10,24,.92);border:1px solid rgba(201,194,255,.32)}
+ .topbar{background:rgba(10,10,24,.92)}
+ .hero h1,.page-hero h1{font-size:52px}
+ .card{border-radius:26px}
+}
+/* loader recolor only, timing/animation untouched */
+html.aegis-loading #aegisLoader{background:radial-gradient(700px 500px at 85% 0%,rgba(168,140,255,.35),transparent 60%),#070713;color:#fff}
+#aegisLoader .aegis-loader-bar i{background:#c9c2ff}
+#aegisLoader .aegis-loader-tag{color:#c9c2ff}
+.arch-kicker{color:#c9c2ff!important}
+.hero{overflow:hidden;padding-bottom:44px}
+.fan{margin-bottom:14px}
+.ic{background:rgba(201,194,255,.16);color:#c9c2ff;border-radius:50%}
+a{color:#c9c2ff}.streamline{opacity:.28}.orbit{opacity:.4}
+/* Mobile Best 2 match (2026-12-18): sample is sparse — plain header, lavender
+   pill, huge headline, short lede, pill buttons, offset vault stack.
+   CSS only: loader, chain swipe, transitions, router, live data untouched. */
+@media(max-width:760px){
+ body{padding:14px 18px 104px}
+ .wrap{gap:10px}
+ .topbar{background:transparent;border:0;box-shadow:none;padding:6px 2px;backdrop-filter:none;-webkit-backdrop-filter:none}
+ .mark-logo svg rect{fill:#fff}
+ .wordmark{font-size:20px}
+ .topbar .btn-dark{padding:12px 18px;font-size:14px}
+ .topbar .btn-dark .ic{display:none}
+ .mainnav{left:18px;right:18px;bottom:12px;padding:6px;background:rgba(10,10,24,.94)}
+ .navlink{padding:10px 8px;font-size:13.5px}
+ .hero{gap:34px;padding:30px 2px 18px}
+ .hero .kicker{font-size:12.5px;font-weight:650;letter-spacing:.01em;text-transform:none;padding:9px 15px}
+ .hero h1{font-size:57px;line-height:.96;margin-top:22px}
+ .lede{font-size:17.5px;line-height:1.48;margin-top:18px;max-width:340px}
+ .netline{display:none}
+ .btnrow-home{margin-top:24px;gap:10px}
+ .btnrow-home .btn{padding:14px 22px;font-size:15px}
+ .streamline{display:none}
+ .orbit{opacity:.32}
+ /* offset stack: two lavender-edged layers stepping down-right behind vault */
+ .hero-panel{position:relative;margin-right:26px;padding:24px 22px 20px;border-radius:24px;transform:none;box-shadow:0 30px 70px rgba(0,0,0,.5)}
+ .hero-panel::before,.hero-panel::after{content:"";position:absolute;inset:0;border-radius:24px;border:1px solid rgba(201,194,255,.38);background:linear-gradient(160deg,rgba(28,24,58,.55),rgba(10,10,24,.55));z-index:-1;pointer-events:none}
+ .hero-panel::before{transform:translate(13px,13px)}
+ .hero-panel::after{transform:translate(26px,26px);opacity:.65}
+ .hero-panel-head{font-size:11px;letter-spacing:.16em}
+ .vault-figure{margin-top:20px}
+ .vault-figure strong{font-size:40px}
+ .vault-rows>div{padding:11px 0}
+ .vault-rows>div:nth-child(3),.vault-rows>div:nth-child(4){display:none}
+ .fan{height:138px;margin-top:24px;margin-bottom:8px}
+ .fan-card,.fan-card:nth-child(2),.fan-card:nth-child(3){width:126px;padding:16px;border-radius:20px;background:linear-gradient(160deg,rgba(34,29,72,.96),rgba(13,11,32,.96));color:#fff;border:1px solid rgba(201,194,255,.45);font-size:15.5px}
+ .fan-card small,.fan-card:nth-child(3) small{color:#aaaabc;font-size:12px;margin-top:5px}
+ .page-hero{padding:34px 2px 10px}
+ .page-hero h1{font-size:46px}
+ .card{padding:30px 22px}
+}
+@media(max-width:760px){
+ .hero.card{background:transparent;border:0;box-shadow:none;backdrop-filter:none}
+ .hero h1{font-size:50px;letter-spacing:-.055em;white-space:nowrap}
+ .hero-panel-head{flex-wrap:nowrap;font-size:10.5px;letter-spacing:.13em;white-space:nowrap}
+ .hero-panel-head .ic{display:none}
+ .hero-panel-head .bare-accent{text-align:right}
+}
+@media(max-width:760px){
+ .orbit{opacity:.2}
+ .hero-panel-head .bare-accent{font-size:0}
+ .hero-panel-head .bare-accent b{font-size:11px}
+ .hero-panel-head .bare-accent b::before{content:"APY "}
+ .fan-hint{position:relative;z-index:2}
+}
+
+/* ===== Best 2 EXACT rebuild (2026-12-18): homepage = sample-best.html v2.
+   Not a theme overlay: plain nav, split hero, offset stack cards.
+   Scoped to .b2nav/.b2main so router-swapped pages keep their layout. */
+body{background:radial-gradient(900px 600px at 90% -10%,rgba(168,140,255,.60),transparent 62%),radial-gradient(820px 600px at -8% 110%,rgba(78,92,255,.46),transparent 60%),radial-gradient(560px 380px at 50% 42%,rgba(190,170,255,.13),transparent 65%),linear-gradient(155deg,#101024,#06060f 52%,#0d0a1e);background-attachment:fixed}
+body:before{opacity:.20;z-index:70}
+body:has(.b2main){padding:0}
+body:has(.b2main) .wrap{max-width:none;gap:24px}
+body:has(.b2main) .wrap>*:not(.b2nav):not(.b2main):not(.b2status){margin-left:64px;margin-right:64px}
+.b2nav{position:relative;top:auto;z-index:3;display:flex;align-items:center;gap:14px;padding:32px 64px;background:transparent;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;border-radius:0}
+.b2nav .mark-logo,.b2nav .mark-logo svg{width:42px;height:42px}
+.b2nav .mark-logo svg rect{fill:#fff}.b2nav .mark-logo svg g{stroke:#121022}
+.b2nav .wordmark{font-size:20px;font-weight:700;letter-spacing:-.02em;color:#fff}
+.b2nav .mainnav{margin-left:auto;display:flex;gap:34px;align-items:center}
+.b2nav .navlink{color:#a9a9bc;font-size:15px;font-weight:500;padding:0;border-radius:0;background:transparent}
+.b2nav .navlink:hover{color:#fff;background:transparent}
+.b2nav .navlink.active{color:#fff;font-weight:700;background:transparent}
+.b2nav #walletBtn{margin-left:34px;background:#c9c2ff;color:#121022;padding:12px 20px;border-radius:999px;font-weight:700;font-size:15px;box-shadow:none}
+.b2main{display:grid;grid-template-columns:1.02fr .98fr;gap:64px;padding:44px 64px 84px;position:relative;z-index:2;align-items:center;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:#fff}
+.b2pill{display:inline-flex;align-items:center;gap:9px;background:#c9c2ff;color:#121022;padding:10px 16px;border-radius:999px;font-weight:750;font-size:14px}
+.b2pill i{width:8px;height:8px;border-radius:50%;background:#4b3df5;flex:none}
+.b2main h1{font-size:90px;letter-spacing:-.05em;line-height:.94;font-weight:760;margin:26px 0 22px;color:#fff}
+.b2main h1 span{color:#c9c2ff}
+.b2sub{color:#aaaabc;line-height:1.55;font-size:21px;max-width:600px}
+.b2cta{margin-top:34px;display:flex;flex-wrap:wrap;gap:12px}
+.b2cta .btn{display:inline-block;padding:16px 28px;border-radius:999px;font-weight:750;font-size:16px;text-decoration:none}
+.b2primary{background:#c9c2ff;color:#121022}
+.b2ghost{border:1px solid rgba(201,194,255,.55);color:#fff;background:transparent;box-shadow:none}
+.b2stackwrap{position:relative;background:transparent;border:0;box-shadow:none;padding:0;border-radius:0;transform:none}
+.b2stack{--b2x:56px;--b2y:168px;position:relative;height:560px;margin:0;cursor:grab;touch-action:pan-y}
+.b2stack .b2card{position:absolute;left:0;top:0;width:calc(100% - 70px);padding:28px;border:1px solid rgba(201,194,255,.42);background:linear-gradient(160deg,rgba(28,24,58,.88),rgba(10,10,24,.84));border-radius:28px;box-shadow:0 30px 80px rgba(0,0,0,.45);color:#fff;font-size:16px;font-weight:400}
+.b2stack .b2card:nth-child(1){transform:translate(0,0);z-index:3}
+.b2stack .b2card:nth-child(2){transform:translate(var(--b2x),var(--b2y));z-index:2;opacity:.92}
+.b2stack .b2card:nth-child(3){transform:translate(calc(var(--b2x)*2),calc(var(--b2y)*2));z-index:1;opacity:.82}
+.b2label{color:#c9c2ff;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:800}
+.b2label #apyTop{float:right;letter-spacing:.05em}
+.b2big{font-size:46px;letter-spacing:-.04em;font-weight:760;margin:12px 0 8px;line-height:1.1;font-variant-numeric:tabular-nums}
+.b2muted{color:#aaaabc;line-height:1.55;font-size:16px}
+.b2muted #heroRate,.b2muted #heroCap{color:#c9c2ff;font-weight:650;white-space:nowrap}
+.b2swipe{position:absolute;right:6px;top:250px;z-index:4;background:#fff;color:#121022;border-radius:999px;padding:10px 16px;font-weight:800;font-size:14px;transform:rotate(90deg);pointer-events:none}
+.b2stack+.fan-hint{display:none}
+.b2status{display:flex;flex-wrap:wrap;gap:8px 28px;padding:0 64px;color:#8f8fa8;font-size:12.5px;letter-spacing:.04em;position:relative;z-index:2}
+@media(max-width:1100px){.b2main h1{font-size:72px}}
+@media(max-width:960px){
+ .b2main{grid-template-columns:1fr;gap:48px}
+ .b2stack{max-width:640px}
+}
+@media(max-width:760px){
+ body:has(.b2main){padding:0 0 104px}
+ body:has(.b2main) .wrap>*:not(.b2nav):not(.b2main):not(.b2status){margin-left:18px;margin-right:18px}
+ .b2nav{padding:20px;gap:10px}
+ .b2nav .mark-logo,.b2nav .mark-logo svg{width:36px;height:36px}
+ .b2nav .wordmark{font-size:18px}
+ .b2nav #walletBtn{margin-left:auto;padding:11px 16px;font-size:13.5px}
+ .b2nav .mainnav{left:18px;right:18px;bottom:12px;padding:6px;background:rgba(10,10,24,.94);border:1px solid rgba(201,194,255,.32);border-radius:999px;gap:0}
+ .b2nav .navlink{padding:10px 8px;font-size:13.5px;flex:1;text-align:center}
+ .b2nav .navlink.active{background:#c9c2ff;color:#121022;border-radius:999px}
+ .b2main{padding:26px 20px 64px;gap:44px}
+ .b2pill{font-size:13px;padding:9px 15px}
+ .b2main h1{font-size:56px;margin:22px 0 18px}
+ .b2sub{font-size:18px;max-width:340px}
+ .b2cta{margin-top:26px}
+ .b2cta .btn{padding:15px 24px;font-size:15px}
+ .b2stack{--b2x:34px;--b2y:142px;height:470px}
+ .b2stack .b2card{width:calc(100% - 44px);padding:24px;border-radius:24px}
+ .b2big{font-size:36px}
+ .b2swipe{right:-4px;top:196px;font-size:12px;padding:8px 13px}
+ .b2status{padding:0 20px}
+}
+.b2status span{min-width:0;overflow-wrap:anywhere}
+@media(max-width:760px){.b2main h1{font-size:51px}.b2sub{max-width:none}}
+
+/* Lucide icon system — consistent 1.8 stroke, lavender/white */
+.lucide{flex:none;vertical-align:-3px}
+.ic{border:1px solid rgba(201,194,255,.35);background:rgba(201,194,255,.12)!important;color:#c9c2ff!important;box-shadow:none!important}
+.ic.sq{border-radius:14px}.ic.light,.ic.outline{background:rgba(201,194,255,.12)!important;color:#c9c2ff!important}
+.ic svg.lucide{width:23px;height:23px;stroke-width:1.8}
+.headrow .ic svg.lucide{width:26px;height:26px}
+.btn .ic{background:transparent!important;border:0}
+.btn .ic svg.lucide,.btn-ic{width:17px;height:17px;stroke-width:1.8}
+.navlink{display:inline-flex;align-items:center;gap:7px}
+.nav-ic{width:16px;height:16px;stroke-width:1.8;opacity:.85}
+.navlink.active .nav-ic{opacity:1}
+.b2pill .lucide{color:#c9c2ff}
+.b2label{display:flex;align-items:center;gap:8px}
+.label-ic{width:18px;height:18px;color:#c9c2ff;stroke-width:1.8}
+.b2swipe{display:inline-flex;align-items:center;gap:7px}
+.go{display:inline-flex;align-items:center;gap:6px}
+.stepnum{display:inline-flex;align-items:center;gap:7px;color:#c9c2ff}
+.contract-row a,.card-sub a{display:inline-flex;align-items:center;gap:5px}
+.ledger-page-btn{display:inline-flex;align-items:center;gap:6px}
+.gh-link{color:#c9c2ff;transition:color .25s,transform .25s}
+.gh-link:hover{color:#fff;transform:translateY(-2px)}
+*:hover>.ic,.ic:hover{transform:translateY(-2px)}
+@media(max-width:760px){.nav-ic{display:none}.b2nav .nav-ic{display:inline-block;width:15px;height:15px}}
+.topbar .btn-dark .ic{display:grid!important;color:#121022!important}
+.b2pill .lucide{color:#121022}
+
+/* ===== Slim homepage (2026-12-18): fewer cards, smaller mobile ===== */
+body:has(.b2main) .wrap{gap:18px}
+body:has(.b2main) .card{padding:36px 40px;border-radius:26px}
+body:has(.b2main) .card-head{margin-bottom:22px}
+body:has(.b2main) .card-head h2{font-size:30px}
+body:has(.b2main) .inner-sm{padding:22px}
+body:has(.b2main) .inner-sm h3{font-size:19px}
+.slim-audience{display:flex;flex-wrap:wrap;gap:10px 34px;padding:4px 6px;color:#aaaabc;font-size:15px}
+.slim-audience b{color:#fff}
+.slim-audience span{display:inline-flex;gap:8px;align-items:center}
+.slim-audience span:before{content:"";width:7px;height:7px;border-radius:50%;background:#c9c2ff;flex:none}
+.eco-col{min-width:0;padding:4px 26px;border-left:1px solid rgba(201,194,255,.18)}
+.eco-col:first-child{border-left:0;padding-left:0}
+.eco-col .arch-kicker{color:#c9c2ff}
+.stellar-live .grid3{gap:0}
+@media(max-width:760px){
+ body:has(.b2main){padding-bottom:82px}
+ body:has(.b2main) .wrap{gap:12px}
+ body:has(.b2main) .wrap>*:not(.b2nav):not(.b2main):not(.b2status){margin-left:14px;margin-right:14px}
+ .b2nav{padding:14px 16px}
+ .b2nav .mark-logo,.b2nav .mark-logo svg{width:30px;height:30px}
+ .b2nav .wordmark{font-size:16px}
+ .b2nav #walletBtn{padding:9px 13px;font-size:12.5px}
+ .b2nav .mainnav{left:14px;right:14px;bottom:10px;padding:4px}
+ .b2nav .navlink{padding:8px 4px;font-size:12px;gap:4px}
+ .b2nav .nav-ic{width:13px;height:13px}
+ .b2main{padding:18px 16px 40px;gap:30px}
+ .b2pill{font-size:11.5px;padding:7px 12px}
+ .b2main h1{font-size:40px;margin:16px 0 12px}
+ .b2sub{font-size:15px;line-height:1.5}
+ .b2cta{margin-top:20px;gap:8px}
+ .b2cta .btn{padding:12px 18px;font-size:13.5px}
+ .b2stack{--b2x:24px;--b2y:120px;height:382px}
+ .b2stack .b2card{width:calc(100% - 36px);padding:18px;border-radius:20px}
+ .b2label{font-size:10px}
+ .b2big{font-size:29px;margin:8px 0 5px}
+ .b2muted{font-size:13.5px;line-height:1.45}
+ .b2swipe{top:150px;font-size:10.5px;padding:7px 11px}
+ .b2status{padding:0 16px;font-size:11px;gap:4px 16px}
+ body:has(.b2main) .card{padding:22px 18px;border-radius:20px}
+ body:has(.b2main) .card-head{margin-bottom:16px}
+ body:has(.b2main) .card-head h2{font-size:22px;line-height:1.15}
+ .card-sub{font-size:13.5px;line-height:1.5}
+ .grid3{gap:12px}
+ body:has(.b2main) .inner-sm{padding:16px;border-radius:16px}
+ body:has(.b2main) .inner-sm h3{font-size:16.5px}
+ .note{font-size:13.5px;line-height:1.5}
+ .slim-audience{flex-direction:column;gap:8px;font-size:13.5px;padding:2px 4px}
+ .eco-col{border-left:0;border-top:1px solid rgba(201,194,255,.16);padding:16px 0 4px}
+ .eco-col:first-child{border-top:0;padding-top:0}
+ .eco-figure{font-size:26px}
+ #ledgerTable td{font-size:12px}
+ footer{font-size:12px;margin-top:28px}
+ /* other pages mobile scale */
+ .page-hero{padding:24px 2px 8px}.page-hero h1{font-size:36px}
+ .card{padding:22px 18px;border-radius:20px}
+ .inner{padding:18px;border-radius:16px}
+}
+
+@media(max-width:760px){.b2stack .b2card{background:linear-gradient(160deg,#1d193f,#0b0b1e)}}
+
+/* Swipe isolation: card drag never drags page */
+html,body{overflow-x:hidden!important;overscroll-behavior-x:none;max-width:100%}
+body{position:relative;width:100%}
+.fan,.b2stack,.b2stackwrap,.fan-card,.b2card{touch-action:none!important;overscroll-behavior:contain;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-user-drag:none}
+.fan.dragging{cursor:grabbing}
+
+/* ===== Curve + smaller mobile text (2026-12-18) =====
+   More curved edges on every card; mobile type stepped down again.
+   CSS only: Best 2 slim layout, Lucide icons, loader, chain swipe,
+   transitions, instant router and live data untouched. */
+.card,body:has(.b2main) .card{border-radius:40px}
+.inner,.inner-sm,.eco-panel,.navcard,.hero-panel,.b2stack .b2card{border-radius:36px}
+.fan-card{border-radius:28px}
+.hero-panel::before,.hero-panel::after{border-radius:36px}
+.field input,.field select{border-radius:20px}
+.ic.sq{border-radius:18px}
+.card,.inner,.inner-sm,.eco-panel,.navcard,.b2stack .b2card{overflow:clip}
+@media(max-width:760px){
+ /* smaller mobile text, all pages */
+ .b2nav .wordmark{font-size:14.5px}
+ .b2nav #walletBtn{font-size:11.5px;padding:8px 12px}
+ .b2nav .navlink{font-size:11px}
+ .b2pill{font-size:10.5px;padding:6px 11px}
+ .b2main h1{font-size:34px;margin:14px 0 10px}
+ .b2sub{font-size:13.5px;line-height:1.5}
+ .b2cta .btn{font-size:12.5px;padding:11px 16px}
+ .b2label{font-size:9.5px}
+ .b2big{font-size:25px}
+ .b2muted{font-size:12.5px}
+ .b2swipe{font-size:9.5px}
+ .b2status{font-size:10px}
+ .slim-audience{font-size:12.5px}
+ body:has(.b2main) .card-head h2,.card-head h2{font-size:19px}
+ .card-sub,.note{font-size:12.5px;line-height:1.5}
+ body:has(.b2main) .inner-sm h3,.inner-sm h3,.inner h3,.navcard h3{font-size:15px}
+ .kicker,.arch-kicker,.stepnum{font-size:10px}
+ .eco-figure{font-size:22px}
+ .eco-figure-label,.vault-rows dt,.vault-rows dd,.eco-rows dt,.eco-rows dd{font-size:12px}
+ #ledgerTable th{font-size:10px}
+ #ledgerTable td{font-size:11px}
+ .ledger-page-status,.ledger-page-btn{font-size:11px}
+ footer{font-size:11px}
+ .page-hero h1{font-size:31px}
+ .lede{font-size:14.5px}
+ .hero h1{font-size:44px}
+ .field,.field input,.field select{font-size:13.5px}
+ .field-hint,.calc,.kv td,.contract-row{font-size:12px}
+ .tab{font-size:12.5px}
+ .btn{font-size:13px}
+ .big-ticker strong,.vault-figure strong{font-size:34px}
+ /* more curved card edges on mobile too */
+ .card,body:has(.b2main) .card{border-radius:32px}
+ .inner,.inner-sm,body:has(.b2main) .inner-sm,.eco-panel,.navcard,.hero-panel{border-radius:28px}
+ .b2stack .b2card{border-radius:30px}
+ .fan-card{border-radius:24px}
+ .hero-panel::before,.hero-panel::after{border-radius:28px}
+}
+
+/* Slim mobile pill buttons */
+@media(max-width:760px){
+ .b2cta{gap:8px;margin-top:18px}
+ .b2cta .btn{padding:8px 14px;font-size:12px;line-height:1.2;min-height:34px}
+ .b2pill{padding:5px 10px;font-size:10px}
+ .b2nav #walletBtn{padding:6px 10px;font-size:11px;min-height:32px}
+ .btnrow .btn,.btnrow-home .btn,.card .btn,form .btn{padding:8px 14px;font-size:12.5px;line-height:1.2;min-height:34px}
+ .tab{padding:7px 12px;font-size:12px;min-height:32px}
+ .ledger-page-btn{padding:6px 10px;min-height:30px}
+ .btn .ic svg.lucide,.btn-ic{width:14px;height:14px}
+}
+
+/* SWIPEFIX: browser must never claim stack gesture as page pan */
+html,body{overflow-x:hidden!important;overscroll-behavior-x:none!important}
+.wrap,.b2main,.b2stackwrap{max-width:100%;overflow-x:clip}
+.b2stackwrap,.b2stack,.b2stack .b2card,.fan,.fan-card{touch-action:none!important;overscroll-behavior:contain!important}
+
+/* ===== ANIMATION RESTORE (2026-12-18) =====
+   Best 2 rebuild dropped .hero/.orbit/.streamline, so homepage went static.
+   Restore visible motion on the Best 2 slim layout itself: drifting nebula,
+   staggered hero reveal, shimmer headline, floating stack, card sheen,
+   pulsing pill/swipe, icon draw. Loader, magnetic, chain swipe, router
+   transitions unchanged in JS; this layer only adds motion back. */
+body::after{content:"";position:fixed;inset:-22%;z-index:0;pointer-events:none;
+ background:radial-gradient(620px 460px at 82% 12%,rgba(168,140,255,.38),transparent 62%),
+ radial-gradient(560px 440px at 12% 86%,rgba(78,92,255,.32),transparent 60%),
+ radial-gradient(420px 320px at 52% 46%,rgba(201,194,255,.14),transparent 65%);
+ animation:aegisNebula 18s ease-in-out infinite alternate;will-change:transform,opacity}
+@keyframes aegisNebula{from{transform:translate3d(-2.5%,-1.5%,0) scale(1);opacity:.75}
+ to{transform:translate3d(2.5%,2%,0) scale(1.09);opacity:1}}
+/* staggered hero reveal (replays on router swap: nodes re-insert) */
+@keyframes aegisRiseIn{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+.b2copy .b2pill{animation:aegisRiseIn .8s cubic-bezier(.22,1.25,.36,1) .05s backwards,aegisPillPulse 3.2s ease-in-out 1.2s infinite}
+.b2copy h1{animation:aegisRiseIn .95s cubic-bezier(.22,1.25,.36,1) .16s backwards}
+.b2copy .b2sub{animation:aegisRiseIn .9s cubic-bezier(.22,1.25,.36,1) .34s backwards}
+.b2copy .b2cta{animation:aegisRiseIn .9s cubic-bezier(.22,1.25,.36,1) .5s backwards}
+.b2stackwrap{animation:aegisRiseIn 1.05s cubic-bezier(.22,1.25,.36,1) .28s backwards}
+@keyframes aegisPillPulse{50%{box-shadow:0 0 0 7px rgba(201,194,255,.16),0 14px 34px -14px rgba(168,140,255,.8)}}
+/* headline lavender shimmer */
+.b2main h1 span{background:linear-gradient(100deg,#c9c2ff 20%,#ffffff 42%,#a78bfa 58%,#c9c2ff 80%);
+ background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+ animation:aegisShimmer 5.5s ease-in-out infinite}
+@keyframes aegisShimmer{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+/* floating stack (float on .b2stack so tilt on wrap + swipe card transforms compose) */
+.b2stack{animation:aegisFloat 6s ease-in-out infinite;will-change:transform}
+.b2stack.dragging,.b2stack.animating{animation-play-state:paused}
+@keyframes aegisFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+/* card sheen sweep + label icon breathing */
+.b2stack .b2card{position:absolute}
+.b2stack .b2card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+ background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.13) 50%,transparent 68%);
+ transform:translateX(-130%);animation:aegisSheen 5.2s ease-in-out infinite}
+.b2stack .b2card:nth-child(2)::after{animation-delay:1.1s}
+.b2stack .b2card:nth-child(3)::after{animation-delay:2.2s}
+@keyframes aegisSheen{0%,55%{transform:translateX(-130%)}85%,100%{transform:translateX(130%)}}
+.b2label .label-ic{animation:aegisIconBreath 3.4s ease-in-out infinite}
+@keyframes aegisIconBreath{50%{transform:translateY(-2px) rotate(-6deg) scale(1.12)}}
+/* swipe pill bob */
+.b2swipe{animation:aegisSwipeBob 2.6s ease-in-out infinite}
+@keyframes aegisSwipeBob{0%,100%{transform:rotate(90deg) translateY(0)}50%{transform:rotate(90deg) translateY(-7px)}}
+/* nav + brand life */
+.b2nav .mark-logo{transition:transform .6s cubic-bezier(.34,1.56,.64,1)}
+.b2nav .brand:hover .mark-logo{transform:rotate(-14deg) scale(1.08)}
+.b2nav .navlink{position:relative}
+.b2nav .navlink::after{content:"";position:absolute;left:0;right:100%;bottom:-5px;height:2px;border-radius:2px;background:#c9c2ff;transition:right .4s cubic-bezier(.22,1.25,.36,1)}
+.b2nav .navlink:hover::after,.b2nav .navlink.active::after{right:0}
+@media(max-width:760px){.b2nav .navlink::after{display:none}}
+/* audience dots + live dot keep pulsing */
+.slim-audience span:before{animation:aegisDot 2.4s ease-in-out infinite}
+.slim-audience span:nth-child(2):before{animation-delay:.5s}
+.slim-audience span:nth-child(3):before{animation-delay:1s}
+@keyframes aegisDot{50%{transform:scale(1.7);opacity:.55}}
+/* reveal safety: cards must never strand invisible if IO is missed */
+.rv,.reveal{transition:opacity .8s ease,transform .9s cubic-bezier(.22,1.25,.36,1)}
+@media(prefers-reduced-motion:reduce){
+ body::after,.b2copy .b2pill,.b2copy h1,.b2copy .b2sub,.b2copy .b2cta,.b2stackwrap,
+ .b2main h1 span,.b2stack,.b2stack .b2card::after,.b2label .label-ic,.b2swipe,
+ .slim-audience span:before{animation:none!important}
+ .b2main h1 span{color:#c9c2ff;background:none;-webkit-background-clip:initial}
+}
+
+/* WALLET PILL SLIM (mobile): applies on every page, topbar + b2nav */
+@media(max-width:760px){
+ #walletBtn,.topbar #walletBtn,.b2nav #walletBtn{padding:5px 10px!important;font-size:11px!important;line-height:1.15!important;min-height:30px!important;height:auto!important;gap:5px!important;border-radius:999px!important;flex:0 0 auto!important}
+ #walletBtn .ic{width:14px!important;height:14px!important;flex:0 0 14px!important}
+ #walletBtn .ic svg.lucide,#walletBtn svg.lucide{width:13px!important;height:13px!important}
+}
+@media(max-width:400px){
+ #walletBtn,.topbar #walletBtn,.b2nav #walletBtn{padding:4px 9px!important;font-size:10.5px!important;min-height:28px!important}
+}
+
+/* TOP-RIGHT ORBIT restored exactly from Stream/Escrow/Vault page-hero */
+.b2main{overflow:visible}
+.b2orbit{right:-70px;top:-150px;width:420px;height:420px;opacity:.9!important;z-index:0}
+.b2copy,.b2stackwrap{position:relative;z-index:2}
+@media(max-width:700px){.b2orbit{width:300px;height:300px;right:-110px;top:-170px;opacity:.65!important}}
+.b2stackwrap{cursor:grab;touch-action:none!important}
+.b2stackwrap:active{cursor:grabbing}
+
+/* ENDS FIX: orbit/stack must never widen or shift mobile page */
+html,body{width:100%;max-width:100%;overflow-x:clip!important}
+.wrap,.b2main,.b2copy,.b2stackwrap,.b2stack{min-width:0;max-width:100%}
+.b2main{overflow-x:clip!important;overflow-y:visible}
+.b2orbit{pointer-events:none;contain:layout paint}
+.b2stackwrap{overflow:visible}
+.b2stack .b2card{box-sizing:border-box;max-width:calc(100% - 112px)}
+.b2swipe{right:2px}
+.card,.inner,.inner-sm,.eco-panel{min-width:0;max-width:100%}
+.tablewrap{max-width:100%;overflow-x:auto}
+@media(max-width:760px){
+ body:has(.b2main) .wrap{width:100%;overflow-x:clip}
+ .b2main{width:100%;grid-template-columns:minmax(0,1fr);padding-left:16px;padding-right:16px}
+ .b2orbit{width:260px;height:260px;right:-86px;top:-150px}
+ .b2stack{width:100%;--b2x:20px}
+ .b2stack .b2card{width:calc(100% - 40px);max-width:calc(100% - 40px)}
+ .b2swipe{right:0}
+ body:has(.b2main) .wrap>*:not(.b2nav):not(.b2main):not(.b2status){margin-left:14px;margin-right:14px;width:auto;max-width:calc(100% - 28px)}
+}
+@media(max-width:380px){
+ .b2main{padding-left:14px;padding-right:14px}
+ .b2orbit{width:230px;height:230px;right:-78px}
+ .b2stack{--b2x:18px}
+ .b2stack .b2card{width:calc(100% - 36px);max-width:calc(100% - 36px);padding:16px}
+}
+
+.b2stackwrap{margin-right:0!important;width:100%}
+
+/* ===== FROSTED 8 · AURORA GLASS (2026-12-18, Sethman pick) =====
+   Exact sample tokens (frosted-more.html body.v8): dark indigo-teal aurora
+   field, mint pills, teal->lavender headline, frosted glass cards
+   blur(22px) saturate(1.6), bright edge, inner highlight.
+   Colour/glass layer only: Best 2 layout, orbit top-right, loader, chain
+   swipe, transitions, instant router, Lucide icons, slim mobile type/pills,
+   curved card ends and ends-fix overflow rules all preserved. */
+:root{--bg:#101a33;--card:rgba(167,243,224,.13);--inner:rgba(196,181,253,.10);
+ --ink:#fff;--muted:#b8d4d6;--faint:#a8c4c8;--line:rgba(204,251,241,.40);
+ --deep:#101a33;--deep-2:#16263e;--deep-3:rgba(167,243,224,.13);
+ --deep-line:rgba(204,251,241,.26);--deep-muted:#b8d4d6;
+ --mint:#7ef0d4;--gold:#a7f3e0;--gold-ink:#123332;--amber:#7ef0d4;--teal:#7ef0d4;
+ --shadow-card:0 28px 70px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.22);
+ --shadow-deep:0 28px 70px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.22);
+ --shadow-inner:0 24px 50px -24px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.18)}
+html{background:#101a33}
+body{color:#fff;background:radial-gradient(1050px 680px at 85% -10%,#2a5e63 0%,transparent 55%),radial-gradient(900px 620px at -10% 110%,#3b2d6e 0%,transparent 55%),linear-gradient(150deg,#16263e,#101a33 60%,#1a2145);background-attachment:fixed}
+::selection{background:#a7f3e0;color:#123332}
+a{color:#7ef0d4}
+/* drifting aurora blobs: teal top-right, violet bottom-left, sky centre */
+body::after{background:radial-gradient(620px 460px at 84% 10%,rgba(45,212,191,.42),transparent 62%),radial-gradient(560px 440px at 10% 88%,rgba(124,92,214,.40),transparent 60%),radial-gradient(440px 330px at 54% 44%,rgba(56,189,248,.16),transparent 65%)}
+/* nav */
+.topbar{background:rgba(22,38,62,.55);border-color:rgba(204,251,241,.30);backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5)}
+.b2nav{background:transparent;border:0;backdrop-filter:none;-webkit-backdrop-filter:none}
+.brand,.wordmark,.b2nav .wordmark{color:#fff}
+.mark-logo svg rect,.b2nav .mark-logo svg rect{fill:#0a0a0a}
+.mark-logo svg g,.b2nav .mark-logo svg g{stroke:#fff}
+.navlink,.b2nav .navlink{color:#a8c4c8}
+.navlink:hover,.b2nav .navlink:hover{color:#fff;background:rgba(167,243,224,.12)}
+.b2nav .navlink:hover{background:transparent}
+.navlink.active{background:#a7f3e0;color:#123332}
+.b2nav .navlink.active{color:#fff;background:transparent}
+.b2nav .navlink::after{background:#7ef0d4}
+.topbar .btn-dark,.btn-dark,.btn-gold,.b2nav #walletBtn,.b2primary{background:#a7f3e0;color:#123332;box-shadow:0 10px 26px rgba(45,212,191,.28),inset 0 1px 0 rgba(255,255,255,.6)}
+.topbar .btn-dark:hover,.btn-dark:hover,.btn-gold:hover,.b2nav #walletBtn:hover,.b2primary:hover{background:#c8f7ea;color:#123332}
+.topbar .btn-dark .ic{color:#123332!important}
+.btn-ghost,.b2ghost{color:#fff;background:rgba(167,243,224,.10);border-color:rgba(126,240,212,.38);box-shadow:inset 0 0 0 1.5px rgba(126,240,212,.38);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4)}
+.btn-ghost:hover,.b2ghost:hover{box-shadow:inset 0 0 0 1.5px #7ef0d4}
+.card-deep .btn-gold{background:#a7f3e0;color:#123332}
+.card-deep .btn-gold:hover{background:#c8f7ea}
+.card-deep .btn-ghost{color:#fff;box-shadow:inset 0 0 0 1.5px rgba(126,240,212,.38)}
+/* frosted glass cards everywhere */
+.card,.inner,.eco-panel,.navcard,.hero-panel,.b2stack .b2card,.fan-card,.fan-card:nth-child(2),.fan-card:nth-child(3){
+ background:linear-gradient(145deg,rgba(167,243,224,.13),rgba(196,181,253,.10));
+ border:1px solid rgba(204,251,241,.40);color:#fff;
+ backdrop-filter:blur(22px) saturate(1.6);-webkit-backdrop-filter:blur(22px) saturate(1.6);
+ box-shadow:0 28px 70px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.22)}
+.card-deep{background:transparent;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.hero-panel{box-shadow:18px 22px 0 -6px rgba(126,240,212,.14),42px 48px 0 -18px rgba(196,181,253,.12),0 28px 70px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.22)}
+.hero-panel::before,.hero-panel::after{border-color:rgba(204,251,241,.38);background:linear-gradient(145deg,rgba(167,243,224,.10),rgba(196,181,253,.08))}
+.b2stack .b2card::before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(115deg,rgba(255,255,255,.28),transparent 42%);pointer-events:none}
+.fan-card small,.fan-card:nth-child(3) small{color:#b8d4d6}
+.fan-hint{color:#7ef0d4}
+.navcard p,.note,.card-sub,.calc,.kv td:first-child,.lede,.b2sub,.b2muted,.slim-audience{color:#b8d4d6}
+.note b,.calc b,.slim-audience b{color:#fff}
+.b2muted #heroRate,.b2muted #heroCap{color:#7ef0d4}
+.card-head h2,.inner-head h3,.inner-sm h3,.navcard h3,.hero h1,.page-hero h1,.b2main h1{color:#fff}
+.kicker,.arch-kicker,.stepnum,.page-hero .kicker,.eco-panel .arch-kicker,.eco-col .arch-kicker{color:#7ef0d4!important}
+.hero .kicker{background:#a7f3e0;color:#123332}
+.b2pill{background:rgba(167,243,224,.13);color:#fff;border:1px solid rgba(204,251,241,.40);backdrop-filter:blur(16px) saturate(1.5);-webkit-backdrop-filter:blur(16px) saturate(1.5);box-shadow:0 28px 70px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.22)}
+.b2pill .lucide{color:#c4b5fd}
+.b2pill i{background:#c4b5fd}
+@keyframes aegisPillPulse{50%{box-shadow:0 0 0 7px rgba(126,240,212,.16),0 14px 34px -14px rgba(45,212,191,.8)}}
+.hero h1 span,.page-hero h1 span{color:#7ef0d4}
+.b2main h1 span{background:linear-gradient(100deg,#7ef0d4,#c4b5fd,#7ef0d4);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+.b2label{color:#b8d4d6}
+.b2label #apyTop{color:#7ef0d4}
+.label-ic,.ic{color:#7ef0d4!important}
+.ic{border-color:rgba(126,240,212,.32);background:rgba(167,243,224,.10)!important}
+.ic.light,.ic.outline{background:rgba(167,243,224,.10)!important;color:#7ef0d4!important}
+.b2swipe{background:#fff;color:#241b47;box-shadow:0 12px 28px rgba(0,0,0,.35)}
+.slim-audience span:before{background:#7ef0d4}
+.live-dot{background:#7ef0d4}
+.eco-col{border-left-color:rgba(204,251,241,.20)}
+.hero-panel-head,.vault-figure label,.vault-rows dt,.eco-figure-label,.netline,.stellar-updated,.eco-foot,.b2status{color:#a8c4c8}
+.bare-accent b{color:#7ef0d4}
+.vault-rows>div,.eco-rows>div{border-top-color:rgba(204,251,241,.16)}
+.orbit,.b2orbit{color:#ccfbf1}
+.streamline{color:#7ef0d4}
+/* forms / tables / misc */
+.field-hint{color:#a8c4c8}
+.field input,.field select{background:rgba(16,26,51,.62);border-color:rgba(204,251,241,.32);color:#fff;backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4)}
+.field input:hover,.field select:hover{border-color:rgba(126,240,212,.6)}
+.field input:focus,.field select:focus{border-color:#7ef0d4;box-shadow:0 0 0 4px rgba(126,240,212,.18)}
+.field select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%237ef0d4' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E")}
+.check input{accent-color:#7ef0d4}
+.tabs{background:rgba(22,38,62,.55);border-color:rgba(204,251,241,.30);backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5)}
+.tab{color:#a8c4c8}.tab:hover{color:#fff}
+.tab.active{background:#a7f3e0;color:#123332}.tab.active .tab-num{color:#0f766e}
+.spd,.ledger-page-btn{background:rgba(167,243,224,.10);color:#a8c4c8;box-shadow:inset 0 0 0 1.5px rgba(126,240,212,.32)}
+.spd:hover,.ledger-page-btn:hover:not(:disabled){color:#fff;box-shadow:inset 0 0 0 1.5px #7ef0d4}
+.spd.active,.ledger-page-btn.active{background:#a7f3e0;color:#123332;box-shadow:none}
+.flowbar{background:rgba(126,240,212,.18)}
+.flowbar>div,.flowbar.cap>div{background:linear-gradient(90deg,#2dd4bf,#c4b5fd)}
+.kv td,.contract-row{border-top-color:rgba(204,251,241,.16)}
+.contract-row code{color:#a8c4c8}.contract-row a{color:#7ef0d4}
+#ledgerTable th{color:#a8c4c8}
+#ledgerTable td{border-top-color:rgba(204,251,241,.16);color:#eef7f6}
+#ledgerTable td:last-child{color:#7ef0d4}
+#ledgerTable tbody tr:hover{background:rgba(167,243,224,.08)}
+.ledger-pager{border-top-color:rgba(204,251,241,.16)}
+.ledger-page-status{color:#a8c4c8}
+.stamp.teal,.stamp.amber,.stamp.red{color:#7ef0d4}
+footer{color:#a8c4c8}
+.footnav a{color:#a8c4c8}.footnav a:hover{color:#7ef0d4}
+.gh-link{color:#7ef0d4}
+.btn:focus-visible,a:focus-visible,.tab:focus-visible,.spd:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #7ef0d4;outline-offset:3px}
+/* loader recolor only, timing/animation untouched */
+html.aegis-loading #aegisLoader{background:radial-gradient(700px 500px at 85% 0%,rgba(45,212,191,.38),transparent 60%),radial-gradient(600px 460px at 8% 100%,rgba(124,92,214,.34),transparent 60%),#101a33;color:#fff}
+#aegisLoader .aegis-loader-bar i{background:#a7f3e0}
+#aegisLoader .aegis-loader-tag{color:#7ef0d4}
+@media(max-width:760px){
+ .mainnav,.b2nav .mainnav{background:rgba(22,38,62,.72);border:1px solid rgba(204,251,241,.32);backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5)}
+ .topbar{background:rgba(22,38,62,.72)}
+ .b2nav{background:transparent}
+ .b2nav .navlink.active{background:#a7f3e0;color:#123332}
+ .b2stack .b2card{background:linear-gradient(145deg,rgba(167,243,224,.16),rgba(196,181,253,.12))}
+ .eco-col{border-top-color:rgba(204,251,241,.20)}
+}
+@media(prefers-reduced-motion:reduce){.b2main h1 span{color:#7ef0d4;background:none;-webkit-background-clip:initial}}
+
+/* ORBIT BIGGER (2026-12-18): homepage top-right orbit enlarged, contained.
+   .b2main overflow-x:clip + contain:paint keep it from widening the page;
+   copy/stack stay z-index:2 above it, nav above that. */
+.b2orbit{width:640px;height:640px;right:-170px;top:-260px;opacity:.9!important}
+@media(max-width:1100px){.b2orbit{width:540px;height:540px;right:-150px;top:-230px}}
+@media(max-width:760px){.b2orbit{width:380px;height:380px;right:-150px;top:-215px;opacity:.7!important}}
+@media(max-width:380px){.b2orbit{width:340px;height:340px;right:-135px;top:-195px}}
+
+/* STACKFIX (2026-12-18): one front card, others peek behind.
+   Was staircase --b2y 120-168px expanding all 3 vertically. */
+.b2stack{--b2x:18px;--b2y:18px;height:232px}
+.b2stack .b2card{width:calc(100% - 36px);max-width:calc(100% - 36px);min-height:196px;box-sizing:border-box}
+.b2swipe{top:86px}
+@media(max-width:760px){
+ .b2stack{--b2x:14px;--b2y:14px;height:196px}
+ .b2stack .b2card{width:calc(100% - 28px);max-width:calc(100% - 28px);min-height:168px}
+ .b2swipe{top:68px}
+}
+@media(max-width:380px){
+ .b2stack{--b2x:12px;--b2y:12px;height:192px}
+ .b2stack .b2card{width:calc(100% - 24px);max-width:calc(100% - 24px);min-height:168px}
+}
+/* front card must occlude behind text through frosted glass */
+.b2stack .b2card{background:linear-gradient(145deg,rgba(167,243,224,.30),rgba(196,181,253,.22)),rgba(20,36,62,.94)}
+
+/* NAVFIX + NO CONTAINER (2026-12-18): only swipable cards, no outer card.
+   hero-panel class removed from stackwrap; strip any residual container paint. */
+.b2stackwrap{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;border-radius:0!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;transform:none}
+.b2stackwrap::before,.b2stackwrap::after{content:none!important;display:none!important}
+/* Navigation: one consistent bar. Desktop inline links, mobile bottom pill. */
+.topbar{align-items:center}
+.mainnav{align-items:center}
+.mainnav .navlink{justify-content:center;white-space:nowrap}
+@media(min-width:761px){
+ .topbar:not(.b2nav){position:sticky;top:14px;z-index:60;border-radius:999px;padding:10px 12px 10px 20px}
+ .mainnav{position:static;margin-left:auto;gap:6px}
+ .b2nav .mainnav{margin-left:auto;gap:34px}
+}
+@media(max-width:760px){
+ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+ .topbar{gap:10px;min-width:0}
+ .topbar .brand{min-width:0;flex:0 1 auto}
+ .topbar .wordmark{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #walletBtn{flex:0 0 auto;margin-left:auto}
+ .mainnav,.b2nav .mainnav{position:fixed;left:14px;right:14px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:80;display:flex;gap:2px;padding:5px;margin:0;border-radius:999px;box-shadow:0 22px 48px -18px rgba(0,0,0,.55)}
+ .mainnav .navlink,.b2nav .navlink{flex:1 1 0;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:8px 2px;font-size:11.5px;line-height:1;border-radius:999px;text-align:center}
+ .mainnav .navlink.active,.b2nav .navlink.active{background:#a7f3e0;color:#123332;font-weight:750}
+ .nav-ic{width:14px;height:14px;flex:none}
+}
+@media(max-width:380px){.mainnav .navlink,.b2nav .navlink{font-size:11px;gap:3px}.nav-ic{width:13px;height:13px}}
+
+/* NAV2 (2026-12-18): navigation bar fixed properly.
+   Root cause of "still broken": mobile nav was a fixed bottom pill
+   nested inside header/.wrap; page-enter transform on .wrap makes
+   fixed children anchor to .wrap, and the pill floated over content.
+   Now: one sticky top bar on every page, brand+wallet row, nav row
+   beneath it inside the same frosted bar. No fixed bottom pill. */
+@media(max-width:760px){
+ body{padding-bottom:0!important}
+ .topbar,.b2nav{position:sticky!important;top:10px;z-index:80;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;
+  margin:10px 14px 0;padding:10px 12px!important;border-radius:26px;
+  background:rgba(22,38,62,.78)!important;border:1px solid rgba(204,251,241,.32)!important;
+  backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);
+  box-shadow:0 22px 48px -20px rgba(0,0,0,.6)}
+ .topbar .brand,.b2nav .brand{flex:0 1 auto;min-width:0}
+ #walletBtn{margin-left:auto!important}
+ .mainnav,.b2nav .mainnav{position:static!important;order:3;flex:1 1 100%;display:flex;gap:2px;margin:0;padding:4px;
+  left:auto;right:auto;bottom:auto;border-radius:999px;
+  background:rgba(10,18,36,.55)!important;border:1px solid rgba(204,251,241,.22)!important;box-shadow:none}
+ .mainnav .navlink,.b2nav .navlink{flex:1 1 0;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:4px;
+  padding:8px 2px;font-size:11.5px;line-height:1;border-radius:999px;text-align:center;white-space:nowrap}
+ .mainnav .navlink.active,.b2nav .navlink.active{background:#a7f3e0;color:#123332;font-weight:750}
+}
+/* Container card back around swipe stack (compact, homepage stays small) */
+.b2stackwrap.hero-panel{background:linear-gradient(145deg,rgba(167,243,224,.13),rgba(196,181,253,.10))!important;
+ border:1px solid rgba(204,251,241,.40)!important;border-radius:36px!important;
+ backdrop-filter:blur(22px) saturate(1.6);-webkit-backdrop-filter:blur(22px) saturate(1.6);
+ box-shadow:0 28px 70px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.22)!important;
+ padding:16px!important;box-sizing:border-box;max-width:100%}
+.b2stackwrap.hero-panel::before,.b2stackwrap.hero-panel::after{content:none!important;display:none!important}
+@media(max-width:760px){
+ .b2stackwrap.hero-panel{padding:12px!important;border-radius:32px!important}
+ .b2stack{height:196px}
+ .b2swipe{right:6px}
+}
+/* NAV2 identical all pages: subpages matched to homepage bar exactly */
+@media(max-width:760px){
+ body{padding:0!important}
+ .topbar,.b2nav{margin:10px 14px 0!important}
+ .topbar .mark-logo,.topbar .mark-logo svg,.b2nav .mark-logo,.b2nav .mark-logo svg{width:30px!important;height:30px!important}
+ .topbar .wordmark,.b2nav .wordmark{font-size:16px!important}
+ .nav-ic{display:inline-block!important;width:14px;height:14px;flex:none}
+ .wrap{gap:12px}
+}
+
+/* STAIR (2026-12-18): swipable cards as staircase like Sethman's screenshot —
+   all 3 fully visible, each offset right+down, but compact so mobile stays
+   small. JS paint reads --b2x/--b2y, so chain swipe cycles positions as-is.
+   Mobile: card 132 + 2x92 step = 316 stack, +24 container padding = ~340. */
+.b2stack{--b2x:44px;--b2y:129px;height:392px}
+.b2stack .b2card{width:calc(100% - 88px);max-width:calc(100% - 88px);min-height:134px;height:134px;padding:18px 22px;box-sizing:border-box}
+.b2stack .b2card .b2big{font-size:38px;margin:8px 0 5px}
+.b2stack .b2card .b2muted{font-size:14.5px;line-height:1.45}
+.b2stack .b2card:nth-child(1){background:linear-gradient(145deg,rgba(45,212,191,.42),rgba(167,243,224,.18)),linear-gradient(150deg,rgba(28,58,74,.96),rgba(16,34,62,.94))}
+.b2stack .b2card:nth-child(2){opacity:.97}
+.b2stack .b2card:nth-child(3){opacity:.94}
+.b2swipe{top:196px;right:2px}
+@media(max-width:760px){
+ .b2stack{--b2x:26px;--b2y:102px;height:316px}
+ .b2stack .b2card{width:calc(100% - 52px);max-width:calc(100% - 52px);min-height:112px;height:112px;padding:12px 16px;border-radius:24px}
+ .b2stack .b2card .b2label{font-size:9.5px;letter-spacing:.14em}
+ .b2stack .b2card .b2big{font-size:24px;margin:6px 0 4px}
+ .b2stack .b2card .b2muted{font-size:12px;line-height:1.4}
+ .b2swipe{top:150px;right:0}
+}
+@media(max-width:380px){
+ .b2stack{--b2x:22px;--b2y:99px;height:308px}
+ .b2stack .b2card{width:calc(100% - 44px);max-width:calc(100% - 44px);min-height:110px;height:110px;padding:11px 15px}
+ .b2stack .b2card .b2big{font-size:22px}
+ .b2swipe{top:146px}
+}
+
+/* NAVRESTORE (2026-12-18): original positions back — bottom pill on
+   mobile, top bar on bigger displays. Reverts NAV2 sticky-top mobile
+   bar only; stair swipe, frosted8, container untouched. Brand/wallet
+   row identical coords on every page; icons shown on every page. */
+@media(min-width:761px){
+ .mainnav,.b2nav .mainnav{position:static!important;left:auto;right:auto;bottom:auto}
+ .nav-ic{display:inline-block!important;width:16px;height:16px;flex:none}
+}
+@media(max-width:760px){
+ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))!important}
+ .topbar,.b2nav{position:sticky!important;top:10px;z-index:80;display:flex;flex-wrap:nowrap;align-items:center;gap:10px;
+  margin:10px 14px 0!important;padding:8px 10px 8px 14px!important;border-radius:999px;min-height:48px;box-sizing:border-box}
+ .b2nav{background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+ .topbar:not(.b2nav){background:rgba(22,38,62,.72)!important;border:1px solid rgba(204,251,241,.32)!important;
+  backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);
+  box-shadow:0 22px 48px -20px rgba(0,0,0,.6)}
+ .topbar .brand,.b2nav .brand{flex:0 1 auto;min-width:0}
+ .topbar .mark-logo,.topbar .mark-logo svg,.b2nav .mark-logo,.b2nav .mark-logo svg{width:30px!important;height:30px!important}
+ .topbar .wordmark,.b2nav .wordmark{font-size:16px!important;white-space:nowrap}
+ #walletBtn{margin-left:auto!important;flex:0 0 auto}
+ .mainnav,.b2nav .mainnav{position:fixed!important;left:14px;right:14px;bottom:calc(10px + env(safe-area-inset-bottom));top:auto;z-index:80;
+  display:flex;gap:2px;padding:5px;margin:0;border-radius:999px;box-sizing:border-box;
+  background:rgba(22,38,62,.72)!important;border:1px solid rgba(204,251,241,.32)!important;
+  backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);
+  box-shadow:0 22px 48px -18px rgba(0,0,0,.55)}
+ .mainnav .navlink,.b2nav .navlink{flex:1 1 0;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:4px;
+  padding:8px 2px;font-size:11.5px;line-height:1;border-radius:999px;text-align:center;white-space:nowrap}
+ .mainnav .navlink.active,.b2nav .navlink.active{background:#a7f3e0;color:#123332;font-weight:750}
+ .nav-ic{display:inline-block!important;width:14px;height:14px;flex:none}
+}
+@media(max-width:380px){.mainnav .navlink,.b2nav .navlink{font-size:11px;gap:3px}.nav-ic{width:13px;height:13px}}
+/* NAVRESTORE fix: backdrop-filter on subpage topbar makes it the
+   containing block for the fixed bottom nav (anchored nav to header).
+   Original shell removed it on mobile for exactly this reason. */
+@media(max-width:760px){
+ .topbar:not(.b2nav){backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:rgba(22,38,62,.92)!important}
+ .mainnav .nav-ic,.b2nav .nav-ic{display:inline-block!important;width:14px!important;height:14px!important;flex:none}
+}
+@media(max-width:380px){.mainnav .nav-ic,.b2nav .nav-ic{width:13px!important;height:13px!important}}
+
+/* LONGCARDS (2026-12-18): desktop cards longer like Sethman's photo —
+   wide staircase proportions. Mobile untouched. */
+@media(min-width:761px){
+ .b2stack{--b2x:28px;--b2y:172px;height:536px}
+ .b2stack .b2card{width:calc(100% - 56px);max-width:calc(100% - 56px);min-height:192px;height:192px;padding:30px 34px;border-radius:36px}
+ .b2stack .b2card .b2label{font-size:13px;letter-spacing:.18em}
+ .b2stack .b2card .b2big{font-size:56px;margin:14px 0 10px}
+ .b2stack .b2card .b2muted{font-size:17px;line-height:1.5;max-width:92%}
+ .b2swipe{top:268px;right:2px}
+}
+
+/* PAGESIZE (2026-12-18): subpages restored to original contained width.
+   Ends-fix set .wrap{max-width:100%} which stretched Stream/Escrow/Vault
+   full-screen. Homepage (.b2main) untouched. */
+body:not(:has(.b2main)) .wrap{max-width:1180px;margin-left:auto;margin-right:auto;width:100%}
+@media(max-width:760px){
+ body:not(:has(.b2main)){padding-left:14px!important;padding-right:14px!important}
+}
+
+/* INVISIBLE (2026-12-18): container card invisible, layout size kept;
+   float effect removed, chain-locked swipe motion only. */
+.b2stackwrap.hero-panel{background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.b2stackwrap.hero-panel::before,.b2stackwrap.hero-panel::after{content:none!important;display:none!important}
+.b2stack{animation:none!important;will-change:auto}
+
+/* EXACTCOLOR (2026-12-18): Frosted 8 sample tokens only.
+   Later stack fixes had made cards near-opaque (.94 base, .42 teal top)
+   and aurora blobs weaker radials; restore sample glass + blob blend.
+   No layout/motion/size change. */
+body{background:radial-gradient(1050px 680px at 85% -10%,#2a5e63 0%,transparent 55%),radial-gradient(900px 620px at -10% 110%,#3b2d6e 0%,transparent 55%),linear-gradient(150deg,#16263e,#101a33 60%,#1a2145);background-attachment:fixed;color:#fff}
+body::after{inset:0;filter:blur(70px);opacity:.75;
+ background:
+ radial-gradient(circle 280px at calc(100% - 190px) 140px,#2dd4bf 0 279px,transparent 280px),
+ radial-gradient(circle 240px at 90px calc(100% - 60px),rgba(124,92,214,.67) 0 239px,transparent 240px),
+ radial-gradient(circle 210px at calc(74% - 210px) calc(100% - 10px),rgba(56,189,248,.60) 0 209px,transparent 210px)}
+.b2stack .b2card,.b2stack .b2card:nth-child(1),.b2stack .b2card:nth-child(2),.b2stack .b2card:nth-child(3){
+ background:linear-gradient(145deg,rgba(167,243,224,.13),rgba(196,181,253,.10));
+ border-color:rgba(204,251,241,.40);opacity:1;
+ backdrop-filter:blur(22px) saturate(1.6);-webkit-backdrop-filter:blur(22px) saturate(1.6);
+ box-shadow:0 28px 70px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.22)}
+.btn-ghost,.b2ghost{background:rgba(167,243,224,.10);border-color:rgba(126,240,212,.26);box-shadow:none}
+
+/* BGFIX (2026-12-18): background only. Fixed to viewport (mobile ignores
+   background-attachment:fixed, so gradients rode the scroll), no drift
+   animation, bright aurora dimmed under a dark veil for readability. */
+body{background:#101a33}
+body::after{position:fixed;inset:0;z-index:0;pointer-events:none;animation:none;will-change:auto;filter:blur(70px);opacity:.42;
+ background:
+ linear-gradient(rgba(10,16,32,.38),rgba(10,16,32,.38)),
+ radial-gradient(1050px 680px at 85% -10%,#2a5e63 0%,transparent 55%),
+ radial-gradient(900px 620px at -10% 110%,#3b2d6e 0%,transparent 55%),
+ linear-gradient(150deg,#16263e,#101a33 60%,#1a2145),
+ radial-gradient(circle 280px at calc(100% - 190px) 140px,rgba(45,212,191,.55) 0 279px,transparent 280px),
+ radial-gradient(circle 240px at 90px calc(100% - 60px),rgba(124,92,214,.38) 0 239px,transparent 240px),
+ radial-gradient(circle 210px at calc(74% - 210px) calc(100% - 10px),rgba(56,189,248,.30) 0 209px,transparent 210px)}
+body:before{position:fixed;inset:0;z-index:0;opacity:.08;pointer-events:none}
+
+/* COLOR2 (2026-12-18): bgfix dimming shifted the blend (opacity .42,
+   dark veil, cut blob alphas, field layered over blobs). Restore exact
+   Frosted 8 sample blend; keep fixed background + no drift + low grain
+   for readability. Color only. */
+body{background:#101a33}
+body::after{position:fixed;inset:0;z-index:0;pointer-events:none;animation:none;will-change:auto;filter:blur(70px);opacity:1;
+ background:
+ radial-gradient(circle 280px at calc(100% - 190px) 140px,rgba(45,212,191,.75) 0 279px,transparent 280px),
+ radial-gradient(circle 240px at 90px calc(100% - 60px),rgba(124,92,214,.50) 0 239px,transparent 240px),
+ radial-gradient(circle 210px at calc(74% - 210px) calc(100% - 10px),rgba(56,189,248,.45) 0 209px,transparent 210px),
+ radial-gradient(1050px 680px at 85% -10%,#2a5e63 0%,transparent 55%),
+ radial-gradient(900px 620px at -10% 110%,#3b2d6e 0%,transparent 55%),
+ linear-gradient(150deg,#16263e,#101a33 60%,#1a2145)}
+
+/* NOSHAKE (2026-12-18): shake after swipe only. Sheen delay was keyed to
+   nth-child, so rotating cards restarted/jumped the sweep at settle;
+   pin it per card via --sheen-delay. Top-card shadow from the data-top
+   rule popped between cards at settle; same shadow on every card. */
+.b2stack .b2card:nth-child(n)::after{animation-delay:var(--sheen-delay,0s)}
+.fan[data-top] .fan-card:nth-child(n){box-shadow:0 28px 70px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.22)}

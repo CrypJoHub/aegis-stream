@@ -1,84 +1,57 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#ededed">
+<meta name="theme-color" content="#070713">
 <title>Yield-Bearing Programmable Escrow on Soroban — Aegis Stream</title>
 <link rel="icon" href="logo.svg">
-<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="motion.css"><link rel="stylesheet" href="motion-v2.css"><link rel="stylesheet" href="motion-v3.css">
-</head><body><div class="wrap">
-<header class="topbar">
+<link rel="stylesheet" href="style.css?v=nav2"><link rel="stylesheet" href="motion.css?v=anim1"><link rel="stylesheet" href="motion-v2.css?v=anim1"><link rel="stylesheet" href="motion-v3.css?v=anim1"><link rel="stylesheet" href="loader.css?v=anim1"><script src="loader.js?v=anim1"></script><link rel="stylesheet" href="transitions.css?v=anim1"><link rel="stylesheet" href="best2.css?v=nopulse1"><script src="transitions.js?v=anim1"></script>
+</head><body><div id="aegisLoader" aria-hidden="true"><div class="aegis-loader-center"><div class="aegis-loader-logo"><svg viewBox="0 0 72 72"><rect width="72" height="72" rx="36" fill="#0a0a0a"/><g fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><circle class="draw d1" cx="32" cy="32" r="18"/><path class="draw d2" d="M32 21v22M39 26c-2-2-4-3-7-3-4 0-7 2-7 5s3 4 7 5 7 2 7 5-3 5-7 5c-3 0-5-1-7-3"/><path class="draw d3" d="M14 58c8-6 15 5 22 0s14 5 22 0"/></g></svg></div><div class="aegis-loader-word"><span style="--i:0">A</span><span style="--i:1">e</span><span style="--i:2">g</span><span style="--i:3">i</span><span style="--i:4">s</span><span style="--i:5">&nbsp;</span><span style="--i:6">S</span><span style="--i:7">t</span><span style="--i:8">r</span><span style="--i:9">e</span><span style="--i:10">a</span><span style="--i:11">m</span></div><div class="aegis-loader-bar"><i></i></div><div class="aegis-loader-tag">Escrow that earns</div></div></div><div class="wrap">
+<header class="topbar b2nav">
 <a class="brand" href="index.html" aria-label="Aegis Stream home"><span class="mark mark-logo" aria-hidden="true"><svg viewBox="0 0 72 72" role="img" aria-label="Aegis Stream — Coin Current logo"><rect width="72" height="72" rx="36" fill="#0a0a0a"/><g fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="18"/><path d="M32 21v22M39 26c-2-2-4-3-7-3-4 0-7 2-7 5s3 4 7 5 7 2 7 5-3 5-7 5c-3 0-5-1-7-3"/><path d="M14 58c8-6 15 5 22 0s14 5 22 0"/></g></svg></span><span class="wordmark">Aegis Stream</span></a>
-<nav class="mainnav" aria-label="Main"><a class="navlink active" href="index.html">Home</a><a class="navlink" href="stream.html">Stream</a><a class="navlink" href="escrow.html">Escrow</a><a class="navlink" href="vault.html">Vault</a></nav>
-<button id="walletBtn" class="btn btn-dark" type="button"><span class="ic " aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/><path d="M16 12h4v4h-4a2 2 0 0 1 0-4Z"/></svg></span>Connect Freighter</button>
+<nav class="mainnav" aria-label="Main"><a class="navlink active" href="index.html"><svg class="lucide nav-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Home</a><a class="navlink" href="stream.html"><svg class="lucide nav-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 12q2.5 2 5 0t5 0 5 0 5 0"/><path d="M2 19q2.5 2 5 0t5 0 5 0 5 0"/><path d="M2 5q2.5 2 5 0t5 0 5 0 5 0"/></svg>Stream</a><a class="navlink" href="escrow.html"><svg class="lucide nav-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>Escrow</a><a class="navlink" href="vault.html"><svg class="lucide nav-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 18v-7"/><path d="M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="M3 22h18"/><path d="M6 18v-7"/></svg>Vault</a></nav>
+<button id="walletBtn" class="btn btn-dark" type="button"><span class="ic" aria-hidden="true"><svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg></span>Connect Freighter</button>
 </header>
 
-<section class="card card-deep hero"><div class="orbit" aria-hidden="true"><div class="ring"><span class="sat"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6Z"/><path d="m9 12 2 2 4-4"/></svg></span></div><div class="ring r2"><span class="sat"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7v10"/></svg></span></div><div class="ring r3"></div></div>
-<svg class="streamline" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 18 C200 4 400 34 600 18 S1000 4 1200 18"/><path d="M0 38 C200 24 400 54 600 38 S1000 24 1200 38"/><path d="M0 58 C200 44 400 70 600 58 S1000 44 1200 58"/></svg>
-<div class="hero-copy">
-<p class="kicker">Programmable yield-escrow for work &amp; agents</p>
-<h1>Escrow that earns<br>while it waits.</h1>
-<p class="lede">One settlement rail on Stellar where human contractors and autonomous
-AI agents get paid from a yield-generating USDC vault — streamed per-second,
-or released atomically, Delivery-versus-Payment, against a tokenized invoice.</p>
-<p class="netline" id="netStatus">Testnet · connecting to Horizon…</p>
-<p class="netline" id="walletStatus">Contracts live on Stellar testnet · connect Freighter to transact</p>
-<div class="btnrow-home"><a class="btn btn-gold" href="stream.html">Start a stream</a>
-<a class="btn btn-ghost" href="escrow.html">Arm an atomic escrow</a></div>
-</div>
-<div class="hero-panel" aria-label="Vault at a glance">
-<div class="hero-panel-head"><span class="headrow"><span class="ic " aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="12" cy="12" r="3.5"/><path d="M12 5v2M12 17v2M5 12h2M17 12h2"/></svg></span><span>Yield vault · live</span></span>
-<span class="bare-accent">Target APY <b id="apyTop">Loading…</b></span></div>
-<div class="vault-figure"><label>Streaming now · live stream</label><strong id="heroRate">Loading…</strong></div>
-<dl class="vault-rows">
-<div><dt>Vault balance</dt><dd id="heroYield">Loading…</dd></div>
-<div><dt>Share price</dt><dd id="shareTop">Loading…</dd></div>
-<div><dt>Agent daily cap</dt><dd id="heroCap">Loading…</dd></div>
-<div><dt>Settlement</dt><dd>Atomic DvP</dd></div></dl><div class="fan"><div class="fan-card"><span class="ic " aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7c4-3 8 3 12 0"/><path d="M4 12c4-3 8 3 12 0"/><path d="M17 9l3 3-3 3"/></svg></span>Stream<small>per-second · capped</small></div><div class="fan-card"><span class="ic sq" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6Z"/><path d="m9 12 2 2 4-4"/></svg></span>Escrow<small>yield while locked</small></div><div class="fan-card"><span class="ic outline" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7Z"/><path d="M14 3v4h4M10 13h5M10 17h5"/></svg></span>DvP<small>atomic settlement</small></div></div>
-</div></section>
+<section class="b2main"><div class="orbit b2orbit" aria-hidden="true"><div class="ring"><span class="sat"><svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span></div><div class="ring r2"><span class="sat"><svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 18V6"/></svg></span></div><div class="ring r3"></div></div>
 
+<div class="b2copy"><h1>Pay people.<br>Pay agents.<br><span>Keep the yield.</span></h1>
+<p class="b2sub">Programmable escrow for work that cannot wait for banking hours, with hard spend caps for autonomous agents.</p>
+<div class="b2cta"><a class="btn b2primary" href="stream.html">Start a stream <svg class="lucide btn-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a><a class="btn b2ghost" href="escrow.html">Arm an escrow <svg class="lucide btn-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div></div>
+<div class="b2stackwrap hero-panel"><div class="fan b2stack" aria-label="Vault, stream and escrow cards">
+<div class="fan-card b2card"><div class="b2label"><svg class="lucide label-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 18v-7"/><path d="M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="M3 22h18"/><path d="M6 18v-7"/></svg>Yield vault · live <span id="apyTop">5.20%</span></div><div class="b2big" id="vaultTotal">$9,675.05</div><p class="b2muted">Share price <span id="shareTop">1.0100000</span> on Soroban testnet.</p></div>
+<div class="fan-card b2card"><div class="b2label"><svg class="lucide label-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 12q2.5 2 5 0t5 0 5 0 5 0"/><path d="M2 19q2.5 2 5 0t5 0 5 0 5 0"/><path d="M2 5q2.5 2 5 0t5 0 5 0 5 0"/></svg>Stream · swipe</div><div class="b2big">Per second</div><p class="b2muted">Chain swipe, next card takes its place. <span id="heroRate"></span></p></div>
+<div class="fan-card b2card"><div class="b2label"><svg class="lucide label-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>Escrow · DvP</div><div class="b2big">Atomic</div><p class="b2muted">Payment and deliverable change hands together. <span id="heroCap"></span></p></div>
+</div><div class="b2swipe" aria-hidden="true"><svg class="lucide btn-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m18 8 4 4-4 4"/><path d="M2 12h20"/><path d="m6 8-4 4 4 4"/></svg> SWIPE</div></div>
+</section>
 <section class="card"><div class="card-head"><p class="arch-kicker" style="color:#0a0a0a">How it works</p>
 <h2>Lock once. Earn while it waits. Release on proof.</h2>
-<p class="card-sub">Idle escrow is dead money everywhere else. On Aegis it sits in the
-yield vault until the second it is claimed or settled.</p></div>
+<p class="card-sub">Locked funds earn in the vault until claimed or settled — for contractors, agents and tokenized invoices.</p></div>
 <div class="grid3">
-<div class="inner inner-sm"><span class="stepnum">01 · FUND</span><h3 style="margin-top:12px">Lock USDC in the vault</h3>
-<p class="note">Deposits mint vault shares. As yield is harvested the share price rises,
-so every locked balance earns pro-rata — no separate staking step.</p></div>
-<div class="inner inner-sm"><span class="stepnum">02 · RELEASE</span><h3 style="margin-top:12px">Stream or settle atomically</h3>
-<p class="note">Per-second vesting for contractors and capped agent session keys — or a
-milestone escrow that only releases when the deliverable leg lands in the same transaction.</p></div>
-<div class="inner inner-sm"><span class="stepnum">03 · CLAIM</span><h3 style="margin-top:12px">Principal + yield, together</h3>
-<p class="note">Recipients claim what has vested plus the yield it earned while locked.
-A compromised agent key can never take more than one day's cap.</p></div>
+<div class="inner inner-sm"><span class="stepnum"><svg class="lucide btn-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="16" r="1"/><rect x="3" y="10" width="18" height="12" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3"/></svg>01 · FUND</span><h3 style="margin-top:12px">Lock USDC in the vault</h3>
+<p class="note">Deposits mint shares; harvested yield lifts the share price for every locked balance.</p></div>
+<div class="inner inner-sm"><span class="stepnum"><svg class="lucide btn-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg>02 · RELEASE</span><h3 style="margin-top:12px">Stream or settle atomically</h3>
+<p class="note">Per-second vesting, capped agent keys, or milestone escrow released only when the deliverable lands.</p></div>
+<div class="inner inner-sm"><span class="stepnum"><svg class="lucide btn-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 15h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 17"/><path d="m7 21 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9"/><path d="m2 16 6 6"/><circle cx="16" cy="9" r="2.9"/><circle cx="6" cy="5" r="3"/></svg>03 · CLAIM</span><h3 style="margin-top:12px">Principal + yield, together</h3>
+<p class="note">Claim vested principal plus yield. A compromised agent key can never exceed one day's cap.</p></div>
 </div></section>
 
-<section><div class="grid3">
-<a class="navcard" href="stream.html"><span class="ic " aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7c4-3 8 3 12 0"/><path d="M4 12c4-3 8 3 12 0"/><path d="M17 9l3 3-3 3"/></svg></span><h3>Stream</h3><p>Per-second payment streams with hard daily caps and expiring session keys for AI agents.</p><span class="go">Create &amp; claim →</span></a>
-<a class="navcard" href="escrow.html"><span class="ic sq" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6Z"/><path d="m9 12 2 2 4-4"/></svg></span><h3>Escrow · DvP</h3><p>Atomic Delivery-versus-Payment for tokenized invoices and cryptographic delivery proofs.</p><span class="go">Arm &amp; settle →</span></a>
-<a class="navcard" href="vault.html"><span class="ic " aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="12" cy="12" r="3.5"/><path d="M12 5v2M12 17v2M5 12h2M17 12h2"/></svg></span><h3>Vault</h3><p>The yield vault behind every escrow: target APY, share price, reserves and contract addresses.</p><span class="go">Inspect the vault →</span></a>
-</div></section>
 
-<section class="card"><div class="card-head"><p class="arch-kicker" style="color:#0a0a0a">Who it pays</p>
-<h2>Built for the two workforces of the agent economy.</h2></div>
-<div class="grid3">
-<div class="inner inner-sm"><span class="ic " aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/><path d="M16 12h4v4h-4a2 2 0 0 1 0-4Z"/></svg></span><h3 style="margin-top:14px">Contractors</h3><p class="note">Salary-style streams instead of net-30 invoices. Claim any second; the unclaimed rest keeps earning.</p></div>
-<div class="inner inner-sm"><span class="ic " aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="8" width="14" height="11" rx="4"/><path d="M12 8V4M9 4h6"/><circle class="fill" cx="9.5" cy="13" r="1.3"/><circle class="fill" cx="14.5" cy="13" r="1.3"/></svg></span><h3 style="margin-top:14px">AI agents</h3><p class="note">Session keys with on-chain daily caps and expiry, so autonomous agents can be paid without holding a blank cheque.</p></div>
-<div class="inner inner-sm"><span class="ic outline" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7Z"/><path d="M14 3v4h4M10 13h5M10 17h5"/></svg></span><h3 style="margin-top:14px">Invoice &amp; RWA settlement</h3><p class="note">Tokenized deliverables swap against payment in one Soroban transaction. Both legs, or neither.</p></div>
-</div></section>
+<div class="slim-audience" aria-label="Who it pays">
+<span><b>Contractors</b> claim any second</span><span><b>AI agents</b> capped session keys</span><span><b>Invoices &amp; RWAs</b> both legs, or neither</span>
+</div>
 <!-- ============ STELLAR LIVE ============ -->
   <section class="card card-deep stellar-live" aria-label="Stellar network, live">
     <div class="card-head stellar-head">
       <div>
         <p class="kicker"><span class="live-dot" aria-hidden="true"></span>Stellar · live from Horizon</p>
         <h2>The network Aegis settles on.</h2>
-        <p class="card-sub">Real chain data, refreshed in your browser — mainnet pulse, the
-        USDC this vault holds, and the testnet your escrows run on.</p>
+        <p class="card-sub">Mainnet pulse, USDC on Stellar, and the testnet Aegis runs on.</p>
       </div>
       <p class="stellar-updated" id="ecoUpdated">Connecting…</p>
     </div>
     <div class="grid3">
-      <div class="eco-panel">
-        <span class="headrow"><span class="ic light" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg></span><p class="arch-kicker">Mainnet pulse</p></span>
+      <div class="eco-col">
+        <span class="headrow"><span class="ic light" aria-hidden="true"><svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></span><p class="arch-kicker">Mainnet pulse</p></span>
         <strong class="eco-figure" id="ecoLedger">Loading…</strong>
         <p class="eco-figure-label">latest ledger · closes ~every 5 seconds</p>
         <dl class="vault-rows eco-rows">
@@ -88,8 +61,8 @@ A compromised agent key can never take more than one day's cap.</p></div>
           <div><dt>Protocol</dt><dd id="ecoProto">Loading…</dd></div>
         </dl>
       </div>
-      <div class="eco-panel">
-        <span class="headrow"><span class="ic sq" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M15 9.5c-.7-1-4.8-1.2-4.8 1 0 2.8 5.6 1.4 5.6 4 0 2.3-4.3 2-5.3.5"/></svg></span><p class="arch-kicker">Money on Stellar</p></span>
+      <div class="eco-col">
+        <span class="headrow"><span class="ic sq" aria-hidden="true"><svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.744 17.736a6 6 0 1 1-7.48-7.48"/><path d="M15 6h1v4"/><path d="m6.134 14.768.866-.5 2 3.464"/><circle cx="16" cy="8" r="6"/></svg></span><p class="arch-kicker">Money on Stellar</p></span>
         <strong class="eco-figure" id="ecoXlm">Loading…</strong>
         <p class="eco-figure-label">XLM price · <span id="ecoXlmChange">Loading…</span> in 24h</p>
         <dl class="vault-rows eco-rows">
@@ -99,8 +72,8 @@ A compromised agent key can never take more than one day's cap.</p></div>
           <div><dt>USDC in Soroban contracts</dt><dd id="ecoUsdcContracts">Loading…</dd></div>
         </dl>
       </div>
-      <div class="eco-panel">
-        <span class="headrow"><span class="ic " aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3c3 2 5 6 5 10l-5 4-5-4c0-4 2-8 5-10Z"/><circle cx="12" cy="10" r="2"/><path d="M7 14l-3 5 5-2M17 14l3 5-5-2"/></svg></span><p class="arch-kicker">Where Aegis runs</p></span>
+      <div class="eco-col">
+        <span class="headrow"><span class="ic " aria-hidden="true"><svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09"/><path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05"/></svg></span><p class="arch-kicker">Where Aegis runs</p></span>
         <strong class="eco-figure eco-figure-sm" id="ecoTestnet">Loading…</strong>
         <p class="eco-figure-label">Soroban testnet ledger · free to build, no funds at risk</p>
         <dl class="vault-rows eco-rows">
@@ -118,8 +91,25 @@ A compromised agent key can never take more than one day's cap.</p></div>
 
   
 
+<!-- ============ LEDGER ============ -->
+  <section class="card">
+    <div class="card-head">
+      <div>
+        <span class="headrow"><span class="ic outline" aria-hidden="true"><svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 16H8"/><path d="M14 8H8"/><path d="M16 12H8"/><path d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z"/></svg></span><h2>Settlement ledger</h2></span>
+        <p class="card-sub">Aegis platform transactions only — streams, DvP escrows, claims and faucets. Every row links to the explorer.</p>
+      </div>
+    </div>
+    <div class="tablewrap">
+      <table id="ledgerTable">
+        <thead><tr><th>Event</th><th>Detail</th><th>Amount</th><th>Explorer</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <nav id="ledgerPager" class="ledger-pager" aria-label="Settlement ledger pages"></nav>
+  </section>
+
 <footer>Aegis Stream · Stellar Hacks: Full Orbit · Free / testnet · Testnet USDC is a faucet token with no value
-<nav class="footnav"><a href="https://github.com/CrypJoHub/aegis-stream" target="_blank" rel="noopener">GitHub</a></nav></footer>
+<nav class="footnav"><a class="gh-link" href="https://github.com/CrypJoHub/aegis-stream" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg class="gh-icon" viewBox="0 0 438.549 438.549" aria-hidden="true" focusable="false"><path fill="currentColor" d="M409.132 114.573c-19.608-33.596-46.205-60.194-79.798-79.8-33.598-19.607-70.277-29.408-110.063-29.408-39.781 0-76.472 9.804-110.063 29.408-33.596 19.605-60.192 46.204-79.8 79.8C9.803 148.168 0 184.854 0 224.63c0 47.78 13.94 90.745 41.827 128.906 27.884 38.164 63.906 64.572 108.063 79.227 5.14.954 8.945.283 11.419-1.996 2.475-2.282 3.711-5.14 3.711-8.562 0-.571-.049-5.708-.144-15.417a2549.81 2549.81 0 01-.144-25.406l-6.567 1.136c-4.187.767-9.469 1.092-15.846 1-6.374-.089-12.991-.757-19.842-1.999-6.854-1.231-13.229-4.086-19.13-8.559-5.898-4.473-10.085-10.328-12.56-17.556l-2.855-6.57c-1.903-4.374-4.899-9.233-8.992-14.559-4.093-5.331-8.232-8.945-12.419-10.848l-1.999-1.431c-1.332-.951-2.568-2.098-3.711-3.429-1.142-1.331-1.997-2.663-2.568-3.997-.572-1.335-.098-2.43 1.427-3.289 1.525-.859 4.281-1.276 8.28-1.276l5.708.853c3.807.763 8.516 3.042 14.133 6.851 5.614 3.806 10.229 8.754 13.846 14.842 4.38 7.806 9.657 13.754 15.846 17.847 6.184 4.093 12.419 6.136 18.699 6.136 6.28 0 11.704-.476 16.274-1.423 4.565-.952 8.848-2.383 12.847-4.285 1.713-12.758 6.377-22.559 13.988-29.41-10.848-1.14-20.601-2.857-29.264-5.14-8.658-2.286-17.605-5.996-26.835-11.14-9.235-5.137-16.896-11.516-22.985-19.126-6.09-7.614-11.088-17.61-14.987-29.979-3.901-12.374-5.852-26.648-5.852-42.826 0-23.035 7.52-42.637 22.557-58.817-7.044-17.318-6.379-36.732 1.997-58.24 5.52-1.715 13.706-.428 24.554 3.853 10.85 4.283 18.794 7.952 23.84 10.994 5.046 3.041 9.089 5.618 12.135 7.708 17.705-4.947 35.976-7.421 54.818-7.421s37.117 2.474 54.823 7.421l10.849-6.849c7.419-4.57 16.18-8.758 26.262-12.565 10.088-3.805 17.802-4.853 23.134-3.138 8.562 21.509 9.325 40.922 2.279 58.24 15.036 16.18 22.559 35.787 22.559 58.817 0 16.178-1.958 30.497-5.853 42.966-3.9 12.471-8.941 22.457-15.125 29.979-6.191 7.521-13.901 13.85-23.131 18.986-9.232 5.14-18.182 8.85-26.84 11.136-8.662 2.286-18.415 4.004-29.263 5.146 9.894 8.562 14.842 22.077 14.842 40.539v60.237c0 3.422 1.19 6.279 3.572 8.562 2.379 2.279 6.136 2.95 11.276 1.995 44.163-14.653 80.185-41.062 108.068-79.226 27.88-38.161 41.825-81.126 41.825-128.906-.01-39.771-9.818-76.454-29.414-110.049z"/></svg></a></nav></footer>
 </div>
-<script src="app.js"></script><script src="motion-v2.js"></script><script src="motion-v3.js"></script>
+<script defer src="app.js?v=txlinks1"></script><script defer src="motion-v2.js?v=nopulse1"></script><script defer src="motion-v3.js?v=anim1"></script>
 </body></html>
