@@ -1,5 +1,5 @@
 // Aegis motion v3 — ceiling, live-safe: no counters/tickers overwriting chain figures
-(() => {
+window.__aegisMotion3=()=>{
 const $$ = s => [...document.querySelectorAll(s)];
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const io = new IntersectionObserver(es => es.forEach((e, i) => {
@@ -23,4 +23,5 @@ if (!reduced && matchMedia('(pointer:fine)').matches) {
     c.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100) + '%'); }));
 }
 // Fan swipe/tap cycling is handled in motion-v2.js.
-})();
+};
+window.__aegisMotion3();

@@ -1,0 +1,46 @@
+/* Aegis Stream — smooth transitions between Home / Stream / Escrow / Vault.
+   Direction follows nav order: forward pages glide in from the right,
+   going back glides in from the left. Cross-document View Transitions
+   where supported; a fade/slide fallback everywhere else (transitions.js).
+   The Coin Draw-In loader still owns first open / refresh only. */
+/* No cross-document @view-transition: it holds the old page until the
+   new document renders, which read as a multi-second delay. Switches
+   are instant in-page swaps (transitions.js); the same-document View
+   Transition below only glides content that is already on screen. */
+.brand { view-transition-name: aegis-brand; }
+.mainnav { view-transition-name: aegis-nav; }
+::view-transition-group(aegis-brand),
+::view-transition-group(aegis-nav) {
+  animation-duration: .26s;
+  animation-timing-function: cubic-bezier(.22,1,.36,1);
+}
+::view-transition-old(root) { animation: aegis-page-out .16s cubic-bezier(.22,1,.36,1) both; }
+::view-transition-new(root) { animation: aegis-page-in .26s cubic-bezier(.22,1,.36,1) both; }
+html[data-aegis-dir="forward"]::view-transition-old(root) { animation-name: aegis-out-forward; }
+html[data-aegis-dir="forward"]::view-transition-new(root) { animation-name: aegis-in-forward; }
+html[data-aegis-dir="back"]::view-transition-old(root) { animation-name: aegis-out-back; }
+html[data-aegis-dir="back"]::view-transition-new(root) { animation-name: aegis-in-back; }
+@keyframes aegis-page-out { to { opacity: 0; transform: translateY(-10px) scale(.995); } }
+@keyframes aegis-page-in { from { opacity: 0; transform: translateY(16px) scale(.995); } }
+@keyframes aegis-out-forward { to { opacity: 0; transform: translateX(-22px) scale(.99); } }
+@keyframes aegis-in-forward { from { opacity: 0; transform: translateX(28px) scale(.99); } }
+@keyframes aegis-out-back { to { opacity: 0; transform: translateX(22px) scale(.99); } }
+@keyframes aegis-in-back { from { opacity: 0; transform: translateX(-28px) scale(.99); } }
+
+/* Fallback (no cross-document View Transitions): JS adds these classes. */
+html.aegis-entering .wrap { animation: aegis-page-in .34s cubic-bezier(.22,1,.36,1) both; }
+html.aegis-entering[data-aegis-dir="forward"] .wrap { animation-name: aegis-in-forward; }
+html.aegis-entering[data-aegis-dir="back"] .wrap { animation-name: aegis-in-back; }
+html.aegis-leaving .wrap {
+  opacity: 0; transform: translateY(-10px) scale(.995);
+  transition: opacity .17s cubic-bezier(.22,1,.36,1), transform .17s cubic-bezier(.22,1,.36,1);
+  pointer-events: none;
+}
+html.aegis-leaving[data-aegis-dir="forward"] .wrap { transform: translateX(-22px) scale(.99); }
+html.aegis-leaving[data-aegis-dir="back"] .wrap { transform: translateX(22px) scale(.99); }
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root), ::view-transition-new(root),
+  html.aegis-entering .wrap { animation: none; }
+  html.aegis-leaving .wrap { transition: none; opacity: 1; transform: none; }
+}

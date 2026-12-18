@@ -1,0 +1,26 @@
+/* Aegis Stream — Coin Draw-In loader (slow motion, approved sample 01).
+   Shown only on first open / refresh (see loader.js); never on in-site navigation. */
+#aegisLoader{display:none}
+html.aegis-loading{overflow:hidden}
+html.aegis-loading #aegisLoader{display:grid;place-items:center;position:fixed;inset:0;z-index:9999;background:#f7f7f5;color:#0a0a0a;-webkit-tap-highlight-color:transparent;animation:aegisLoaderOut .7s ease 3.7s forwards}
+#aegisLoader .aegis-loader-center{display:flex;flex-direction:column;align-items:center;gap:22px;text-align:center;padding:24px}
+#aegisLoader .aegis-loader-logo{width:132px;height:132px}
+#aegisLoader .aegis-loader-logo svg{width:100%;height:100%;display:block}
+#aegisLoader .draw{stroke-dasharray:120;stroke-dashoffset:120}
+html.aegis-loading #aegisLoader .draw{animation:aegisDraw 2.6s cubic-bezier(.22,1,.36,1) forwards}
+html.aegis-loading #aegisLoader .d2{animation-delay:.4s}
+html.aegis-loading #aegisLoader .d3{animation-delay:.85s}
+@keyframes aegisDraw{to{stroke-dashoffset:0}}
+#aegisLoader .aegis-loader-word{font-family:Fraunces,serif;font-size:38px;letter-spacing:-.01em;line-height:1.1}
+#aegisLoader .aegis-loader-word span{display:inline-block;opacity:0;transform:translateY(18px)}
+html.aegis-loading #aegisLoader .aegis-loader-word span{animation:aegisRise 1.2s cubic-bezier(.22,1,.36,1) forwards;animation-delay:calc(1.25s + var(--i)*100ms)}
+@keyframes aegisRise{to{opacity:1;transform:none}}
+#aegisLoader .aegis-loader-bar{width:180px;height:2px;background:rgba(128,128,128,.35);border-radius:2px;overflow:hidden}
+#aegisLoader .aegis-loader-bar i{display:block;height:100%;width:0;background:#0a0a0a}
+html.aegis-loading #aegisLoader .aegis-loader-bar i{animation:aegisFill 3.4s cubic-bezier(.22,1,.36,1) forwards}
+@keyframes aegisFill{to{width:100%}}
+#aegisLoader .aegis-loader-tag{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;opacity:0}
+html.aegis-loading #aegisLoader .aegis-loader-tag{animation:aegisRise 1.2s ease 2.6s forwards}
+@keyframes aegisLoaderOut{to{opacity:0;visibility:hidden;pointer-events:none}}
+@media(max-width:480px){#aegisLoader .aegis-loader-logo{width:112px;height:112px}#aegisLoader .aegis-loader-word{font-size:32px}}
+@media(prefers-reduced-motion:reduce){#aegisLoader{display:none!important}}
