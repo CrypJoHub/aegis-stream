@@ -37,13 +37,169 @@ const u64 = n => S.nativeToScVal(BigInt(n), { type: 'u64' });
 const optAddr = a => a ? addr(a) : S.xdr.ScVal.scvVoid();
 const bytes = b => S.xdr.ScVal.scvBytes(b);
 
-function ledger(event, detail, amount, hash) {
+/* Settlement ledger = Aegis platform transactions only. Soroban RPC
+   getEvents is queried for the Aegis escrow + faucet-token contracts
+   below, then every returned event is checked again against the exact
+   contract/event allowlist before it can render. Unrelated Stellar
+   blockchain transactions never enter this table. */
+const PLATFORM_EVENT_KINDS = new Map([
+  [C.escrow, new Set(['stream', 'dvp', 'settled', 'claim', 'cancel'])],
+  [C.usdc, new Set(['mint'])],
+  [C.invoiceToken, new Set(['mint'])],
+]);
+let chainRows = [];
+const chainSeen = new Set();
+let ledgerLastLedger = 0;
+/* Responsive ledger density: 5 rows on phones so the card stays
+   compact, more as the display grows. */
+function ledgerPageSize() {
+  const width = window.innerWidth || document.documentElement.clientWidth || 0;
+  if (width <= 640) return 5;
+  if (width <= 1024) return 8;
+  if (width <= 1600) return 10;
+  return 15;
+}
+let ledgerPage = 1;
+let ledgerRenderedPageSize = ledgerPageSize();
+const escHtml = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function ledgerRow(event, detail, amount, hash) {
+  const tx = hash ? `<a href="https://lab.stellar.org/transaction/dashboard?$=network$id=testnet&label=Testnet&horizonUrl=https:////horizon-testnet.stellar.org&rpcUrl=https:////soroban-testnet.stellar.org&passphrase=Test%20SDF%20Network%20/;%20September%202015;&txDashboard$transactionHash=${hash};;" target="_blank" rel="noopener">${hash.slice(0, 10)}…</a>` : '—';
+  return `<tr><td><b>${escHtml(event)}</b></td><td>${escHtml(detail)}</td><td>${escHtml(amount)}</td><td class="mono">${tx}</td></tr>`;
+}
+function ledgerPageNumbers(current, total) {
+  if (total <= 7) return Array.from({ length: total }, (_, i) => i + 1);
+  const pages = [...new Set([1, current - 1, current, current + 1, total])]
+    .filter(page => page >= 1 && page <= total)
+    .sort((a, b) => a - b);
+  const windowed = [];
+  for (const page of pages) {
+    if (windowed.length && page - windowed[windowed.length - 1] > 1) windowed.push('…');
+    windowed.push(page);
+  }
+  return windowed;
+}
+function renderLedger() {
   const table = $('ledgerTable');
-  if (!table) { setText('walletStatus', event + ' · ' + detail); return; }
-  const tr = document.createElement('tr');
-  const tx = hash ? `<a href="https://stellar.expert/explorer/testnet/tx/${hash}" target="_blank" rel="noopener">${hash.slice(0, 10)}…</a>` : '—';
-  tr.innerHTML = `<td>${new Date().toLocaleTimeString('en-GB')}</td><td><b>${event}</b></td><td>${detail}</td><td>${amount}</td><td class="mono">${tx}</td>`;
-  table.querySelector('tbody').prepend(tr);
+  if (!table) return;
+  const pageSize = ledgerPageSize();
+  if (pageSize !== ledgerRenderedPageSize) {
+    /* Keep the first row the user was looking at in view when a
+       resize/rotation crosses a density breakpoint. */
+    const firstVisible = (ledgerPage - 1) * ledgerRenderedPageSize;
+    ledgerPage = Math.floor(firstVisible / pageSize) + 1;
+    ledgerRenderedPageSize = pageSize;
+  }
+  const totalPages = Math.max(1, Math.ceil(chainRows.length / pageSize));
+  ledgerPage = Math.min(Math.max(1, ledgerPage), totalPages);
+  const start = (ledgerPage - 1) * pageSize;
+  const rows = chainRows.slice(start, start + pageSize);
+  table.querySelector('tbody').innerHTML = rows.length ? rows.join('')
+    : ledgerRow('LOADING', 'Reading Aegis platform transactions…', '—');
+
+  const pager = $('ledgerPager');
+  if (!pager) return;
+  const pageButtons = ledgerPageNumbers(ledgerPage, totalPages).map(page => page === '…'
+    ? '<span class="ledger-page-gap" aria-hidden="true">…</span>'
+    : `<button type="button" class="ledger-page-btn${page === ledgerPage ? ' active' : ''}" data-ledger-page="${page}"${page === ledgerPage ? ' aria-current="page"' : ''} aria-label="Ledger page ${page}">${page}</button>`
+  ).join('');
+  pager.innerHTML = `
+    <span class="ledger-page-status">Page ${ledgerPage} of ${totalPages} · ${chainRows.length} transaction${chainRows.length === 1 ? '' : 's'}</span>
+    <span class="ledger-page-controls">
+      <button type="button" class="ledger-page-btn ledger-page-nav" data-ledger-page="${ledgerPage - 1}" ${ledgerPage === 1 ? 'disabled' : ''} aria-label="Previous ledger page"><svg class="lucide btn-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg> Prev</button>
+      ${pageButtons}
+      <button type="button" class="ledger-page-btn ledger-page-nav" data-ledger-page="${ledgerPage + 1}" ${ledgerPage === totalPages ? 'disabled' : ''} aria-label="Next ledger page">Next <svg class="lucide btn-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+    </span>`;
+  pager.onclick = event => {
+    const button = event.target.closest('[data-ledger-page]');
+    if (!button || button.disabled) return;
+    const nextPage = Number(button.dataset.ledgerPage);
+    if (!Number.isInteger(nextPage) || nextPage === ledgerPage) return;
+    ledgerPage = nextPage;
+    renderLedger();
+    if (event.detail === 0) {
+      pager.querySelector(`[data-ledger-page="${ledgerPage}"]`)?.focus({ preventScroll: true });
+    }
+  };
+}
+function ledger(event, detail, amount, hash) {
+  /* Status feedback only — the ledger itself contains confirmed
+     Aegis platform transactions from the allowlisted events below. */
+  if (!$('ledgerTable')) setText('walletStatus', event + ' · ' + detail);
+}
+/* Persistent in-panel transaction status: stays visible in the
+   Stream/Escrow panel where the action happened (the hero
+   walletStatus line is off-screen there and refresh overwrites it). */
+const txUrl = hash => `https://lab.stellar.org/transaction/dashboard?$=network$id=testnet&label=Testnet&horizonUrl=https:////horizon-testnet.stellar.org&rpcUrl=https:////soroban-testnet.stellar.org&passphrase=Test%20SDF%20Network%20/;%20September%202015;&txDashboard$transactionHash=${hash};;`;
+const txLink = hash => hash ? ` <a href="${txUrl(hash)}" target="_blank" rel="noopener">View tx ${hash.slice(0, 8)}…</a>` : '';
+function panelStatus(id, kind, html) {
+  if (!id) return;
+  store.set('aegisStatus:' + id, JSON.stringify({ kind, html }));
+  const e = $(id); if (!e) return;
+  e.className = 'txstatus ' + kind; e.innerHTML = html; e.hidden = false;
+}
+function restorePanelStatus() {
+  ['streamStatus', 'claimStatus', 'dvpStatus', 'settleStatus'].forEach(id => {
+    const e = $(id); if (!e) return;
+    try { const s = JSON.parse(store.get('aegisStatus:' + id, 'null'));
+      if (s && s.html) { e.className = 'txstatus ' + s.kind; e.innerHTML = s.html; e.hidden = false; } } catch {}
+  });
+}
+const EVENT_LABELS = { stream: 'STREAM', dvp: 'DVP', settled: 'DVP_SETTLED', claim: 'CLAIM', cancel: 'CANCEL', mint: 'FAUCET' };
+function chainEventRow(e) {
+  let topics, value;
+  try { topics = e.topic.map(t => S.scValToNative(t)); value = S.scValToNative(e.value); } catch { return null; }
+  const kind = String(topics[0]);
+  const allowedKinds = PLATFORM_EVENT_KINDS.get(String(e.contractId));
+  if (!allowedKinds || !allowedKinds.has(kind) || !EVENT_LABELS[kind]) return null;
+  const short = a => typeof a === 'string' && a.length > 12 ? a.slice(0, 6) + '…' + a.slice(-4) : String(a);
+  let detail = '', amount = '—';
+  if (kind === 'stream' || kind === 'dvp') {
+    detail = (kind === 'stream' ? 'Stream #' : 'DvP #') + topics[1] + ' created by ' + short(value[0]);
+    amount = fmt(value[1], 2);
+  } else if (kind === 'settled') { detail = 'DvP #' + topics[1] + ' settled atomically'; amount = fmt(value, 2); }
+  else if (kind === 'claim') { detail = 'Stream #' + topics[1] + ' claimed'; amount = fmt(value[1], 2); }
+  else if (kind === 'cancel') { detail = 'Stream #' + topics[1] + ' cancelled'; amount = fmt(value, 2); }
+  else if (kind === 'mint') {
+    detail = (String(e.contractId) === C.invoiceToken ? 'INV' : 'USDC') + ' faucet → ' + short(topics[1]);
+    amount = fmt(value, 2);
+  }
+  return ledgerRow(EVENT_LABELS[kind], detail, amount, e.txHash);
+}
+let ledgerBusy = false;
+async function ledgerRefresh() {
+  if (ledgerBusy || !$('ledgerTable')) return;
+  ledgerBusy = true;
+  try {
+    const latest = (await server.getLatestLedger()).sequence;
+    /* First load: scan from deployment (RPC retains ~120k ledgers,
+       ~10k scanned per getEvents page — follow the cursor).
+       Later: only ledgers since the last check. */
+    let start = ledgerLastLedger ? Math.max(1, ledgerLastLedger - 2)
+      : Math.max(6275980, latest - 110000);
+    let cursor = null;
+    const fresh = [];
+    for (let page = 0; page < 16; page++) {
+      const req = { filters: [{ type: 'contract', contractIds: [...PLATFORM_EVENT_KINDS.keys()] }], limit: 100 };
+      if (cursor) req.cursor = cursor; else req.startLedger = start;
+      const r = await server.getEvents(req);
+      for (const e of r.events) {
+        if (chainSeen.has(e.id)) continue;
+        chainSeen.add(e.id);
+        const row = chainEventRow(e);
+        if (row) fresh.push({ ledger: e.ledger, id: e.id, row });
+      }
+      cursor = r.cursor;
+      /* cursor encodes the next ledger to scan; stop once past latest */
+      const nextLedger = cursor ? Math.floor(Number(cursor.split('-')[0]) / 4294967296) : latest + 1;
+      if (nextLedger > latest) break;
+    }
+    if (fresh.length) {
+      chainRows = [...fresh.sort((a, b) => b.ledger - a.ledger).map(f => f.row), ...chainRows].slice(0, 1000);
+    }
+    ledgerLastLedger = latest;
+    renderLedger();
+  } catch (e) { /* keep existing rows; next interval retries */ }
+  ledgerBusy = false;
 }
 async function view(id, method, args = []) {
   const acct = await server.getAccount(wallet || READ_SOURCE);
@@ -61,7 +217,8 @@ async function checkNetwork() {
       throw new Error('Freighter is on "' + (net.network || 'another network') + '" — switch Freighter to Testnet, then retry.');
   } catch (e) { if (/switch Freighter/.test(e.message)) throw e; }
 }
-async function invoke(id, method, args, label) {
+async function invoke(id, method, args, label, statusId) {
+  panelStatus(statusId, 'pending', 'Waiting for wallet signature…');
   if (!wallet) throw new Error('Connect Freighter first (testnet).');
   await checkNetwork();
   let acct;
@@ -78,6 +235,7 @@ async function invoke(id, method, args, label) {
   const sent = await server.sendTransaction(S.TransactionBuilder.fromXDR(signed.signedTxXdr, PASS));
   if (sent.status === 'ERROR') throw new Error('Transaction rejected by network');
   ledger(label, 'submitted to Stellar testnet…', '—', sent.hash);
+  panelStatus(statusId, 'pending', 'Submitted to Stellar testnet, waiting for confirmation…' + txLink(sent.hash));
   let got;
   for (let i = 0; i < 60; i++) {
     got = await server.getTransaction(sent.hash);
@@ -91,12 +249,31 @@ async function invoke(id, method, args, label) {
 }
 const CONTRACT_ERRORS = {1:'Already initialized',2:'Not found — check the Stream/DvP ID',3:'Invalid amount',4:'Invalid time window',5:'Nothing to claim yet — wait for more to vest',6:'Daily agent cap already reached today',7:'Agent session key expired',8:'Unauthorized — connected wallet is not the required party',9:'Already settled',10:'Proof mismatch — proof text does not match the committed hash',11:'Deadline passed',12:'Deadline not reached yet',13:'Stream cancelled'};
 const friendly = m => { const x = /Error\(Contract, #(\d+)\)/.exec(m); return x && CONTRACT_ERRORS[x[1]] ? CONTRACT_ERRORS[x[1]] : m; };
-const guard = fn => async e => {
+const guard = (fn, statusId) => async e => {
   if (e) e.preventDefault();
-  try { await fn(e); } catch (err) { ledger('ERROR', friendly(String(err.message || err)).slice(0, 180), '—'); }
-  refresh();
+  try { await fn(e); } catch (err) {
+    const msg = friendly(String(err.message || err)).slice(0, 180);
+    ledger('ERROR', msg, '—');
+    panelStatus(statusId, 'err', '✕ ' + escHtml(msg));
+  }
+  refresh(); ledgerRefresh();
 };
 
+function showDeliverable() {
+  const name = val('dDeliverable').trim();
+  if (name) store.set('aegisDeliverable', name);
+  setText('dvpDeliverable', '1 INV token → payer' + (name ? ' · ' + name : ''));
+}
+
+const streamIdNow = () => val('streamId', store.get('aegisStreamId', 1));
+const dvpIdNow = () => val('dvpId', store.get('aegisDvpId', 1));
+
+/* Page bindings — re-run after an instant in-page page swap
+   (transitions.js), so controls on the swapped-in page are live
+   without reloading the 787KB bundle. Idempotent: handlers are
+   assigned, not added. */
+function bindPage() {
+restorePanelStatus();
 /* restore cross-page ids */
 if ($('streamId')) $('streamId').value = store.get('aegisStreamId', $('streamId').value || 1);
 if ($('dvpId')) $('dvpId').value = store.get('aegisDvpId', $('dvpId').value || 1);
@@ -154,11 +331,13 @@ on('streamForm', 'onsubmit', guard(async () => {
     addr(wallet), addr(needAddr('sRecipient', 'Recipient')), i128(U(val('sAmount'))),
     u64(now), u64(now + Math.round(hrs * 3600)),
     i128(agent ? U(val('sCap')) : 0n), optAddr(agent),
-    u64(now + (+val('sExpiry')) * 86400)], 'CREATE_STREAM');
+    u64(now + (+val('sExpiry')) * 86400)], 'CREATE_STREAM', 'streamStatus');
   store.set('aegisStreamId', Number(r.ret));
   if ($('streamId')) $('streamId').value = Number(r.ret);
   ledger('STREAM', 'Stream #' + Number(r.ret) + ' created — claimable below', '—', r.hash);
-}));
+  const msg = '✓ Stream #' + Number(r.ret) + ' created — ' + fmt(U(val('sAmount')), 2) + ' locked in vault, vesting per second.' + txLink(r.hash);
+  panelStatus('streamStatus', 'ok', msg); panelStatus('claimStatus', 'ok', msg);
+}, 'streamStatus'));
 
 /* create DvP */
 async function sha256(text) {
@@ -171,11 +350,6 @@ async function refreshProof() {
   return h;
 }
 on('dProof', 'oninput', refreshProof); refreshProof();
-function showDeliverable() {
-  const name = val('dDeliverable').trim();
-  if (name) store.set('aegisDeliverable', name);
-  setText('dvpDeliverable', '1 INV token → payer' + (name ? ' · ' + name : ''));
-}
 if ($('dDeliverable') && store.get('aegisDeliverable', '')) $('dDeliverable').value = store.get('aegisDeliverable', '');
 on('dDeliverable', 'oninput', showDeliverable); showDeliverable();
 
@@ -186,25 +360,43 @@ on('dvpForm', 'onsubmit', guard(async () => {
   const r = await invoke(C.escrow, 'create_dvp', [
     addr(wallet), addr(needAddr('dRecipient', 'Recipient')), i128(U(val('dAmount'))),
     optAddr(C.invoiceToken), i128(U(1)), bytes(hash),
-    u64(now + (+val('dDays')) * 86400)], 'CREATE_DVP');
+    u64(now + (+val('dDays')) * 86400)], 'CREATE_DVP', 'dvpStatus');
   store.set('aegisDvpId', Number(r.ret)); store.set('aegisProof', val('dProof')); showDeliverable();
   if ($('dvpId')) $('dvpId').value = Number(r.ret);
   if ($('settleProof')) $('settleProof').value = val('dProof');
   ledger('DVP', 'DvP #' + Number(r.ret) + ' armed — settle below', '—', r.hash);
-}));
+  const msg = '✓ DvP #' + Number(r.ret) + ' armed — ' + fmt(U(val('dAmount')), 2) + ' escrowed in vault, earning yield until settlement.' + txLink(r.hash);
+  panelStatus('dvpStatus', 'ok', msg); panelStatus('settleStatus', 'ok', msg);
+}, 'dvpStatus'));
 
 /* claim / settle */
-const streamIdNow = () => val('streamId', store.get('aegisStreamId', 1));
-const dvpIdNow = () => val('dvpId', store.get('aegisDvpId', 1));
-on('claimBtn', 'onclick', guard(async () => { await invoke(C.escrow, 'claim', [u64(streamIdNow())], 'CLAIM'); }));
+async function claimDone(r) {
+  let remaining = '';
+  try { const st = await view(C.escrow, 'get_stream', [u64(streamIdNow())]);
+    remaining = ' · ' + fmt(BigInt(st.total) - BigInt(st.claimed), 2) + ' still locked, vesting'; } catch {}
+  panelStatus('claimStatus', 'ok', '✓ Claimed ' + (typeof r.ret === 'bigint' ? fmt(r.ret, 2) : 'vested amount') +
+    ' to wallet' + remaining + '.' + txLink(r.hash));
+}
+on('claimBtn', 'onclick', guard(async () => {
+  await claimDone(await invoke(C.escrow, 'claim', [u64(streamIdNow())], 'CLAIM', 'claimStatus'));
+}, 'claimStatus'));
 on('claimAgentBtn', 'onclick', guard(async () => {
-  await invoke(C.escrow, 'claim_by_agent', [u64(streamIdNow()), addr(wallet)], 'CLAIM_BY_AGENT');
-}));
+  await claimDone(await invoke(C.escrow, 'claim_by_agent', [u64(streamIdNow()), addr(wallet)], 'CLAIM_BY_AGENT', 'claimStatus'));
+}, 'claimStatus'));
 on('settleBtn', 'onclick', guard(async () => {
-  if ($('deliverToken') && !$('deliverToken').checked) { setText('settleMsg', 'Delivery leg unchecked — on-chain settle would still transfer the invoice token; check it to settle.'); return; }
-  await invoke(C.escrow, 'settle_dvp', [u64(dvpIdNow()), bytes(new TextEncoder().encode(val('settleProof')))], 'DVP_SETTLED');
+  if ($('deliverToken') && !$('deliverToken').checked) { setText('settleMsg', 'Delivery leg unchecked — on-chain settle would still transfer the invoice token; check it to settle.'); panelStatus('settleStatus', 'err', '✕ Delivery leg unchecked — check it to settle.'); return; }
+  const r = await invoke(C.escrow, 'settle_dvp', [u64(dvpIdNow()), bytes(new TextEncoder().encode(val('settleProof')))], 'DVP_SETTLED', 'settleStatus');
   setText('settleMsg', '✓ Both legs settled in one Stellar transaction.');
+  const msg = '✓ DvP #' + dvpIdNow() + ' settled atomically — payment and invoice token changed hands in one transaction.' + txLink(r.hash);
+  panelStatus('settleStatus', 'ok', msg); panelStatus('dvpStatus', 'ok', msg);
+}, 'settleStatus'));
+
+['streamId', 'dvpId'].forEach(id => on(id, 'onchange', () => {
+  store.set(id === 'streamId' ? 'aegisStreamId' : 'aegisDvpId', val(id)); refresh();
 }));
+} /* end bindPage */
+window.__aegisBind = () => { bindPage(); renderLedger(); ledgerRefresh(); refresh(); ecoRefresh(); };
+bindPage();
 
 /* live reads */
 const enumTag = v => Array.isArray(v) ? v[0] : (v && v.tag) || String(v);
@@ -257,11 +449,14 @@ async function refresh() {
     setText('walletStatus', 'Soroban RPC unreachable — retrying (' + String(e.message || e).slice(0, 80) + ')');
   }
 }
-['streamId', 'dvpId'].forEach(id => on(id, 'onchange', () => {
-  store.set(id === 'streamId' ? 'aegisStreamId' : 'aegisDvpId', val(id)); refresh();
-}));
 refresh(); setInterval(refresh, 8000);
 ledger('LIVE', `Escrow ${C.escrow.slice(0, 12)}… · Vault ${C.yieldVault.slice(0, 12)}… · Stellar testnet`, '—');
+renderLedger(); ledgerRefresh(); setInterval(ledgerRefresh, 15000);
+let ledgerResizeTimer;
+window.addEventListener('resize', () => {
+  clearTimeout(ledgerResizeTimer);
+  ledgerResizeTimer = setTimeout(renderLedger, 120);
+});
 
 /* Stellar ecosystem, live */
 const CIRCLE_USDC = 'GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN';

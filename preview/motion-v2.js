@@ -19,11 +19,15 @@ document.querySelectorAll('.inner,.eco-panel').forEach(c=>c.addEventListener('po
 // one time-based Hermite interpolation, initial slope matched to the
 // finger, final slope zero. No spring, no overshoot, no jump.
 const fan=document.querySelector('.fan');const gesture=fan?.closest('.b2stackwrap')||fan;
-if(fan){
+// Two-way vertical swipe (2026-12-18): swipe up = next card, swipe
+// down = previous card, exactly one card per swipe. Guard against re-binding
+// when the instant router re-runs this on a reused home DOM node, which
+// stacked duplicate listeners and cycled more than one card per swipe.
+if(fan&&!fan.dataset.verticalSwipe){fan.dataset.verticalSwipe='1';
   const cards=[...fan.querySelectorAll('.fan-card')];
-  fan.dataset.top='0';cards.forEach((c,i)=>c.style.setProperty('--sheen-delay',(i*1.1)+'s'));fan.title='Swipe or tap to cycle';fan.tabIndex=0;
+  fan.dataset.top='0';cards.forEach((c,i)=>c.style.setProperty('--sheen-delay',(i*1.1)+'s'));fan.title='Swipe up or down, or tap to cycle';fan.tabIndex=0;
   fan.setAttribute('role','button');
-  fan.setAttribute('aria-label','Vault, stream and escrow cards. Swipe, tap, or use arrow keys to cycle.');
+  fan.setAttribute('aria-label','Vault, stream and escrow cards. Swipe up or down, tap, or use up and down arrow keys to cycle.');
   const slotXY=i=>{const cs=getComputedStyle(fan),bx=parseFloat(cs.getPropertyValue('--b2x'))||26,by=parseFloat(cs.getPropertyValue('--b2y'))||102;return{x:bx*i,y:by*i}};
   let slotOrder=[...cards]; // logical order only: DOM nodes never move,
   // so sheen/icon animations and backdrop layers never restart at settle
@@ -32,8 +36,8 @@ if(fan){
   const smooth=t=>{t=clamp(t,0,1);return t*t*(3-2*t)}; // smoothstep: gentle in/out per link
   // Chain layout for a step: where each card starts, where it locks to,
   // and its link rank (0 moves first, the wrapping card trails last).
-  // step +1 (swipe left): slot1->0 first, slot2->1, slot0 wraps to 2.
-  // step -1 (swipe right): slot1->2 first, slot0->1, slot2 wraps to 0.
+  // step +1 (swipe up): slot1->0 first, slot2->1, slot0 wraps to 2.
+  // step -1 (swipe down): slot1->2 first, slot0->1, slot2 wraps to 0.
   const chainFor=step=>{
     const o=order();
     const dest=step>0?[2,0,1]:[1,2,0];       // dest slot per current index
@@ -95,20 +99,19 @@ if(fan){
     };
     raf=requestAnimationFrame(frame);
   };
-  const cycle=(step,vx=0)=>{
+  const cycle=(step,vy=0)=>{
+    if(animating||drag)return; // one card per swipe: no queue, no double
     const chain=chainFor(step);
-    glideTo(chain,step,0,Math.abs(vx)/260,1,()=>settleDOM(step));
+    glideTo(chain,step,0,Math.abs(vy)/260,1,()=>settleDOM(step));
   };
-  const PULL=190; // px of finger travel per step: cards track finger ~1:1
+  const PULL=170; // px of finger travel per step: cards track finger ~1:1
   let drag=null,suppressClickUntil=0;
   gesture.addEventListener('pointerdown',e=>{
     if(e.pointerType==='mouse'&&e.button!==0)return;
-    let base=null;
-    if(animating&&current){cancelAnimationFrame(raf);animating=false;fan.classList.remove('animating');
-      base={chain:current.chain,step:current.step,p:current.p};current=null;} // grab mid-glide, no snap
-    drag={id:e.pointerId,startX:e.clientX,startY:e.clientY,x:e.clientX,lastY:e.clientY,
+    if(drag||animating)return; // let the glide lock: one card per swipe
+    drag={id:e.pointerId,startX:e.clientX,startY:e.clientY,y:e.clientY,
       axis:null,step:0,chain:null,t0:performance.now(),moved:false,
-      samples:[{x:e.clientX,t:performance.now()}],base};
+      samples:[{y:e.clientY,t:performance.now()}],base:null};
     try{gesture.setPointerCapture(e.pointerId)}catch(_){}
     if(e.pointerType!=='mouse')e.preventDefault();
   });
@@ -117,56 +120,61 @@ if(fan){
     const dx=e.clientX-drag.startX,dy=e.clientY-drag.startY;
     if(!drag.axis){
       if(Math.max(Math.abs(dx),Math.abs(dy))<3)return;
-      drag.axis=Math.abs(dx)>=Math.abs(dy)*0.7?'x':'y';
-      if(drag.axis==='y'){window.scrollBy(0,-dy);drag.lastY=e.clientY;return}
+      // Vertical only: up/down drives the cards. A horizontal drag is
+      // ignored entirely (touch-action:none, so the page never drags).
+      drag.axis=Math.abs(dy)>=Math.abs(dx)*0.7?'y':'x';
+      if(drag.axis==='x')return;
     }
-    if(drag.axis==='y'){window.scrollBy(0,drag.lastY-e.clientY);drag.lastY=e.clientY;return}
-    e.preventDefault();drag.moved=true;drag.x=e.clientX;
+    if(drag.axis==='x')return;
+    e.preventDefault();drag.moved=true;drag.y=e.clientY;
     const now=performance.now();
-    drag.samples.push({x:e.clientX,t:now});
+    drag.samples.push({y:e.clientY,t:now});
     while(drag.samples.length>2&&now-drag.samples[0].t>120)drag.samples.shift();
     fan.classList.add('dragging');
     // Finger drives the chain progress directly, from wherever it was
     // grabbed (locked or mid-glide); soft resistance past the lock.
-    let signed=(drag.base?drag.base.step*(drag.base.p):0)-dx/PULL; // + = step+1 direction
+    let signed=-dy/PULL; // swipe up (dy<0) = +1 next, down = -1 previous
     const step=signed>=0?1:-1;
-    if(step!==drag.step){drag.step=step;drag.chain=(drag.base&&step===drag.base.step)?drag.base.chain:chainFor(step)}
-    let p=Math.abs(signed);
-    if(p>1)p=1+(p-1)*0.25;
+    if(step!==drag.step){drag.step=step;drag.chain=chainFor(step)}
+    const p=Math.min(1,Math.abs(signed)); // never past one card
     drag.p=p;
     paintChain(drag.chain,p);
   });
   const velocity=()=>{
     if(!drag||drag.samples.length<2)return 0;
     const a=drag.samples[0],b=drag.samples[drag.samples.length-1];
-    return b.t>a.t?(b.x-a.x)/(b.t-a.t):0; // px/ms
+    return b.t>a.t?(b.y-a.y)/(b.t-a.t):0; // px/ms
   };
   const endDrag=(e,cancelled=false)=>{
     if(!drag||e.pointerId!==drag.id)return;
-    const dx=drag.x-drag.startX,vx=velocity(),wasX=drag.axis==='x',moved=drag.moved;
+    const dy=drag.y-drag.startY,vy=velocity(),wasY=drag.axis==='y',moved=drag.moved;
     const step=drag.step||1,chain=drag.chain,dragP=drag.p||0,base=drag.base;
     const quickTap=!moved&&performance.now()-drag.t0<400;
     drag=null;fan.classList.remove('dragging');
-    if(!wasX){if(base){suppressClickUntil=performance.now()+450;
+    if(!wasY){if(base){suppressClickUntil=performance.now()+450;
         glideTo(base.chain,base.step,base.p,0,1,()=>settleDOM(base.step));return}
       if(quickTap&&e.pointerType!=='mouse'){suppressClickUntil=performance.now()+450;cycle(1)}return}
     suppressClickUntil=performance.now()+450;
     const p=clamp(dragP,0,1);
-    const vChain=Math.abs(vx)/PULL; // finger speed in progress/ms, glide matches it
-    const commit=!cancelled&&(p>0.16||(Math.abs(vx)>0.18&&Math.abs(dx)>8));
+    const vChain=Math.abs(vy)/PULL; // finger speed in progress/ms, glide matches it
+    // Commit in the direction actually swiped: up = next, down =
+    // previous. A flick only counts when it travels that same way.
+    const dirStep=dy<0?1:-1;
+    const flick=Math.abs(vy)>0.18&&Math.abs(dy)>8&&Math.sign(vy)===Math.sign(dy);
+    const commit=!cancelled&&dirStep===step&&(p>0.16||flick);
     if(commit)glideTo(chain,step,p,vChain,1,()=>settleDOM(step));
     else glideTo(chain,step,p,vChain*0.6,0,clearInline);
   };
   gesture.addEventListener('pointerup',e=>endDrag(e));
   gesture.addEventListener('pointercancel',e=>endDrag(e,true));
-  gesture.addEventListener('touchmove',e=>{if(drag&&drag.axis==='x')e.preventDefault()},{passive:false});
+  gesture.addEventListener('touchmove',e=>{if(drag)e.preventDefault()},{passive:false});
   gesture.addEventListener('click',e=>{
     if(performance.now()<suppressClickUntil){e.preventDefault();return}
     cycle(1);
   });
   fan.addEventListener('keydown',e=>{
-    if(e.key==='ArrowLeft'){e.preventDefault();cycle(1)}
-    if(e.key==='ArrowRight'){e.preventDefault();cycle(-1)}
+    if(e.key==='ArrowUp'){e.preventDefault();cycle(1)}
+    if(e.key==='ArrowDown'){e.preventDefault();cycle(-1)}
     if(e.key==='Enter'||e.key===' '){e.preventDefault();cycle(1)}
   });
 }

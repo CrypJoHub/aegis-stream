@@ -80,7 +80,19 @@
       var dir = ORDER[dest] > ORDER[current] ? 'forward' : 'back';
       root.setAttribute('data-aegis-dir', dir);
       var apply = function () {
+        /* Preserve the live header/nav node across swaps: recreating it
+           repainted its backdrop blur and made the nav vanish for a
+           split second on every page switch. */
+        var oldHeader = wrap.querySelector('.topbar');
         wrap.innerHTML = entry.wrapHTML;
+        var newHeader = wrap.querySelector('.topbar');
+        if (oldHeader && newHeader) {
+          newHeader.replaceWith(oldHeader);
+          oldHeader.className = newHeader.className;
+          oldHeader.querySelectorAll('.navlink').forEach(function (a) {
+            a.classList.toggle('active', pageOf(new URL(a.href).pathname) === dest);
+          });
+        }
         document.title = entry.title;
         current = dest;
         if (push) history.pushState({ aegisPage: dest }, '', url.href);

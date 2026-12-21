@@ -28,9 +28,9 @@ html[data-aegis-dir="back"]::view-transition-new(root) { animation-name: aegis-i
 @keyframes aegis-in-back { from { opacity: 0; transform: translateX(-28px) scale(.99); } }
 
 /* Fallback (no cross-document View Transitions): JS adds these classes. */
-html.aegis-entering .wrap { animation: aegis-page-in .34s cubic-bezier(.22,1,.36,1) both; }
-html.aegis-entering[data-aegis-dir="forward"] .wrap { animation-name: aegis-in-forward; }
-html.aegis-entering[data-aegis-dir="back"] .wrap { animation-name: aegis-in-back; }
+html.aegis-entering .wrap > *:not(.topbar) { animation: aegis-page-in .34s cubic-bezier(.22,1,.36,1) both; }
+html.aegis-entering[data-aegis-dir="forward"] .wrap > *:not(.topbar) { animation-name: aegis-in-forward; }
+html.aegis-entering[data-aegis-dir="back"] .wrap > *:not(.topbar) { animation-name: aegis-in-back; }
 html.aegis-leaving .wrap {
   opacity: 0; transform: translateY(-10px) scale(.995);
   transition: opacity .17s cubic-bezier(.22,1,.36,1), transform .17s cubic-bezier(.22,1,.36,1);
@@ -41,6 +41,6 @@ html.aegis-leaving[data-aegis-dir="back"] .wrap { transform: translateX(22px) sc
 
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-old(root), ::view-transition-new(root),
-  html.aegis-entering .wrap { animation: none; }
+  html.aegis-entering .wrap > *:not(.topbar) { animation: none; }
   html.aegis-leaving .wrap { transition: none; opacity: 1; transform: none; }
 }
