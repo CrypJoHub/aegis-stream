@@ -114,6 +114,53 @@ Honest limits:
   Mainnet swaps in a Blend adapter behind the same harvest surface.
 - No mainnet funds. Not audited.
 
+## Quantum Mode — ML-DSA post-quantum authorization (24 Dec 2026)
+
+![Aegis Quantum Mode](docs/quantum-banner.webp)
+
+Aegis actions can be authorized by an **ML-DSA-65 smart account** (NIST
+FIPS 204) instead of an Ed25519 key. Protocol 30 / CAP-87 added ML-DSA
+verification host functions to Soroban; `contracts/ml_dsa_account` is a
+minimal contract account whose `__check_auth` verifies a stored 1,952-byte
+ML-DSA-65 public key. It has **no Ed25519 signer, admin or upgrade
+entrypoint** — the classic G-address that submits the transaction only pays
+fees and cannot authorize the smart account's actions.
+
+Proven on Stellar testnet against the live Aegis contracts above (existing
+contracts accepted the C-address payer unchanged, no clone):
+
+- Smart account: `CB5Z6RDFZ4JK6F4XPPSFUFPGIRTQ6CJGRQR5XVMNA3C3JGDHAUA4FH6W`
+- Deploy: `0af64321200b0469be7caa78b4d366c183c55a80dc8ea65c56bf3cf3b4738577`
+- Mint 1,000 test USDC to the smart account, ML-DSA authorized:
+  `e986de7724b68ae7ff29658907ef3cc17988e11276fb00683aa7bd4e9b6f83a8`
+  (fee 16,455 stroops)
+- **Create stream #20** — payer = smart account, 360 test USDC locked into
+  the escrow/vault, ML-DSA authorized:
+  `1995aea1c350a910adec91771b4b74ada7ea404ba90418fe3348c028a3c20f86`
+  (fee 87,764 stroops vs 77,010 Ed25519 baseline, +14%)
+- Negative tests: wrong ML-DSA key rejected `Error(Auth, InvalidAction)`;
+  Ed25519 fee payer alone (unsigned auth entry) rejected the same way,
+  balance unchanged.
+
+The homepage carries a Quantum Mode panel (toggle, ML-DSA key create/import
+with backup warning, local sign test, proven-transaction links). In-browser
+smart-account deploy/fund/action is staged; the proven flow runs via
+`node scripts/quantum-e2e.mjs` (seed in `.secrets/`, never commit;
+`SMART_ACCOUNT` env reuses an account). Full record:
+`quantum-deployment.json`.
+
+Honest limits:
+- Authorization is post-quantum; the transaction envelope, source and fee
+  payer still sign with Ed25519, and classic recipient/issuer accounts
+  remain Ed25519 until Stellar classic accounts gain post-quantum signers.
+- No key rotation, recovery, policy, spend limits or multisig yet — lost
+  seed = lost account. Production needs rotation authorized by the current
+  ML-DSA key and a recovery set that itself requires ML-DSA.
+- Unaudited sample contract and JS signing library (@noble/post-quantum).
+- Larger keys/signatures (1,952B public key, 3,309B signature) mean higher
+  fees and storage.
+- Keeper/admin actions are not quantum-authorized yet.
+
 ## Why Stellar / why now
 
 2026 Stellar: stablecoins + RWAs at scale, agents got wallets (x402/MPP),

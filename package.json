@@ -1,0 +1,10 @@
+{
+  "name": "aegis-stream",
+  "private": true,
+  "type": "module",
+  "description": "Aegis Stream scripts (deploy, keeper, Quantum Mode e2e)",
+  "dependencies": {
+    "@noble/post-quantum": "^0.8.1",
+    "@stellar/stellar-sdk": "^17.5.0"
+  }
+}

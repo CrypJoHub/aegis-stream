@@ -1,0 +1,75 @@
+{
+  "network": "testnet",
+  "smartAccount": "CB5Z6RDFZ4JK6F4XPPSFUFPGIRTQ6CJGRQR5XVMNA3C3JGDHAUA4FH6W",
+  "feePayer": "GCG6LUB7B6FZ4NPBTXXSTHSDLPTTZQ3Z6CXMU4HF4M7SYM46ZM7H6HAF",
+  "mlDsaPublicKeyBytes": 1952,
+  "mlDsaSignatureBytes": 3309,
+  "txs": {
+    "upload": "71dcb2de36df6ff3e79c4ba587e7072685ab2db0339ed969d3d56b743dcea7c8",
+    "deploy": "0af64321200b0469be7caa78b4d366c183c55a80dc8ea65c56bf3cf3b4738577",
+    "mint": "e986de7724b68ae7ff29658907ef3cc17988e11276fb00683aa7bd4e9b6f83a8",
+    "createStream": "1995aea1c350a910adec91771b4b74ada7ea404ba90418fe3348c028a3c20f86"
+  },
+  "fees": {
+    "mint": "16455",
+    "createStream": "87764"
+  },
+  "streamId": 20,
+  "results": [
+    {
+      "step": "ml_dsa_keygen",
+      "ok": true,
+      "detail": "pk=1952B sig=3309B seed stored local only"
+    },
+    {
+      "step": "deploy_smart_account",
+      "ok": true,
+      "detail": "CB5Z6RDFZ4JK6F4XPPSFUFPGIRTQ6CJGRQR5XVMNA3C3JGDHAUA4FH6W tx=0af64321200b0469be7caa78b4d366c183c55a80dc8ea65c56bf3cf3b4738577 fee=undefined"
+    },
+    {
+      "step": "mint_to_smart_account",
+      "ok": true,
+      "detail": "e986de7724b68ae7ff29658907ef3cc17988e11276fb00683aa7bd4e9b6f83a8 fee=16455 authEntries=1"
+    },
+    {
+      "step": "smart_usdc_balance",
+      "ok": true,
+      "detail": "20000000000"
+    },
+    {
+      "step": "create_stream_quantum_payer",
+      "ok": true,
+      "detail": "streamId=20 tx=1995aea1c350a910adec91771b4b74ada7ea404ba90418fe3348c028a3c20f86 fee=87764"
+    },
+    {
+      "step": "stream_payer_is_smart_account",
+      "ok": true,
+      "detail": "payer=CB5Z6RDFZ4JK6F4XPPSFUFPGIRTQ6CJGRQR5XVMNA3C3JGDHAUA4FH6W total=3600000000"
+    },
+    {
+      "step": "smart_balance_after_stream",
+      "ok": true,
+      "detail": "16400000000"
+    },
+    {
+      "step": "wrong_ml_dsa_key_rejected",
+      "ok": true,
+      "detail": "sim rejected: HostError: Error(Auth, InvalidAction)"
+    },
+    {
+      "step": "ed25519_alone_cannot_authorize",
+      "ok": true,
+      "detail": "sim rejected: HostError: Error(Auth, InvalidAction)"
+    },
+    {
+      "step": "balance_unchanged_after_attacks",
+      "ok": true,
+      "detail": "16400000000"
+    }
+  ],
+  "ed25519Baseline": {
+    "mintFee": "21808",
+    "createStreamFee": "77010",
+    "createStreamTx": "d9ea89df172eca8a39d8c77f3b5c8be753db7b56282669a9ba76891b3f2e4238"
+  }
+}
