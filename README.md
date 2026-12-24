@@ -143,11 +143,29 @@ contracts accepted the C-address payer unchanged, no clone):
   balance unchanged.
 
 The homepage carries a Quantum Mode panel (toggle, ML-DSA key create/import
-with backup warning, local sign test, proven-transaction links). In-browser
-smart-account deploy/fund/action is staged; the proven flow runs via
-`node scripts/quantum-e2e.mjs` (seed in `.secrets/`, never commit;
-`SMART_ACCOUNT` env reuses an account). Full record:
+with backup warning, local sign test, proven-transaction links). An **ⓘ info
+button** beside **Import seed (64 hex chars)** explains the seed in the UI
+(tap on mobile, hover/focus on desktop) so it is not mistaken for a wallet
+secret. In-browser smart-account deploy/fund/action is staged; the proven
+flow runs via `node scripts/quantum-e2e.mjs` (seed in `.secrets/`, never
+commit; `SMART_ACCOUNT` env reuses an account). Full record:
 `quantum-deployment.json`.
+
+### What is the Quantum seed?
+
+The seed is your **ML-DSA private key seed**: 32 bytes, written as 64 hex
+characters.
+
+- **Create ML-DSA key** generates a new seed in your browser. This page
+  never sends the seed anywhere.
+- Back it up somewhere private. Anyone with the seed controls the Quantum
+  account, and there is no recovery yet: lost seed = lost account.
+- **Import key** restores the same ML-DSA key later by pasting that seed.
+- It is **not** your Freighter/Stellar secret key and **not** a recovery
+  phrase. Do not paste your Freighter secret key or recovery phrase into
+  the Quantum seed field.
+- Never share the seed with anyone, and never paste a seed someone gives
+  you.
 
 Honest limits:
 - Authorization is post-quantum; the transaction envelope, source and fee
