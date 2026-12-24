@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["yield_vault", "programmable_escrow", "mock_yield_adapter", "test_usdc"]
+members = ["yield_vault", "programmable_escrow", "mock_yield_adapter", "test_usdc", "ml_dsa_account"]
 
 [workspace.dependencies]
 soroban-sdk = "30.0.0"
