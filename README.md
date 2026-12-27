@@ -31,7 +31,8 @@ the vault raises the share price, so every idle balance earns pro-rata.
   day of target-APY yield (`total_assets × APY / 365`) from the adapter
   into the vault, so the share price rises automatically. Idempotent per
   day; first keeper harvest 18 Dec 2026 (2-day catch-up, share price
-  1.0100000 → 1.0102877).
+  1.0100000 → 1.0102877); latest harvest 27 Dec 2026, share price
+  1.0121604 → 1.0123046 (tx `6917acd3a198ee4056b28d387a5e602f29b8da1cd6dafbccbc5d7f234b55cdae`).
 
 ### Contract 2 · `programmable_escrow` (Rust/Soroban)
 All locked USDC is deposited into the vault as shares.
@@ -138,6 +139,15 @@ contracts accepted the C-address payer unchanged, no clone):
   the escrow/vault, ML-DSA authorized:
   `1995aea1c350a910adec91771b4b74ada7ea404ba90418fe3348c028a3c20f86`
   (fee 87,764 stroops vs 77,010 Ed25519 baseline, +14%)
+- Latest repeat runs: 26 Dec regular 16/16 (stream #28, DvP #21) + Quantum
+  stream #29; 27 Dec regular 16/16 (stream #31:
+  `8df800cd3354a4b9f3faecf6a60046ef3607d6513f0753cc5901543998df07e9`,
+  atomic DvP #23 settled:
+  `83646ef97ed9141922362db34086a30004fe1389ae7947b98f50ed17e0719efd`)
+  + Quantum stream #32, payer = ML-DSA smart account:
+  `c3ab209e5db39ce9dd0aa8eb71ebab2c485664e2d463f11751c5ff92907130e5`.
+  Wrong-key and Ed25519-alone rejected again, balance unchanged.
+
 - Negative tests: wrong ML-DSA key rejected `Error(Auth, InvalidAction)`;
   Ed25519 fee payer alone (unsigned auth entry) rejected the same way,
   balance unchanged.
@@ -192,10 +202,12 @@ contracts/yield_vault/          Contract 1 — USDC vault shares
 contracts/programmable_escrow/  Contract 2 — streams, agent caps, atomic DvP
 contracts/mock_yield_adapter/   testnet yield reserve (Blend on mainnet)
 contracts/test_usdc/            testnet USDC faucet token (SEP-41)
+contracts/ml_dsa_account/       Quantum Mode ML-DSA-65 smart account (__check_auth)
 preview/                        live multi-page site: index/stream/escrow/vault
                                 (+ style/motion CSS, logo.svg, fonts/, src/app-live.js)
 frontend/                       earlier Next.js + Freighter dashboard variant
 scripts/deploy-testnet.mjs      live testnet deploy + real transactions
 scripts/e2e-test.mjs            end-to-end testnet test (fresh Friendbot wallets)
+scripts/quantum-e2e.mjs         Quantum Mode proof: ML-DSA mint/stream + negative tests
 docs/                           site screenshots (home/stream/escrow/vault)
 ```
