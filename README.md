@@ -31,8 +31,9 @@ the vault raises the share price, so every idle balance earns pro-rata.
   day of target-APY yield (`total_assets × APY / 365`) from the adapter
   into the vault, so the share price rises automatically. Idempotent per
   day; first keeper harvest 18 Dec 2026 (2-day catch-up, share price
-  1.0100000 → 1.0102877); latest harvest 27 Dec 2026, share price
-  1.0121604 → 1.0123046 (tx `6917acd3a198ee4056b28d387a5e602f29b8da1cd6dafbccbc5d7f234b55cdae`).
+  1.0100000 → 1.0102877); harvest 27 Dec 2026 took share price
+  1.0121604 → 1.0123046 (tx `6917acd3a198ee4056b28d387a5e602f29b8da1cd6dafbccbc5d7f234b55cdae`);
+  latest keeper share price 1.0127374 (29 Dec 2026).
 
 ### Contract 2 · `programmable_escrow` (Rust/Soroban)
 All locked USDC is deposited into the vault as shares.
@@ -147,6 +148,10 @@ contracts accepted the C-address payer unchanged, no clone):
   + Quantum stream #32, payer = ML-DSA smart account:
   `c3ab209e5db39ce9dd0aa8eb71ebab2c485664e2d463f11751c5ff92907130e5`.
   Wrong-key and Ed25519-alone rejected again, balance unchanged.
+  Final runs: 28 Dec regular 16/16 (stream #33, DvP #24) + Quantum stream
+  #34, wrong-key and Ed25519-alone rejected; 29 Dec final regular run 16/16
+  (stream #36 fully claimed, atomic DvP #26 settled), keeper share price
+  1.0127374.
 
 - Negative tests: wrong ML-DSA key rejected `Error(Auth, InvalidAction)`;
   Ed25519 fee payer alone (unsigned auth entry) rejected the same way,
